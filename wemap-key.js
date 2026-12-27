@@ -1,0 +1,1 @@
+window.WEMAP_TOKEN="";
