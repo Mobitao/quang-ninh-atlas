@@ -1,0 +1,233 @@
+{
+ "version": "13.0",
+ "checked_on": "2026-12-26",
+ "note": "Trọng số khởi tạo theo đặc tả v13 mục 4.2; chưa kiểm định bằng kết quả kinh doanh thực tế. Người dùng điều chỉnh được ở chế độ nâng cao. Nhóm 'Y tế' chưa có trong bảng đặc tả nên dùng trọng số đề xuất, cần nhóm chốt.",
+ "criteria": [
+  {
+   "id": "pop",
+   "name": "Quy mô dân số",
+   "unit": "người",
+   "how": "Dân số trung bình sơ bộ 2025 theo niên giám"
+  },
+  {
+   "id": "density",
+   "name": "Mật độ dân số",
+   "unit": "người/km²",
+   "how": "Dân số / diện tích GIS của đơn vị"
+  },
+  {
+   "id": "transport",
+   "name": "Giao thông",
+   "unit": "km/km²",
+   "how": "Chiều dài mạng đường (tổng đoạn, gồm lối đi) chia diện tích — chỉ số tiếp cận, không phải thời gian đi lại"
+  },
+  {
+   "id": "attraction",
+   "name": "Điểm thu hút phù hợp ngành",
+   "unit": "điểm",
+   "how": "Số POI thuộc nhóm nguồn khách của ngành — chỉ báo nhu cầu, không phải số khách"
+  },
+  {
+   "id": "support",
+   "name": "Tiện ích hỗ trợ",
+   "unit": "điểm",
+   "how": "Số POI tiện ích bổ trợ (ngân hàng, bãi đỗ, cây xăng…)"
+  }
+ ],
+ "industries": {
+  "food": {
+   "name": "Ăn uống (cà phê, nhà hàng, quán ăn nhanh)",
+   "short": "Ăn uống",
+   "weights": {
+    "pop": 20,
+    "density": 25,
+    "transport": 20,
+    "attraction": 25,
+    "support": 10
+   },
+   "attraction_cats": [
+    "amenity:school",
+    "amenity:kindergarten",
+    "tourism:hotel",
+    "tourism:guest_house",
+    "tourism:attraction",
+    "amenity:marketplace",
+    "office:government",
+    "amenity:townhall"
+   ],
+   "support_cats": [
+    "amenity:bank",
+    "amenity:atm",
+    "amenity:fuel",
+    "amenity:parking",
+    "amenity:pharmacy",
+    "shop:convenience"
+   ],
+   "competitor_groups": [
+    "Ăn uống"
+   ],
+   "competitor_cats": [
+    "amenity:restaurant",
+    "amenity:cafe",
+    "amenity:fast_food"
+   ],
+   "demand_note": "Trường, văn phòng, khách sạn, khu dân cư, điểm tham quan."
+  },
+  "retail": {
+   "name": "Bán lẻ (siêu thị, cửa hàng tiện lợi, chuyên doanh)",
+   "short": "Bán lẻ",
+   "weights": {
+    "pop": 35,
+    "density": 25,
+    "transport": 15,
+    "attraction": 15,
+    "support": 10
+   },
+   "attraction_cats": [
+    "amenity:school",
+    "amenity:kindergarten",
+    "amenity:marketplace",
+    "office:government",
+    "amenity:townhall"
+   ],
+   "support_cats": [
+    "amenity:parking",
+    "amenity:bank",
+    "amenity:atm",
+    "shop:convenience"
+   ],
+   "competitor_groups": [
+    "Thương mại và bán lẻ"
+   ],
+   "competitor_cats": [
+    "shop:supermarket",
+    "shop:convenience",
+    "amenity:marketplace"
+   ],
+   "demand_note": "Khu dân cư, trường, văn phòng và chợ."
+  },
+  "hotel": {
+   "name": "Lưu trú, du lịch (khách sạn, nhà nghỉ)",
+   "short": "Lưu trú",
+   "weights": {
+    "pop": 10,
+    "density": 10,
+    "transport": 20,
+    "attraction": 50,
+    "support": 10
+   },
+   "attraction_cats": [
+    "tourism:attraction",
+    "tourism:hotel",
+    "tourism:guest_house",
+    "amenity:place_of_worship",
+    "leisure:park"
+   ],
+   "support_cats": [
+    "amenity:restaurant",
+    "amenity:cafe",
+    "amenity:bank",
+    "amenity:atm",
+    "amenity:fuel",
+    "amenity:parking"
+   ],
+   "competitor_groups": [
+    "Lưu trú"
+   ],
+   "competitor_cats": [
+    "tourism:hotel",
+    "tourism:guest_house"
+   ],
+   "demand_note": "Địa danh, điểm tham quan, đầu mối giao thông, sự kiện."
+  },
+  "edu": {
+   "name": "Giáo dục (trường, trung tâm đào tạo, ngoại ngữ)",
+   "short": "Giáo dục",
+   "weights": {
+    "pop": 35,
+    "density": 20,
+    "transport": 15,
+    "attraction": 25,
+    "support": 5
+   },
+   "attraction_cats": [
+    "amenity:school",
+    "amenity:kindergarten",
+    "office:government",
+    "amenity:marketplace"
+   ],
+   "support_cats": [
+    "amenity:parking",
+    "amenity:bank",
+    "amenity:atm",
+    "amenity:pharmacy"
+   ],
+   "competitor_groups": [],
+   "competitor_cats": [
+    "amenity:school"
+   ],
+   "demand_note": "Trường, khu dân cư; không suy ra số học sinh."
+  },
+  "health": {
+   "name": "Y tế (nhà thuốc, phòng khám)",
+   "short": "Y tế",
+   "weights": {
+    "pop": 30,
+    "density": 20,
+    "transport": 15,
+    "attraction": 25,
+    "support": 10
+   },
+   "attraction_cats": [
+    "amenity:hospital",
+    "amenity:clinic",
+    "amenity:pharmacy",
+    "amenity:school"
+   ],
+   "support_cats": [
+    "amenity:bank",
+    "amenity:parking",
+    "amenity:marketplace",
+    "shop:convenience"
+   ],
+   "competitor_groups": [
+    "Y tế và dược phẩm"
+   ],
+   "competitor_cats": [
+    "amenity:pharmacy",
+    "amenity:clinic",
+    "amenity:hospital"
+   ],
+   "demand_note": "Bệnh viện, phòng khám, nhà thuốc, trường; trọng số đề xuất, chưa có trong bảng đặc tả."
+  },
+  "logistics": {
+   "name": "Công nghiệp, logistics (nhà máy, kho bãi, cảng, vận tải)",
+   "short": "Logistics",
+   "weights": {
+    "pop": 10,
+    "density": 5,
+    "transport": 50,
+    "attraction": 30,
+    "support": 5
+   },
+   "attraction_cats": [
+    "industrial:site",
+    "amenity:fuel",
+    "amenity:parking",
+    "public_transport:platform"
+   ],
+   "support_cats": [
+    "amenity:bank",
+    "amenity:atm",
+    "amenity:fuel",
+    "amenity:parking"
+   ],
+   "competitor_groups": [
+    "Vận tải, du lịch và cảng biển",
+    "Công nghiệp và khai khoáng"
+   ],
+   "competitor_cats": [],
+   "demand_note": "Nhà máy, kho, khu công nghiệp, cảng và nút giao."
+  }
+ }
+}

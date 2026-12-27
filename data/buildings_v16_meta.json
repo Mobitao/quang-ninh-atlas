@@ -1,0 +1,159 @@
+{
+  "version": 16,
+  "zones": [
+    {
+      "id": "baichay",
+      "name": "Bãi Cháy",
+      "bbox": [
+        107.012,
+        20.947,
+        107.061,
+        20.971
+      ],
+      "center": [
+        107.035,
+        20.957
+      ],
+      "count": 6477,
+      "osm_count": 236,
+      "ms_count": 6241,
+      "height_known": 4,
+      "sources": [
+        "OpenStreetMap",
+        "Microsoft ML"
+      ]
+    },
+    {
+      "id": "honggai",
+      "name": "Hồng Gai",
+      "bbox": [
+        107.071,
+        20.939,
+        107.107,
+        20.967
+      ],
+      "center": [
+        107.086,
+        20.952
+      ],
+      "count": 12684,
+      "osm_count": 351,
+      "ms_count": 12333,
+      "height_known": 36,
+      "sources": [
+        "OpenStreetMap",
+        "Microsoft ML"
+      ]
+    },
+    {
+      "id": "campha",
+      "name": "Cẩm Phả",
+      "bbox": [
+        107.266,
+        20.996,
+        107.299,
+        21.022
+      ],
+      "center": [
+        107.281,
+        21.01
+      ],
+      "count": 13997,
+      "osm_count": 143,
+      "ms_count": 13854,
+      "height_known": 0,
+      "sources": [
+        "OpenStreetMap",
+        "Microsoft ML"
+      ]
+    },
+    {
+      "id": "uongbi",
+      "name": "Uông Bí",
+      "bbox": [
+        106.752,
+        21.023,
+        106.785,
+        21.047
+      ],
+      "center": [
+        106.769,
+        21.035
+      ],
+      "count": 10222,
+      "osm_count": 22,
+      "ms_count": 10200,
+      "height_known": 0,
+      "sources": [
+        "OpenStreetMap",
+        "Microsoft ML"
+      ]
+    },
+    {
+      "id": "mongcai",
+      "name": "Móng Cái",
+      "bbox": [
+        107.951,
+        21.514,
+        107.987,
+        21.541
+      ],
+      "center": [
+        107.972,
+        21.532
+      ],
+      "count": 7313,
+      "osm_count": 420,
+      "ms_count": 6893,
+      "height_known": 1,
+      "sources": [
+        "OpenStreetMap",
+        "Microsoft ML"
+      ]
+    }
+  ],
+  "count": 50693,
+  "sources": {
+    "OSM": 1172,
+    "Microsoft": 49521
+  },
+  "heights": {
+    "osm_height": 20,
+    "osm_levels": 21,
+    "ms_estimate": 0,
+    "illustrative": 50652
+  },
+  "osm_timestamp": "2026-12-26T07:21:54Z",
+  "ms_release": "2026-07-24",
+  "ms_tiles": [
+    {
+      "Location": "Vietnam",
+      "QuadKey": "132210113",
+      "Url": "https://bfppub.z5.web.core.windows.net/2026-07-24/global-buildings.geojsonl/RegionName=Vietnam/quadkey=132210113/part-00111-6362069d-6eea-4a1e-8c47-524b38a5fb20.c000.csv.gz",
+      "Size": "108.7MB",
+      "UploadDate": "2026-07-24"
+    },
+    {
+      "Location": "Vietnam",
+      "QuadKey": "132211001",
+      "Url": "https://bfppub.z5.web.core.windows.net/2026-07-24/global-buildings.geojsonl/RegionName=Vietnam/quadkey=132211001/part-00056-6362069d-6eea-4a1e-8c47-524b38a5fb20.c000.csv.gz",
+      "Size": "1.7MB",
+      "UploadDate": "2026-07-24"
+    },
+    {
+      "Location": "Vietnam",
+      "QuadKey": "132211002",
+      "Url": "https://bfppub.z5.web.core.windows.net/2026-07-24/global-buildings.geojsonl/RegionName=Vietnam/quadkey=132211002/part-00171-6362069d-6eea-4a1e-8c47-524b38a5fb20.c000.csv.gz",
+      "Size": "11.6MB",
+      "UploadDate": "2026-07-24"
+    }
+  ],
+  "rejections": {
+    "outside_qn": 28,
+    "outside_pilot": 1363,
+    "overlaps_osm": 1086,
+    "invalid": 1
+  },
+  "height_default_m": 6,
+  "note": "Mẫu hình dạng công trình ở 5 vùng thí điểm; không phải tổng kiểm kê. Microsoft ML là suy đoán đường bao từ ảnh hàng không/vệ tinh; OSM là dữ liệu cộng đồng. 6m mặc định chỉ minh họa. Chỉ dùng OSM way polygon khép kín, không dựng nhà giả."
+}

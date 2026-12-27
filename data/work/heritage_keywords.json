@@ -1,0 +1,544 @@
+[
+{
+"id": "node/369494113",
+"name": "Tiên Yên",
+"lon": 107.404952,
+"lat": 21.33139,
+"tags": {
+"place": "town"
+},
+"ward": "Xã Tiên Yên"
+},
+{
+"id": "node/369494566",
+"name": "Đặc khu Vân Đồn",
+"lon": 107.420995,
+"lat": 21.07113,
+"tags": {
+"place": "town"
+},
+"ward": "Đặc khu Vân Đồn"
+},
+{
+"id": "node/369494618",
+"name": "Đặc khu Cô Tô",
+"lon": 107.763838,
+"lat": 20.970296,
+"tags": {
+"place": "town"
+},
+"ward": "Đặc khu Cô Tô"
+},
+{
+"id": "node/1192964137",
+"name": "Cửa khẩu Móng Cái",
+"lon": 107.969399,
+"lat": 21.536262,
+"tags": {
+"barrier": "border_control"
+},
+"ward": "Phường Móng Cái 1"
+},
+{
+"id": "node/1637299336",
+"name": "Quan Lạn",
+"lon": 107.494069,
+"lat": 20.876352,
+"tags": {
+"place": "village"
+},
+"ward": "Đặc khu Vân Đồn"
+},
+{
+"id": "node/3724072615",
+"name": "Chợ Tiên Yên",
+"lon": 107.398676,
+"lat": 21.331053,
+"tags": {
+"amenity": "marketplace"
+},
+"ward": "Xã Tiên Yên"
+},
+{
+"id": "node/4634560389",
+"name": "Cửa Khẩu Hoành Mô",
+"lon": 107.490528,
+"lat": 21.597527,
+"tags": {
+"barrier": "border_control"
+},
+"ward": "Xã Hoành Mô"
+},
+{
+"id": "node/4634560390",
+"name": "Hoành Mô",
+"lon": 107.488704,
+"lat": 21.595623,
+"tags": {
+"place": "town"
+},
+"ward": "Xã Hoành Mô"
+},
+{
+"id": "node/4778026926",
+"name": "Khu 4 thi trấn cái rồng huyện van don tinh quảng ninh",
+"lon": 107.421762,
+"lat": 21.068168,
+"tags": {
+"historic": "castle"
+},
+"ward": "Đặc khu Vân Đồn"
+},
+{
+"id": "node/4886986961",
+"name": "Núi Yên Tử",
+"lon": 106.714928,
+"lat": 21.160783,
+"tags": {
+"natural": "peak"
+},
+"ward": "Phường Yên Tử"
+},
+{
+"id": "node/5792283587",
+"name": "Cửa khẩu Bắc Phong Sinh",
+"lon": 107.718313,
+"lat": 21.624514,
+"tags": {
+"barrier": "border_control"
+},
+"ward": "Xã Quảng Đức"
+},
+{
+"id": "node/6313673728",
+"name": "Bạch Đằng",
+"lon": 107.090166,
+"lat": 20.95252,
+"tags": {
+"place": "suburb"
+},
+"ward": "Phường Hồng Gai"
+},
+{
+"id": "node/7168783160",
+"name": "Chùa trình Yên Tử",
+"lon": 106.711864,
+"lat": 21.041882,
+"tags": {
+"amenity": "place_of_worship"
+},
+"ward": "Phường Yên Tử"
+},
+{
+"id": "node/9524153629",
+"name": "Trạm Thu Phí Cầu Bạch Đằng",
+"lon": 106.784638,
+"lat": 20.862951,
+"tags": {
+"barrier": "toll_booth"
+},
+"ward": "Phường Liên Hòa"
+},
+{
+"id": "node/9524153630",
+"name": "Trạm Thu Phí Cầu Bạch Đằng",
+"lon": 106.784972,
+"lat": 20.862736,
+"tags": {
+"barrier": "toll_booth"
+},
+"ward": "Phường Liên Hòa"
+},
+{
+"id": "node/10893661020",
+"name": "Trường Trung học phổ thông Cô Tô",
+"lon": 107.759493,
+"lat": 20.981409,
+"tags": {
+"amenity": "school"
+},
+"ward": "Đặc khu Cô Tô"
+},
+{
+"id": "node/10997726246",
+"name": "Trạm Thu Phí Tiên Yên",
+"lon": 107.476074,
+"lat": 21.308853,
+"tags": {
+"barrier": "toll_booth"
+},
+"ward": "Xã Đông Ngũ"
+},
+{
+"id": "node/10997759811",
+"name": "Trạm Thu Phí Tiên Yên",
+"lon": 107.476214,
+"lat": 21.308574,
+"tags": {
+"barrier": "toll_booth"
+},
+"ward": "Xã Đông Ngũ"
+},
+{
+"id": "node/12257806121",
+"name": "Wyndham Garden Sonasea Vân Đồn",
+"lon": 107.482177,
+"lat": 21.104291,
+"tags": {
+"tourism": "hotel"
+},
+"ward": "Đặc khu Vân Đồn"
+},
+{
+"id": "node/12323861335",
+"name": "Trạm Thu Phí Cầu Bạch Đằng",
+"lon": 106.784942,
+"lat": 20.862768,
+"tags": {
+"barrier": "toll_booth"
+},
+"ward": "Phường Liên Hòa"
+},
+{
+"id": "node/12323861345",
+"name": "Trạm Thu Phí Cầu Bạch Đằng",
+"lon": 106.784684,
+"lat": 20.862896,
+"tags": {
+"barrier": "toll_booth"
+},
+"ward": "Phường Liên Hòa"
+},
+{
+"id": "node/12323861347",
+"name": "Trạm Thu Phí Cầu Bạch Đằng",
+"lon": 106.784743,
+"lat": 20.862828,
+"tags": {
+"barrier": "toll_booth"
+},
+"ward": "Phường Liên Hòa"
+},
+{
+"id": "node/12961539911",
+"name": "Yên Tử",
+"lon": 106.717834,
+"lat": 21.042081,
+"tags": {
+"place": "suburb"
+},
+"ward": "Phường Yên Tử"
+},
+{
+"id": "node/14395150914",
+"name": "Ocean Hub Quan Lạn Minh Châu",
+"lon": 107.517459,
+"lat": 20.911926,
+"tags": {
+"tourism": "attraction"
+},
+"ward": ""
+},
+{
+"id": "way/50538740",
+"name": "Đảo Cô Tô Con",
+"lon": 107.773114,
+"lat": 21.040175,
+"tags": {
+"place": "island",
+"natural": "coastline"
+},
+"ward": "Đặc khu Cô Tô"
+},
+{
+"id": "way/286780025",
+"name": "Cầu Bắc Luân - 北仑桥",
+"lon": 107.968503,
+"lat": 21.537441,
+"tags": {
+"tourism": "attraction",
+"man_made": "bridge"
+},
+"ward": ""
+},
+{
+"id": "way/368547339",
+"name": "Bệnh viện Đa khoa khu vực Tiên Yên",
+"lon": 107.402008,
+"lat": 21.332971,
+"tags": {
+"amenity": "hospital"
+},
+"ward": "Xã Tiên Yên"
+},
+{
+"id": "way/368547343",
+"name": "Trường Trung học cơ sở Tiên Yên",
+"lon": 107.409867,
+"lat": 21.333657,
+"tags": {
+"amenity": "school"
+},
+"ward": "Xã Tiên Yên"
+},
+{
+"id": "way/368547344",
+"name": "Trường Trung học phổ thông Tiên Yên",
+"lon": 107.409579,
+"lat": 21.333324,
+"tags": {
+"amenity": "school"
+},
+"ward": "Xã Tiên Yên"
+},
+{
+"id": "way/610529507",
+"name": "Bãi đỗ xe Cửa khẩu",
+"lon": 107.968945,
+"lat": 21.535679,
+"tags": {
+"amenity": "parking"
+},
+"ward": "Phường Móng Cái 1"
+},
+{
+"id": "way/611821750",
+"name": "Chợ cửa khẩu Bắc Phong Sinh",
+"lon": 107.719036,
+"lat": 21.624342,
+"tags": {
+"amenity": "marketplace"
+},
+"ward": "Xã Quảng Đức"
+},
+{
+"id": "way/686444600",
+"name": "Bệnh viện Đa khoa khu vực Vân Đồn",
+"lon": 107.426537,
+"lat": 21.074668,
+"tags": {
+"amenity": "hospital"
+},
+"ward": "Đặc khu Vân Đồn"
+},
+{
+"id": "way/686444612",
+"name": "Trường Trung học cơ sở Thị trấn Cái Rồng",
+"lon": 107.418575,
+"lat": 21.068596,
+"tags": {
+"amenity": "school"
+},
+"ward": "Đặc khu Vân Đồn"
+},
+{
+"id": "way/686444616",
+"name": "Trường Tiểu học Thị trấn Cái Rồng",
+"lon": 107.419112,
+"lat": 21.066378,
+"tags": {
+"amenity": "school"
+},
+"ward": "Đặc khu Vân Đồn"
+},
+{
+"id": "way/686444620",
+"name": "Công An huyện Vân Đồn",
+"lon": 107.421509,
+"lat": 21.07223,
+"tags": {
+"amenity": "police"
+},
+"ward": "Đặc khu Vân Đồn"
+},
+{
+"id": "way/746193220",
+"name": "Cửa khẩu Bắc Luân 2",
+"lon": 107.993383,
+"lat": 21.538762,
+"tags": {
+"barrier": "border_control"
+},
+"ward": "Phường Móng Cái 1"
+},
+{
+"id": "way/907370033",
+"name": "Bưu điện Cô Tô",
+"lon": 107.765873,
+"lat": 20.971999,
+"tags": {
+"amenity": "post_office"
+},
+"ward": "Đặc khu Cô Tô"
+},
+{
+"id": "way/907370034",
+"name": "Huyện ủy - HĐND - UBND huyện Cô Tô",
+"lon": 107.765741,
+"lat": 20.973341,
+"tags": {
+"amenity": "townhall"
+},
+"ward": "Đặc khu Cô Tô"
+},
+{
+"id": "way/907370041",
+"name": "Tòa án Nhân dân huyện Cô Tô",
+"lon": 107.764895,
+"lat": 20.973966,
+"tags": {
+"amenity": "courthouse"
+},
+"ward": "Đặc khu Cô Tô"
+},
+{
+"id": "way/907370044",
+"name": "Công an huyện Cô Tô",
+"lon": 107.766052,
+"lat": 20.971278,
+"tags": {
+"amenity": "police"
+},
+"ward": "Đặc khu Cô Tô"
+},
+{
+"id": "way/907370049",
+"name": "Trường Tiểu học Thị trấn Cô Tô",
+"lon": 107.765917,
+"lat": 20.970263,
+"tags": {
+"amenity": "school"
+},
+"ward": "Đặc khu Cô Tô"
+},
+{
+"id": "way/907370057",
+"name": "Trường Trung học cơ sở Thị trấn Cô Tô",
+"lon": 107.765625,
+"lat": 20.969704,
+"tags": {
+"amenity": "school"
+},
+"ward": "Đặc khu Cô Tô"
+},
+{
+"id": "way/908006194",
+"name": "Bệnh viện Đa khoa khu vực Vân Đồn (cơ sở 2)",
+"lon": 107.770018,
+"lat": 20.972707,
+"tags": {
+"amenity": "hospital"
+},
+"ward": "Đặc khu Cô Tô"
+},
+{
+"id": "way/1002180001",
+"name": "Trường Trung học phổ thông Bạch Đằng",
+"lon": 106.804657,
+"lat": 20.943794,
+"tags": {
+"amenity": "school"
+},
+"ward": "Phường Quảng Yên"
+},
+{
+"id": "way/1033801699",
+"name": "Trạm thu phí cầu Bạch Đằng",
+"lon": 106.784901,
+"lat": 20.862961,
+"tags": {
+"barrier": "toll_booth"
+},
+"ward": "Phường Liên Hòa"
+},
+{
+"id": "way/1091279924",
+"name": "Trạm Thu phí Cầu Bạch Đằng",
+"lon": 106.784783,
+"lat": 20.862888,
+"tags": {
+"barrier": "toll_booth"
+},
+"ward": "Phường Liên Hòa"
+},
+{
+"id": "way/1199412857",
+"name": "Bến xe khách Cái Rồng",
+"lon": 107.427757,
+"lat": 21.075369,
+"tags": {
+"amenity": "bus_station"
+},
+"ward": "Đặc khu Vân Đồn"
+},
+{
+"id": "way/1209944959",
+"name": "Nhà khách UBND huyện Cô Tô",
+"lon": 107.76361,
+"lat": 20.971802,
+"tags": {
+"tourism": "guest_house"
+},
+"ward": "Đặc khu Cô Tô"
+},
+{
+"id": "way/1209944970",
+"name": "Nhà thờ Giáo họ Cô Tô",
+"lon": 107.767472,
+"lat": 20.968026,
+"tags": {
+"amenity": "place_of_worship"
+},
+"ward": "Đặc khu Cô Tô"
+},
+{
+"id": "way/1386950013",
+"name": "Bệnh viện Đa khoa khu vực Tiên Yên (cơ sở 2)",
+"lon": 107.2884,
+"lat": 21.271677,
+"tags": {
+"amenity": "hospital"
+},
+"ward": "Xã Ba Chẽ"
+},
+{
+"id": "way/1386950021",
+"name": "Bệnh viện Đa khoa khu vực Tiên Yên (cơ sở 3)",
+"lon": 107.40036,
+"lat": 21.529319,
+"tags": {
+"amenity": "hospital"
+},
+"ward": "Xã Bình Liêu"
+},
+{
+"id": "way/1483440868",
+"name": "Trạm Thu phí Tiên Yên",
+"lon": 107.47615,
+"lat": 21.308707,
+"tags": {
+"barrier": "toll_booth"
+},
+"ward": "Xã Đông Ngũ"
+},
+{
+"id": "way/1567975864",
+"name": "Chùa Ngọa Vân",
+"lon": 106.578905,
+"lat": 21.175904,
+"tags": {
+"amenity": "monastery"
+},
+"ward": "Phường An Sinh"
+},
+{
+"id": "way/1567975867",
+"name": "Thiền viện Trúc Lâm Yên Tử",
+"lon": 106.729601,
+"lat": 21.109785,
+"tags": {
+"amenity": "monastery"
+},
+"ward": "Phường Yên Tử"
+}
+]

@@ -1,0 +1,26 @@
+DỮ LIỆU KHỞI ĐẦU MARKET RESEARCH: THÀNH PHỐ QUẢNG NINH
+
+1. quang_ninh_city_boundary.geojson: địa giới cấp thành phố (mã 22).
+2. quang_ninh_wards_population.geojson: ranh giới 54 đơn vị (30 phường,
+   22 xã, 2 đặc khu) đã gắn số dân. Có thể dùng tệp này cho cả lớp viền
+   hành chính và lớp tô màu dân số. Trường ward_name dùng cho nhãn.
+3. quang_ninh_avg_population_2025_preliminary.csv: bảng UTF-8. Khi nhập
+   Excel/Power Query, đặt ward_code là Text để giữ số 0 đầu. Nối theo mã,
+   không nối theo tên. Ba Chẽ là 06970; Bãi Cháy 06673 có 36.376 người.
+
+Dân số trung bình năm 2025 (sơ bộ), không phải dân số hiện tại.
+Nguồn: Niên giám thống kê tỉnh Quảng Ninh năm 2025, biểu 8, trang 62–63.
+https://thongkequangninh.nso.gov.vn/nien-giam-thong-ke/4
+https://thongkequangninh.nso.gov.vn/storage/manager/niengiam_tk/Xab12QC-a7ff866f-5ded-4e17-be8a-2fcb71c5fd53.pdf#page=62
+Tổng 54 đơn vị: 1.411.579 người.
+
+Địa giới: bản xuất GeoJSON cộng đồng, không phải hồ sơ địa giới pháp lý.
+https://github.com/thanglequoc/vietnamese-provinces-database/releases/tag/v5.2.0
+Tên cấp thành phố áp dụng từ ngày 01/09/2026 theo Nghị quyết 36/2026/QH16.
+https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-quyet-so-36-2026-qh16-thanh-lap-thanh-pho-quang-ninh-tu-1-9-2026-119260903082603583.htm
+
+Tệp giữ tọa độ gốc theo thứ tự [kinh độ, vĩ độ], không đơn giản hóa hình.
+Đã kiểm tra bộ mã, số bản ghi, kiểu hình học, vòng khép kín và tổng dân số.
+Chưa thử hiển thị trong WeMap. Gói chưa có đường/ngõ, POI hoặc tọa độ công ty.
+Trước khi thu thập hàng loạt: thử một vùng, một đường và một điểm bằng
+mẫu WeMap của giảng viên; xác nhận lớp công ty cần toàn bộ hay được lấy mẫu.

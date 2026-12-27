@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Quảng Ninh Market Research V21.1</title>
+<title>Quảng Ninh Atlas – Nghiên cứu thị trường</title>
 <style>:root{color-scheme:light;--ink:#22313d;--heading:#102a3e;--muted:#647682;--line:#dce4e8;--surface:#fff;--canvas:#eef2f4;--accent:#214f63;--accent-hover:#183f51;--teal:#206e76;--navy:#16364b;--matched:#364d86;--osm:#a2adcb;--overture:#2b7d7b;--poi:#bd8543;--shadow:0 2px 8px #20374709;font-family:"Segoe UI",Arial,sans-serif;font-size:14px}
 *{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--canvas);min-width:320px}button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.48}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid #3688a1;outline-offset:2px}[hidden]{display:none!important}h1,h2,h3,p{margin:0}h2,h3{color:var(--heading)}h2{font-size:15px;line-height:1.3}h3{font-size:13px;line-height:1.35;font-weight:650}a{color:#216a80}small{font-size:11px;color:var(--muted)}
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:12px 22px;background:#fff;border-bottom:1px solid var(--line);min-height:69px}.brand{display:flex;align-items:center;gap:12px;min-width:0}.brandmark{width:42px;height:42px;border-radius:9px;background:var(--navy);color:white;display:grid;place-items:center;font-size:17px;font-weight:750;letter-spacing:1px;flex:none}.brand h1{font-size:20px;font-weight:680;letter-spacing:-.45px;line-height:1.25;color:var(--heading)}.brand p{font-size:11px;color:var(--muted);margin-top:4px}.token-form{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}.token-form label{font-size:12px;color:var(--muted);font-weight:600}.token-form input{width:min(220px,36vw);padding:9px 10px;border:1px solid #cdd8de;border-radius:6px;background:#f8fafb}
@@ -911,12 +911,248 @@ body[data-view="overview"] .page-head .subtab.active{background:#1a625d;color:wh
 .market211-detail table{width:100%;font-size:12px}
 .market211-detail .note{margin-bottom:0}
 @media(max-width:700px){.rec-row{grid-template-columns:30px minmax(90px,1fr) 52px 69px 60px;gap:4px;font-size:12px}}
+
+/* A single map workspace layout for quick exploration, map inspection and analysis. */
+#toggle-controls,#toggle-insights,#v9-toggle-left,#v9-toggle-right{display:none!important}
+.map-layout-actions{display:flex;align-items:center;margin-left:auto;flex:none}
+.focus-map-btn{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;background:#f7fbfa;color:#17635a;border-color:#c9ddd7}
+.focus-map-btn[aria-pressed="true"]{background:#176b61;color:white;border-color:#176b61}
+.focus-map-btn span:first-child{font-size:17px;line-height:1}
+body[data-layout="geo"] .map-toolbar{gap:6px 10px}
+body[data-layout="geo"] .map-toolbar>div:first-child{flex:1 1 140px;min-width:0}
+body[data-layout="geo"] .map-actions{margin-left:auto}
+body[data-layout="geo"] .map-layout-actions{margin-left:0}
+.panel-edges{position:absolute;inset:0;z-index:12;pointer-events:none}
+.panel-edge{position:absolute;inset-block:0;width:27px;pointer-events:none}
+.panel-edge-left{left:0}.panel-edge-right{right:0}
+.panel-arrow{position:absolute;top:50%;transform:translateY(-50%);pointer-events:auto;display:grid;place-items:center;min-width:25px;width:25px;height:47px;padding:0;border:1px solid #0b6259;background:#176e65;color:#fff;box-shadow:0 2px 8px #123d3a30;z-index:2;cursor:pointer}
+.panel-edge-left .panel-arrow{left:0;border-radius:0 8px 8px 0}
+.panel-edge-right .panel-arrow{right:0;border-radius:8px 0 0 8px}
+.panel-arrow:hover{background:#0e514b}
+.panel-arrow:focus-visible,.panel-grip:focus-visible,.focus-map-btn:focus-visible{outline:3px solid #d49e38;outline-offset:-3px}
+.panel-chevron{width:10px;height:10px;border-right:2px solid currentColor;border-top:2px solid currentColor;transform:rotate(225deg);margin-left:4px}
+.panel-edge-right .panel-chevron,.panel-edge-left[data-expanded="no"] .panel-chevron{transform:rotate(45deg);margin-left:-4px}
+.panel-edge-right[data-expanded="no"] .panel-chevron{transform:rotate(225deg);margin-left:4px}
+.panel-mobile-label{display:none}
+.panel-grip{position:absolute;top:17%;bottom:17%;width:8px;pointer-events:auto;cursor:col-resize;touch-action:none;border-radius:3px;outline:none}
+.panel-edge-left .panel-grip{left:0}
+.panel-edge-right .panel-grip{right:0}
+.panel-grip:hover,.panel-grip:focus-visible{background:#176b6150}
+.panel-grip:after{content:"";position:absolute;top:calc(50% - 48px);height:15px;width:2px;background:#176b61aa;border-radius:2px;left:3px;box-shadow:0 63px #176b61aa}
+.inspect-empty-state{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:210px;text-align:center;padding:25px 20px;color:#52706f;gap:10px}
+.empty-inspect-mark{font-size:34px;color:#176b61;background:#e8f2ef;display:grid;place-items:center;width:58px;height:58px;border-radius:50%}
+.inspect-empty-state h3{margin:0;color:#193e3d;font-size:17px}.inspect-empty-state p{margin:0;font-size:13px;line-height:1.6;max-width:235px}
+body:not([data-inspect="yes"]) .inspect-empty-state{display:none!important}
+/* Keep the source legends together, in one corner; existing layer switches still control each item. */
+.map-frame .map-legend-stack{position:absolute;bottom:15px;left:13px;z-index:5;display:flex;flex-direction:column;align-items:flex-start;gap:4px;pointer-events:none;max-width:calc(100% - 80px)}
+.map-frame .map-legend-stack #legend-toggle{position:static;min-height:27px;padding:4px 9px;pointer-events:auto;align-self:flex-start}
+.map-frame .map-legend-stack .legend,.map-frame .map-legend-stack .point-legend{position:static;max-width:100%;width:auto;min-width:0;padding:7px 10px;border-radius:6px;pointer-events:auto;margin:0;font-size:11px}
+.map-frame .map-legend-stack .legend strong{margin-bottom:4px}
+.map-frame .map-legend-stack .point-legend span{margin:2px 0}
+body[data-simple="yes"] .map-frame .map-legend-stack #legend-toggle:not([hidden]){display:block!important}
+body[data-simple="yes"] .map-legend-stack .point-legend{display:none!important}
+body[data-view="rec"] .map-legend-stack{display:none}
+@media(min-width:901px){
+ body[data-layout="geo"] #workspace[data-panel-active="yes"]{display:flex!important;flex-flow:row nowrap!important;align-items:stretch;grid-template-columns:none!important;gap:0!important;min-height:0;overflow:hidden}
+ body[data-layout="geo"] #workspace[data-panel-active="yes"]>.map-shell{order:2;flex:1 1 0!important;width:auto!important;min-width:0!important;min-height:0!important;position:relative!important;height:auto!important;visibility:visible!important}
+ body[data-layout="geo"] #workspace[data-panel-active="yes"]>.side,
+ body[data-layout="geo"] #workspace[data-panel-active="yes"]>.simple-panel,
+ body[data-layout="geo"] #workspace[data-panel-active="yes"]>.inspector{
+   min-width:0!important;min-height:0;max-width:none!important;width:auto!important;margin:0;overflow-x:hidden;overflow-y:auto;scrollbar-width:thin;scrollbar-gutter:stable;transition:flex-basis .2s ease,margin .2s ease;flex-shrink:0!important;box-sizing:border-box
+ }
+ body[data-layout="geo"][data-mapfilters="yes"]:not([data-simple="yes"]) #workspace[data-panel-active="yes"]>.side{display:block!important;order:1;flex:0 0 min(var(--panel-left-size,235px),33%);visibility:visible!important;margin-right:12px}
+ body[data-layout="geo"]:not([data-simple="yes"]) #workspace[data-panel-active="yes"]>.inspector{display:block!important;order:3;flex:0 0 min(var(--panel-right-size,420px),54%);visibility:visible!important;margin-left:12px}
+ body[data-layout="geo"][data-simple="yes"] #workspace[data-panel-active="yes"]>.simple-panel{display:block!important;order:1;flex:0 0 min(var(--panel-left-size,370px),48%);visibility:visible!important}
+ body[data-layout="geo"][data-simple="yes"] #workspace[data-panel-active="yes"]>.side,
+ body[data-layout="geo"][data-simple="yes"] #workspace[data-panel-active="yes"]>.inspector,
+ body[data-layout="geo"]:not([data-simple="yes"]) #workspace[data-panel-active="yes"]>.simple-panel,
+ body[data-layout="geo"]:not([data-mapfilters="yes"]) #workspace[data-panel-active="yes"]>.side{display:none!important}
+ body[data-layout="geo"] #workspace[data-panel-active="yes"][data-panel-left="closed"]>.simple-panel,
+ body[data-layout="geo"] #workspace[data-panel-active="yes"][data-panel-left="closed"]>.side,
+ body[data-layout="geo"] #workspace[data-panel-active="yes"][data-panel-right="closed"]>.inspector{
+   flex-basis:0!important;margin:0!important;border-width:0!important;visibility:hidden!important;overflow:hidden!important;pointer-events:none
+ }
+ #workspace[data-panel-active="yes"][data-panel-dragging="yes"]>*{transition:none!important;user-select:none}
+ /* Single scroll region for the map filter/results: the existing pagination limits each page. */
+ body[data-inspect="yes"] #map-filter-panel #pane-list .result-list{max-height:none;overflow:visible}
+ body[data-inspect="yes"] #map-filter-panel #pane-list{min-height:0}
+}
+@media(max-width:900px){
+ body[data-layout="geo"] #workspace[data-panel-active="yes"][data-panel-left="closed"]>.side,
+ body[data-layout="geo"] #workspace[data-panel-active="yes"][data-panel-left="closed"]>.simple-panel,
+ body[data-layout="geo"] #workspace[data-panel-active="yes"][data-panel-right="closed"]>.inspector{display:none!important}
+ .panel-edges{position:static;order:1;display:flex;flex-wrap:wrap;gap:5px;padding:5px 8px;pointer-events:auto;background:#f6f9f8;z-index:auto;border-bottom:1px solid #e2ebe8}
+ .panel-edge{position:static;width:auto;flex:1 1 125px}
+ .panel-grip{display:none!important}
+ .panel-edge .panel-arrow{position:static;transform:none;width:100%;height:33px;display:flex;justify-content:center;gap:9px;border-radius:6px;background:#edf5f3;color:#176b61;border:1px solid #cfdfda;box-shadow:none;padding:4px 8px;font-size:12px}
+ .panel-mobile-label{display:inline;white-space:nowrap}
+ .panel-edge[data-expanded="yes"] .panel-chevron{transform:rotate(-45deg);margin:3px 0 0}
+ .panel-edge[data-expanded="no"] .panel-chevron{transform:rotate(135deg);margin:-3px 0 0}
+ body[data-layout="geo"] .map-toolbar{order:0;flex-direction:row;align-items:center}
+ body[data-layout="geo"] .building-status{order:0}
+ body[data-layout="geo"] .map-frame{order:2}
+ body[data-layout="geo"] .map-foot{order:3}
+ .map-frame .map-legend-stack{bottom:11px;left:8px;gap:3px;max-width:65%}
+ .map-frame .map-legend-stack .legend,.map-frame .map-legend-stack .point-legend{font-size:10px;padding:5px 7px}
+ .map-frame .map-legend-stack #legend-toggle{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){#workspace[data-panel-active="yes"]>*{transition:none!important}}
+@media print{.panel-edges,.map-layout-actions{display:none!important}}
+
+
+/* Local thematic illustrations; these never represent verified buildings or POIs. */
+.market-sectors{grid-column:1/-1;width:100%;min-width:0;background:#fff;border:1px solid #dce6e3;border-radius:12px;padding:18px;box-shadow:var(--shadow)}
+.market-sectors-heading{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:5px 12px;margin:0 0 14px}
+.market-sectors-heading h3{font-size:19px;color:#193e3d;margin:0}
+.market-sectors-heading small{font-size:11px;color:#637a79}
+.market-sector-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.market-sector-card{display:flex;flex-direction:column;min-width:0;width:100%;padding:0;text-align:left;border:1px solid #d7e3e0;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 2px 8px #204a4510;transition:box-shadow .2s,border-color .2s;cursor:pointer;color:#213f44}
+.market-sector-card:hover{border-color:#6ba59b;box-shadow:0 5px 18px #204a4520}
+.market-sector-card:focus-visible{outline:3px solid #168477;outline-offset:2px}
+.market-sector-image{width:100%;aspect-ratio:1247/420;display:block;flex:none;background-image:url("assets/market-scenes.png");background-size:100% 300%;background-repeat:no-repeat;background-color:#dcebe5}
+.market-sector-tourism{background-position:center top}.market-sector-retail{background-position:center center}.market-sector-logistics{background-position:center bottom}
+.market-sector-copy{display:flex;flex-direction:column;gap:7px;padding:15px;flex:1;width:100%}
+.market-sector-copy b{font-size:17px;color:#183f3c}
+.market-sector-copy>span{font-size:13px;line-height:1.45;color:#58716f}
+.market-sector-copy .market-sector-link{font-weight:650;color:#146c65;margin-top:auto;padding-top:3px}
+.heritage-visual{margin:12px 14px 0;border:1px solid #d8e4e0;background:#f7faf9;border-radius:9px;overflow:hidden}
+.heritage-visual-photo{width:100%;aspect-ratio:1247/420;background:url("assets/market-scenes.png") center top/100% 300% no-repeat}
+.heritage-visual>span{display:block;font-size:11px;color:#536c6a;padding:7px 10px}
+@media(max-width:900px){.market-sectors{padding:12px}.market-sector-grid{grid-template-columns:1fr;gap:10px}.market-sector-copy{padding:12px}.market-sectors-heading h3{font-size:17px}}
+@media print{.market-sectors,.heritage-visual{display:none!important}}
+
+/* Leave the edge handles clear of map navigation controls. */
+@media(min-width:901px){
+ #workspace[data-panel-active="yes"][data-panel-kind="inspect"] .map-frame .v9-view,
+ #workspace[data-panel-active="yes"][data-panel-kind="analysis"] .map-frame .v9-view{right:31px}
+}
+@media(max-width:900px){
+ body[data-layout="geo"] #workspace[data-panel-active="yes"]>.map-shell{
+   height:auto!important;min-height:0!important;width:100%!important;flex:none!important;overflow:hidden
+ }
+ body[data-layout="geo"] #workspace[data-panel-active="yes"] .map-frame{
+   height:max(340px,48dvh);min-height:340px;flex:none!important
+ }
+}
+/* Quick view already has point-type chips; only show its legend button for the population layer. */
+body[data-simple="yes"]:has(#simple-layer-population[aria-pressed="false"]) .map-legend-stack #legend-toggle{display:none!important}
+
+/* Readable tabular layout: no per-letter wrapping and no table may expand the page. */
+@media screen {
+ #pane-report #rep-body.rep-body{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:14px;min-width:0;width:100%;max-width:100%;overflow:visible}
+ #rep-body .rep-sec{min-width:0;max-width:100%;padding:18px;overflow:hidden}
+ #rep-body .rep-sec h3{line-height:1.4;margin-bottom:12px}
+ #rep-body .rep-sec p{line-height:1.65;margin:9px 0}
+ #rep-body .rep-sec .rep-list{line-height:1.65}
+ .table-scroll,.atlas-table-wrap,.m-scroll,.market211-scroll{
+   min-width:0;max-width:100%;width:100%;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#9ab8b1 #eff4f3;overscroll-behavior-x:contain;
+ }
+ .table-scroll{margin:8px 0 12px;border:1px solid #dde8e5;border-radius:7px;overflow-y:hidden}
+ .table-scroll:focus-visible{outline:2px solid #22786d;outline-offset:2px}
+ .table-scroll .table19{margin:0}
+ table.table19,table.compare-table{width:100%;min-width:var(--readable-min,0px);table-layout:auto;border-collapse:collapse;line-height:1.5}
+ table.table19 :is(th,td){
+   white-space:normal!important;overflow-wrap:break-word!important;word-break:normal!important;
+   line-height:1.5!important;padding:8px 10px!important;max-width:none!important;
+   vertical-align:middle!important;
+ }
+ table.table19 th{font-weight:650;white-space:normal!important;overflow-wrap:break-word!important;text-align:left}
+ table.table19 :is(th,td)[data-col-kind="text"]{min-width:var(--col-min,145px)}
+ table.table19 :is(th,td)[data-col-kind="mixed"]{min-width:var(--col-min,125px)}
+ table.table19 :is(th,td)[data-col-kind="number"]{min-width:var(--col-min,94px)}
+ table.table19 :is(th,td)[data-col-kind="center"]{min-width:var(--col-min,92px)}
+ table.table19 :is(th,td)[data-col-kind="rank"]{min-width:50px;width:50px!important}
+ table.table19 td[data-align19="number"]{white-space:nowrap!important;text-align:right!important}
+ table.table19 th[data-align19="number"]{text-align:right!important;white-space:normal!important}
+ table.table19 td[data-align19="rank"],table.table19 td[data-align19="center"]{text-align:center!important;white-space:normal!important}
+ table.table19 button{word-break:normal!important;overflow-wrap:break-word!important}
+ .table19 tbody tr:nth-child(even){background:#fafcfb}
+ .table19 tbody tr:hover{background:#eef7f3}
+ #rep-body .rep-table:has(th:nth-child(10)){min-width:var(--readable-min,1140px)}
+ #rep-body .rep-table td[data-align19="text"]{font-weight:500}
+ #rep-body .rep-table:has(th:nth-child(3)) td:first-child[data-col-kind="text"]{font-weight:650}
+ #market-comparison .m-scroll table{table-layout:fixed;min-width:max(var(--readable-min,0px),205px)}
+ #market-comparison .m-scroll .table19 th{white-space:normal!important;overflow-wrap:break-word!important;word-break:normal!important}
+ #market-comparison .m-scroll .table19 td{word-break:normal!important;overflow-wrap:break-word!important}
+ #market-comparison .m-scroll .table19 :is(th,td):first-child{min-width:200px!important}
+ #market-comparison .m-scroll th:not(:first-child){text-align:right!important}
+ .atlas-table-wrap .atlas-table.table19{min-width:max(890px,var(--readable-min,0px))}
+ /* Inputs, section headings and flexible lists must also fit a resized panel. */
+ #workspace .section,#workspace .rep-sec,#workspace .fin-site,#workspace .page-head,#workspace .tab-body{min-width:0}
+ #workspace .field,#workspace textarea{max-width:100%;min-width:0}
+ #workspace .section h3,#workspace .page-title-row h2,#workspace .fw-item b,#workspace .simple-place-row strong{overflow-wrap:break-word;word-break:normal}
+ .fw-item{grid-template-columns:28px minmax(0,1fr) auto;min-width:0}
+ .fw-item>*{min-width:0}
+ .fw-tools{flex-wrap:wrap;justify-content:flex-end}
+ .fw-note{max-width:100%}
+ .rec-table,.rec-scroll{max-width:100%;min-width:0}
+ .atlas-rank-row{min-width:0}
+ .atlas-rank-name{min-width:0;overflow-wrap:break-word}
+ .atlas-rank-row b{min-width:0;flex:0 1 auto;text-align:right}
+}
+@media screen and (max-width:900px){
+ #rep-body .rep-sec{padding:13px}
+ #pane-report #rep-body.rep-body{display:flex;flex-direction:column;gap:10px}
+ #rep-body>*{width:100%;max-width:100%}
+ table.table19 :is(th,td){font-size:12px!important;padding:7px 8px!important}
+}
+@media print {
+ #print-report{display:block!important;width:100%!important;overflow:visible!important}
+ #print-report .rep-sec{display:block;border:0;box-shadow:none;padding:0;margin:0 0 14pt;overflow:visible!important}
+ #print-report .rep-sec h3{font-size:12pt;break-after:avoid;margin:10pt 0 5pt}
+ #print-report .table-scroll,#print-report .atlas-table-wrap,#print-report .m-scroll,#print-report .market211-scroll{display:block!important;width:100%;max-width:none;overflow:visible!important;border:0;margin:0}
+ #print-report table{width:100%!important;min-width:0!important;table-layout:fixed!important;margin:5pt 0 8pt}
+ #print-report :is(th,td){min-width:0!important;max-width:none!important;width:auto!important;font-size:9pt!important;line-height:1.4!important;padding:4pt!important;white-space:normal!important;overflow-wrap:break-word!important;word-break:normal!important;vertical-align:top!important}
+ #print-report th{background:#edf4f2!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #print-report :is(th,td):first-child{width:24%!important}
+ #print-report :is(th,td)[data-col-kind="rank"]{width:9%!important}
+ #print-report tr:has(>td[data-col-kind="rank"]:first-child) td:nth-child(2),#print-report tr:has(>th[data-col-kind="rank"]:first-child) th:nth-child(2){width:23%!important}
+ #print-report thead{display:table-header-group}
+ #print-report tr{break-inside:avoid}
+ #print-report .print-table-part{font-size:9pt;color:#526766;margin:5pt 0;break-after:avoid}
+}
+
+/* Responsive header and KPI cards: keep navigation and figures readable on phones. */
+@media screen and (max-width:900px){
+ .topbar,body[data-simple="yes"] .topbar{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 12px;align-items:center;padding:10px 12px}
+ .topbar .brand,body[data-simple="yes"] .topbar .brand{grid-column:1;grid-row:1;min-width:0;max-width:100%;flex:none;gap:8px}
+ .topbar .brand h1{white-space:nowrap;font-size:17px}
+ .topbar .search-wrap{grid-column:2;grid-row:1;order:0;min-width:0;width:100%;margin:0}
+ .topbar .v9-search{min-width:0;width:100%}
+ .topbar .quick-actions,body[data-simple="yes"] .topbar .quick-actions{grid-column:1/-1;grid-row:2;min-width:0;width:100%;display:flex;justify-content:space-between;gap:3px;margin:0}
+ .topbar .quick-nav,.topbar .quick-tools>summary{font-size:12px;white-space:nowrap;padding:8px 5px}
+ .topbar .quick-tools{flex:none}
+ body[data-layout="wide"] #pane-overview .ov-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ #pane-overview .ov-kpi{padding:12px;min-width:0}
+ #pane-overview .ov-kpi b{font-size:clamp(19px,5vw,25px);white-space:normal;overflow-wrap:normal}
+}
+@media screen and (max-width:350px){
+ .topbar .quick-nav,.topbar .quick-tools>summary{font-size:11px;padding:7px 3px}
+ .topbar .brand h1{font-size:15px}
+ #pane-overview .ov-kpi b{font-size:19px}
+}
+@media screen{
+ #rep-body .rep-table:has(th:nth-child(10)) :is(th,td):first-child{position:sticky;left:0;background:#f5f9f7;z-index:2}
+ #rep-body .rep-table:has(th:nth-child(10)) th:first-child{background:#e6f1ef!important}
+ #market-comparison .m-scroll .table19 td[data-align19="text"]{text-align:left!important}
+}
+@media print{
+ html,body{height:auto!important;max-height:none!important;overflow:visible!important;background:#fff!important}
+ #print-report{font-family:"DejaVu Sans",Arial,"Liberation Sans",sans-serif;font-variant-numeric:normal}
+ #print-report table{font-variant-numeric:normal}
+ #print-report :is(h1,h2,h3,.print-table-part){break-after:avoid-page;page-break-after:avoid}
+ #print-report thead{display:table-header-group!important;break-inside:avoid-page;page-break-inside:avoid;break-after:avoid-page;page-break-after:avoid}
+ #print-report tr{break-inside:avoid-page;page-break-inside:avoid}
+ #print-report table:has(tbody tr):not(:has(tbody tr:nth-child(16))){break-inside:avoid-page;page-break-inside:avoid}
+}
+
+@media print{#print-report caption.print-table-part{caption-side:top;text-align:left;padding:4pt 0;margin:0;break-after:avoid;page-break-after:avoid}}
 </style>
 <link rel="stylesheet" href="vendor/wemap-gl.css">
 </head>
 <body>
 <header class="topbar">
-<div class="brand"><div class="brandmark"><svg viewBox="0 0 40 40" width="38" height="38" fill="none"><path fill="#75dfcc" d="M2 26L9 12L13 11L16 17L21 5L26 6L33 26Z"/><path d="M3 29Q11 26 20 29T37 29M7 34Q13 32 20 34T33 34" stroke="white" stroke-width="2.4"/></svg></div><div><h1>Quảng Ninh</h1><p>Market Research V21</p></div></div>
+<div class="brand"><div class="brandmark"><svg viewBox="0 0 40 40" width="38" height="38" fill="none"><path fill="#75dfcc" d="M2 26L9 12L13 11L16 17L21 5L26 6L33 26Z"/><path d="M3 29Q11 26 20 29T37 29M7 34Q13 32 20 34T33 34" stroke="white" stroke-width="2.4"/></svg></div><div><h1>Quảng Ninh</h1><p>Market Research</p></div></div>
 <div class="search-wrap"><input id="v9-search" class="v9-search" type="search" autocomplete="off" spellcheck="false" placeholder="Tìm địa điểm, tên đường, cửa hàng…" aria-label="Tìm kiếm xã, phường, công ty, POI"><div id="v9-search-results" class="v9-search-results" hidden></div></div>
 <div class="quick-actions">
 <button id="map19-nav" class="quick-nav" type="button">Bản đồ</button><button id="quick-map" class="quick-nav" type="button">Khảo sát nhanh</button>
@@ -975,7 +1211,7 @@ body[data-view="overview"] .page-head .subtab.active{background:#1a625d;color:wh
   <div class="simple-source">Dữ liệu GIS và cơ sở ghi nhận trong mẫu. Không phải dữ liệu trực tiếp về lượt khách hoặc giá thuê.</div>
  </div>
  </aside>
- <aside class="side panel" aria-label="Bộ lọc và lớp bản đồ">
+ <aside id="map-filter-panel" class="side panel" aria-label="Bộ lọc và lớp bản đồ">
   <div class="panel-head"><h2>Bộ lọc bản đồ</h2><span class="subtle">Lọc dữ liệu bản đồ</span></div>
   <div class="tabs" aria-label="Điều khiển bản đồ"><button class="tab active" id="left-tab-filters" aria-pressed="true">Bộ lọc</button><button class="tab" id="left-tab-layers" aria-pressed="false">6 lớp dữ liệu</button></div><div id="left-pane-filters">
   <div class="section filter-section">
@@ -1011,9 +1247,9 @@ body[data-view="overview"] .page-head .subtab.active{background:#1a625d;color:wh
   </div>
   <div class="section source-summary"><h3>Phạm vi dữ liệu</h3><p class="note">Điểm kinh doanh có thể gồm nhiều chi nhánh của một pháp nhân; bộ dữ liệu chọn mẫu, không đại diện toàn thị trường.</p></div></div>
  </aside>
- <section class="map-shell panel">
+ <section id="map-shell" class="map-shell panel">
   <div class="map-toolbar"><div><h2 id="map-scope">Toàn Quảng Ninh</h2><span id="status" role="status">Đang tải WeMap…</span></div>
-<div class="map-actions"><button class="btn small" id="fit-all" disabled>Xem toàn tỉnh</button><button class="btn small" id="toggle-controls">Ẩn bộ lọc</button><button class="btn small" id="toggle-insights">Ẩn thông tin</button></div></div>
+<div class="map-actions"><button class="btn small" id="fit-all" disabled>Xem toàn tỉnh</button><button class="btn small" id="toggle-controls">Ẩn bộ lọc</button><button class="btn small" id="toggle-insights">Ẩn thông tin</button></div><div class="map-layout-actions" id="map-layout-actions" hidden><button type="button" id="map-focus-mode" class="btn small focus-map-btn" aria-pressed="false" title="Thu gọn các bảng để tập trung bản đồ"><span aria-hidden="true">⛶</span> <span id="map-focus-label">Tập trung bản đồ</span></button></div></div>
 <div id="building-status" class="building-status" role="status" hidden></div>
 <div class="map-frame">
    <button class="btn small" id="fit-sample" disabled>Đến các cơ sở</button><button type="button" id="simple-mobile-details" class="simple-mobile-details" hidden>Xem thông tin vị trí ↓</button><div id="map" aria-label="Bản đồ trực tuyến Quảng Ninh"></div>
@@ -1021,13 +1257,23 @@ body[data-view="overview"] .page-head .subtab.active{background:#1a625d;color:wh
    <div class="empty" id="empty">
     <div class="empty-card"><div class="empty-icon" aria-hidden="true">⌖</div><h3 id="empty-title">Đang mở bản đồ Quảng Ninh</h3><p id="empty-detail">Bạn có thể dùng bộ lọc và so sánh trong lúc chờ bản đồ.</p></div>
    </div>
-   <button class="btn small" id="legend-toggle" hidden>Ẩn chú giải</button><div class="map-prompt" id="map-prompt" hidden>Nhấp vị trí cần phân tích trên bản đồ</div>
-   <div class="legend" id="legend" hidden><strong>Mật độ dân số (người/km²)</strong><div id="legend-items"></div></div>
-   <div class="point-legend" id="point-legend" hidden><div id="legend-business"><span><i class="dot overture"></i>Cơ sở trong mẫu</span></div><span id="legend-poi"><i class="dot poi"></i>Địa điểm (POI)</span></div>
+   <div class="map-prompt" id="map-prompt" hidden>Nhấp vị trí cần phân tích trên bản đồ</div>
+   <div class="map-legend-stack"><button class="btn small" id="legend-toggle" hidden>Ẩn chú giải</button><div class="legend" id="legend" hidden><strong>Mật độ dân số (người/km²)</strong><div id="legend-items"></div></div>
+   <div class="point-legend" id="point-legend" hidden><div id="legend-business"><span><i class="dot overture"></i>Cơ sở trong mẫu</span></div><span id="legend-poi"><i class="dot poi"></i>Địa điểm (POI)</span></div></div>
   </div>
   <div class="map-foot">© OpenStreetMap contributors · Overture Maps Foundation · Niên giám Quảng Ninh 2025 · Microsoft Global ML Building Footprints (CDLA-Permissive-2.0) · Google Open Buildings (CC BY 4.0)</div>
+  <div class="panel-edges" aria-label="Điều khiển bảng bên">
+  <div class="panel-edge panel-edge-left" id="panel-edge-left" hidden>
+    <div class="panel-grip" id="panel-grip-left" role="separator" tabindex="0" aria-label="Điều chỉnh chiều rộng bảng bên trái" aria-orientation="vertical"></div>
+    <button class="panel-arrow" id="panel-arrow-left" type="button" aria-expanded="true" aria-label="Thu gọn bảng bên trái"><span class="panel-chevron" aria-hidden="true"></span><span class="panel-mobile-label" id="panel-label-left">Bộ lọc</span></button>
+   </div>
+   <div class="panel-edge panel-edge-right" id="panel-edge-right" hidden>
+    <div class="panel-grip" id="panel-grip-right" role="separator" tabindex="0" aria-label="Điều chỉnh chiều rộng bảng bên phải" aria-orientation="vertical"></div>
+    <button class="panel-arrow" id="panel-arrow-right" type="button" aria-expanded="true" aria-label="Thu gọn bảng bên phải"><span class="panel-chevron" aria-hidden="true"></span><span class="panel-mobile-label" id="panel-label-right">Thông tin</span></button>
+   </div>
+   </div>
  </section>
- <aside class="inspector panel" aria-label="Kết quả nghiên cứu">
+ <aside id="map-inspector-panel" class="inspector panel" aria-label="Kết quả nghiên cứu">
   <div class="page-head">
    
    <div class="page-title-row"><h2 id="page-title">Bản đồ</h2><span class="page-scope" id="scope-caption">Toàn Quảng Ninh</span></div>
@@ -1039,6 +1285,20 @@ body[data-view="overview"] .page-head .subtab.active{background:#1a625d;color:wh
     <div class="ov-kpis" id="ov-kpis"></div>
     <p class="note" id="ov-note"></p>
    </div>
+   <section class="market-sectors" aria-label="Khám phá ngành kinh doanh">
+    <div class="market-sectors-heading"><h3>Khám phá thị trường theo ngành</h3><small>Ảnh minh họa AI, không phải ảnh hiện trạng</small></div>
+    <div class="market-sector-grid">
+     <button type="button" class="market-sector-card" onclick="uxIndustryChange('hotel');setTab('rec')">
+      <span class="market-sector-image market-sector-tourism" aria-hidden="true"></span><span class="market-sector-copy"><b>Du lịch &amp; lưu trú</b><span>Khảo sát khu vực gần điểm thu hút khách</span><span class="market-sector-link">Tìm địa bàn →</span></span>
+     </button>
+     <button type="button" class="market-sector-card" onclick="uxIndustryChange('retail');setTab('rec')">
+      <span class="market-sector-image market-sector-retail" aria-hidden="true"></span><span class="market-sector-copy"><b>Thương mại &amp; bán lẻ</b><span>Phân tích dân cư, tiện ích và cơ sở cùng ngành</span><span class="market-sector-link">Tìm địa bàn →</span></span>
+     </button>
+     <button type="button" class="market-sector-card" onclick="uxIndustryChange('logistics');setTab('rec')">
+      <span class="market-sector-image market-sector-logistics" aria-hidden="true"></span><span class="market-sector-copy"><b>Công nghiệp &amp; logistics</b><span>Khảo sát giao thông và vị trí kinh doanh</span><span class="market-sector-link">Tìm địa bàn →</span></span>
+     </button>
+    </div>
+   </section>
    <div class="section ov-pop19">
     <h3>Phân bố dân số theo địa bàn</h3>
     <div id="ov-top-pop" class="ov-top"></div>
@@ -1223,6 +1483,7 @@ body[data-view="overview"] .page-head .subtab.active{background:#1a625d;color:wh
    <div class="section"><h3>Danh sách rút gọn 2–3 nơi</h3><p class="subtle" id="atlas-shortlist-note"></p><div id="atlas-shortlist"></div><div id="atlas-shortlist-compare"></div></div>
   </div>
   <div class="tab-body" id="pane-heritage" hidden>
+    <div class="heritage-visual"><div class="heritage-visual-photo" aria-hidden="true"></div><span>Phong cảnh minh họa AI · không phải ảnh thực địa</span></div>
    <div class="section">
     <h3>Bản đồ địa danh</h3>
     <p class="subtle">Chọn nhóm địa danh để hiện trên bản đồ. Bấm một địa danh trong danh sách hoặc trên bản đồ để xem chi tiết.</p>
@@ -1274,6 +1535,7 @@ body[data-view="overview"] .page-head .subtab.active{background:#1a625d;color:wh
    <div class="section"><h3>Checklist tối thiểu</h3><div id="fw-checklist" class="fw-checklist"></div></div>
   </div>
   <div class="tab-body" id="pane-details" hidden>
+   <div id="inspect-empty-state" class="inspect-empty-state" hidden><span aria-hidden="true" class="empty-inspect-mark">⌖</span><h3>Thông tin đối tượng</h3><p>Chọn một địa bàn, đường, điểm kinh doanh hoặc POI trên bản đồ để xem hồ sơ.</p></div>
    <div class="section detail-scroll"><div id="details"></div></div>
   </div>
   <details class="section export-section"><summary>Xuất kết quả</summary><div class="button-row"><button id="export-business" class="btn small">Cơ sở · CSV</button><button id="export-poi" class="btn small">Địa điểm · CSV</button></div><div class="button-row"><button id="export-compare" class="btn small" disabled>CSV so sánh</button><button id="export-report" class="btn small primary">In khảo sát / PDF</button></div><button class="btn full" id="print-compare" disabled>In so sánh / PDF</button><p class="note">Xuất theo bộ lọc đã áp dụng; báo cáo gồm thống kê và phương pháp.</p></details>
@@ -2362,6 +2624,7 @@ function printReport(compareOnly=false){
  if(m.radius&&m.industry&&m.sorted.length)reportBody.append(makeTable(['Tên điểm (tối đa 5)','Khoảng cách km'],m.sorted.slice(0,5).map(i=>[i.feature.properties.company_name,number2(i.distance)])));
  }if(compareOnly&&comparisonSnapshot){let c=comparisonSnapshot;add('h2','So sánh khu vực');add('p','So sánh toàn đơn vị, độc lập với phạm vi lọc chính.');reportBody.append(makeTable(...areaGrid19(c)))}
  add('h2','Nguồn và giới hạn');add('p','Nguồn: Ranh giới GIS v5.2.0; Niên giám thống kê Quảng Ninh 2025 (sơ bộ); OpenStreetMap © contributors (ODbL); Overture Maps Foundation, Places 2026-12-16.0 (Meta, Microsoft; CDLA-Permissive-2.0). Số liệu kinh doanh thuộc mẫu khảo sát.','print-note');add('p','Bộ dữ liệu điểm kinh doanh từ các nguồn bản đồ, gồm cả chi nhánh và cơ sở kinh doanh; không phải toàn bộ pháp nhân. POI có thể trùng điểm kinh doanh. Cùng ngành không chứng minh cạnh tranh trực tiếp. Bán kính dùng khoảng cách Haversine; diện tích xấp xỉ πr² tính cả nước và phần ngoài tỉnh. Chiều dài đường/lối đi đo theo WGS84 sau khi cắt theo xã, loại đường xây dựng/đề xuất; đường trên ranh giới có thể tính ở cả hai đơn vị. Không phải báo cáo thị phần hoặc dự báo doanh thu.','print-note');
+ if(typeof preparePrintableTables==='function')preparePrintableTables(reportBody);
  reportBody.hidden=false;window.print();reportBody.hidden=true;
 }
 function marketStart(){
@@ -4012,6 +4275,7 @@ function setPage(name, opts) {
   }
   if (typeof simpleOnPage==='function')simpleOnPage(name,visible);
   if(typeof inspectPage19==='function')inspectPage19(was);
+  window.atlasPanels?.sync();
   if (ready && map && typeof map.resize === 'function') { try { map.resize(); setTimeout(()=>map && map.resize(),80); } catch (e) { /* ignore */ } }
 }
 
@@ -4257,6 +4521,7 @@ function fwPrint() {
   const rows=fwState.stops.map((s,i)=>{const l=fwState.route?.legs[i];return '<tr><td>'+(i+1)+'</td><td>'+esc(s.name)+'</td><td>'+esc(s.ward)+'</td><td>'+(l?fwNum(l.distance/1000):'—')+'</td><td>'+(l?fwDuration(l.duration):'—')+'</td><td>'+esc(s.note)+'</td></tr>';}).join('');
   const r=fwStats();
   box.innerHTML='<h1>Kế hoạch khảo sát — Quảng Ninh</h1><p>Xuất phát: '+esc(fwState.start?.name||'Chưa chọn')+'</p><p>'+r.n+' điểm · '+(r.km==null?'Chưa tính lộ trình':fwNum(r.km)+' km · '+fwDuration(fwState.route.duration))+'</p><table><thead><tr><th>STT</th><th>Điểm</th><th>Xã/phường</th><th>Km chặng</th><th>Thời gian dự kiến</th><th>Ghi chú</th></tr></thead><tbody>'+rows+'</tbody></table><p>Ô tô · OSRM / © OpenStreetMap contributors · Không phải giao thông thời gian thực.</p>';
+  if(typeof preparePrintableTables==='function')preparePrintableTables(box);
   try { window.print(); } catch (e) { /* ignore */ }
 }
 
@@ -5674,7 +5939,8 @@ function repInit() {
     pr.replaceChildren();
     const h = document.createElement('h1'); h.textContent = 'Báo cáo nghiên cứu thị trường — ' + projectIndustry().name; pr.append(h);
     for (const n of [...$('rep-body').children]) pr.append(typeof n.cloneNode === 'function' ? n.cloneNode(true) : n);
-    const p = document.createElement('p'); p.className = 'print-note'; p.textContent = 'Xuất từ Quảng Ninh Atlas v14 · Số liệu tĩnh tại thời điểm in; trọng số, giả định tài chính và dữ liệu người dùng nhập do người dùng đặt.'; pr.append(p);
+    const p = document.createElement('p'); p.className = 'print-note'; p.textContent = 'Xuất từ Quảng Ninh Atlas · Số liệu tĩnh tại thời điểm in; trọng số, giả định tài chính và dữ liệu người dùng nhập do người dùng đặt.'; pr.append(p);
+    if(typeof preparePrintableTables==='function')preparePrintableTables(pr);
     try { window.print(); } catch (e) { /* ignore */ }
   };
   $('rep-csv').onclick = () => {
@@ -5868,7 +6134,7 @@ function simpleApplyMode(on){
  $('quick-tools').open=false;
  if(on){$('v9-hint').hidden=true;$('v9-card').hidden=true;for(const k of SIMPLE_LAYERS){const cb=checkboxes.find(c=>c.dataset.layer===k);if(cb)cb.checked=simpleState.layerState[k];}}
  else {simpleSetPicking(false);if(simpleState.expertLayers)for(const c of checkboxes)if(c.dataset.layer in simpleState.expertLayers)c.checked=simpleState.expertLayers[c.dataset.layer];}
- if(ready)syncVisibility();simpleLayers();simpleSetActiveNav();simpleMapDraw();simpleResize();if(typeof buildingOnMode==='function')buildingOnMode(on);
+ if(ready)syncVisibility();simpleLayers();simpleSetActiveNav();simpleMapDraw();simpleResize();if(typeof buildingOnMode==='function')buildingOnMode(on);window.atlasPanels?.sync();
 }
 function simpleEnter(view='home'){
  if(!simpleState.on){
@@ -6042,6 +6308,7 @@ function simpleRender(){
   for(const p of simpleState.hits||[])body.append(simpleBtn(p.label+' · '+p.kind,()=>simpleSelect(p,false),'simple-place-row'));
  }
  simpleSetActiveNav();simpleMapDraw();
+ if(prev18!==now18&&v!=='home')window.atlasPanels?.simpleSelection();
 }
 function simpleToggleSave(p){
  const list=simplePlaces(),i=list.findIndex(x=>simpleSame(x,p));
@@ -6084,7 +6351,7 @@ function simpleInit(){
  $('simple-industry').onchange=()=>{uxIndustryChange($('simple-industry').value);simpleRender();};
  $('quick-map').onclick=simpleHome;$('quick-saved').onclick=()=>simpleEnter('saved');$('quick-finance').onclick=simpleOpenFinance;$('quick-field').onclick=()=>simpleExpert('fieldwork');$('quick-report').onclick=simpleReport;
  $('quick-advanced').onclick=()=>simpleExpert('overview');$('quick-settings').onclick=()=>{$('quick-tools').open=false;$('config').showModal();};$('quick-help').onclick=()=>{$('quick-tools').open=false;$('guide').showModal();};
- $('simple-back').onclick=simpleHome;$('simple-mobile-details').onclick=()=>{const el=$('simple-panel');if(el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'start'});};$('simple-reset-map').onclick=()=>{simpleState.place=null;simpleHome();if(ready)fit([raw.city],10);};
+ $('simple-back').onclick=simpleHome;$('simple-mobile-details').onclick=()=>{window.atlasPanels?.open('left');const el=$('simple-panel');if(el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'start'});};$('simple-reset-map').onclick=()=>{simpleState.place=null;simpleHome();if(ready)fit([raw.city],10);};
  $('simple-pick').onclick=()=>{if(simpleState.picking){regionMode('region');simpleMsg('Đã hủy chọn vị trí.');return}regionMode('point');simpleSetPicking(true);};
  for(const k of SIMPLE_LAYERS)$('simple-layer-'+k).onclick=()=>{const c=checkboxes.find(b=>b.dataset.layer===k);if(!c)return;c.checked=!c.checked;simpleState.layerState[k]=c.checked;syncVisibility();simpleLayers();};
  $('simple-compare-csv').onclick=async()=>{if(typeof buildingLoadCircles==='function')await buildingLoadCircles(simplePlaces(),abRadius());const d=simpleCompareData();downloadCsv('vi_tri_da_luu.csv',['Ngành','Bán kính (km)',...d.headers],d.rows.map(r=>[projectIndustry().short,abRadius(),...r]));};$('simple-compare-field').onclick=simpleField;
@@ -6338,7 +6605,7 @@ function inspectDraw19(){
 }
 function inspectClear19(){
  inspectSelected19=null;inspectCandidates19=[];inspectDraw19();
- if(inspectMode19()){$('details').replaceChildren();$('pane-details').classList.remove('has-selection19');}
+ if(inspectMode19()){$('details').replaceChildren();$('pane-details').classList.remove('has-selection19');window.atlasPanels?.selection(false);}
 }
 function inspectEnabled19(kind,f){
  if(kind==='building')return buildingState.enabled;
@@ -6361,7 +6628,7 @@ function inspectHeading19(title,kind){
  const d=$('details');d.replaceChildren();$('pane-details').classList.add('has-selection19');
  const head=simpleEl('div','inspect-heading19'),text=simpleEl('div');text.append(simpleEl('small','',kind),simpleEl('h3','',title));
  const b=simpleBtn('×',inspectClear19,'simple-close');b.setAttribute('aria-label','Bỏ chọn đối tượng');head.append(text,b);d.append(head);
- if(document.querySelector)document.querySelector('.inspector').scrollTop=0;return d;
+ if(document.querySelector)document.querySelector('.inspector').scrollTop=0;window.atlasPanels?.selection(true);return d;
 }
 function inspectSelect19(kind,f){
  if(!f)return;
@@ -6439,23 +6706,70 @@ function inspectEnter19(){
  if(simpleState.on){simpleApplyMode(false);simpleState.place=null;regionClear();simpleMapDraw();}
  setTab('map');inspectPage19('');if(ready)syncMapResults();
 }
+// Give each column a predictable readable minimum; scroll within the table, never the page.
+function tableColumnKind(label,values,metrics,index){
+ const isNum=s=>/^[+-]?[\d.,]+(?:\s*(?:%|đ|₫|km(?:²|\/km²)?|m²|người(?:\/km²)?|điểm|đơn|ng\/km²|\/\s*\d+|=))?$/i.test(s.trim());
+ const missing=s=>/^(—|-|Chưa có|Không có|Chưa đủ dữ liệu)$/i.test(s.trim());
+ const real=values.filter(s=>s&&!missing(s));
+ if(/^(STT|Hạng|Thứ hạng)$/i.test(label))return 'rank';
+ if(/^(Chọn|Thao tác|Trạng thái|Mức xác minh|Đã khảo sát)$/i.test(label))return 'center';
+ if(index===0||/^(Khu vực|Địa bàn|Xã[,/ ]|Đơn vị$|Mặt bằng|Điểm$|Tên|Nội dung|Ghi chú|Tiêu chí|Kịch bản|Nhóm)/i.test(label)&&!(real.length>0&&real.every(isNum)))return 'text';
+ if(real.length&&real.every(isNum))return 'number';
+ if(metrics&&index>0)return 'mixed';
+ // For unpopulated metric values retain numeric alignment only if the heading indicates a quantity.
+ if(!real.length&&/^(Dân số|Diện tích|Mật độ|Số lượng|Khoảng cách|Km |Độ phủ|Điểm|Trọng số|Đóng góp|Doanh thu|Chi phí)/i.test(label))return 'number';
+ return 'text';
+}
 function tableStyle19(t){
  const head=t.tHead?.rows[0];if(!head)return;
  t.classList.add('table19');
  const rows=Array.from(t.tBodies).flatMap(b=>Array.from(b.rows));
  const h=Array.from(head.cells).map(c=>c.textContent.trim());
- const metrics=/^(Chỉ số|Chỉ tiêu)( |$)/i.test(h[0]);
- const isNum=s=>/^[+-]?[\d.,]+(?:\s*(?:%|đ|₫|km(?:²|\/km²)?|m²|người(?:\/km²)?|điểm|đơn|ng\/km²|\/\s*\d+|=))?$/.test(s.trim());
+ const metrics=/^(Chỉ số|Chỉ tiêu|Nội dung)( |$)/i.test(h[0]);
+ let minimum=0;
+ const num=s=>/^[+-]?[\d.,]+(?:\s*(?:%|đ|₫|km(?:²|\/km²)?|m²|người(?:\/km²)?|điểm|đơn|ng\/km²|\/\s*\d+|=))?$/i.test(s.trim());
  const missing=s=>/^(—|-|Chưa có|Không có|Chưa đủ dữ liệu)$/i.test(s.trim());
  for(let i=0;i<h.length;i++){
-  const label=h[i],cs=rows.map(r=>r.cells[i]).filter(Boolean),values=cs.map(c=>c.textContent.trim()).filter(s=>s&&!missing(s));
-  let type='text';
-  if(/^(STT|Hạng|Thứ hạng)$/i.test(label))type='rank';
-  else if(/^(Chọn|Thao tác|Trạng thái|Mức xác minh)$/i.test(label))type='center';
-  else if((values.length&&values.every(isNum))||(/^(Dân số|Diện tích|Mật độ|Số lượng|Khoảng cách|Km |Độ phủ|Điểm|Trọng số|Đóng góp|Doanh thu|Chi phí)/i.test(label)&&!/^Điểm$/.test(label)))type='number';
-  else if(metrics&&i>0)type='mixed';
+  const cs=rows.map(r=>r.cells[i]).filter(Boolean),values=cs.map(c=>c.textContent.trim());
+  const type=tableColumnKind(h[i],values,metrics,i);
+  const base=type==='rank'?50:type==='center'?92:type==='number'?94:type==='mixed'?125:145;
+  const min=Math.max(base,h[i].length>45?210:h[i].length>26?145:0);
+  minimum+=min;
+  head.cells[i].dataset.colKind=type;head.cells[i].style.setProperty('--col-min',min+'px');
   head.cells[i].dataset.align19=type==='mixed'?'number':type;
-  for(const c of cs)c.dataset.align19=type==='mixed'?(isNum(c.textContent)||missing(c.textContent)?'number':'text'):type;
+  for(const c of cs){c.dataset.colKind=type;c.style.setProperty('--col-min',min+'px');c.dataset.align19=type==='mixed'?(num(c.textContent)||missing(c.textContent)?'number':'text'):type;}
+ }
+ t.style.setProperty('--readable-min',minimum+'px');
+ // Existing scroll wrappers stay in place, including the sticky comparison table.
+ // Moving only the table into a wrapper preserves DOM references, listeners, data and keyboard interaction.
+ const parent=t.parentElement;
+ if(parent&&!t.closest('#print-report')&&!parent.matches('.table-scroll,.m-scroll,.atlas-table-wrap,.market211-scroll')){
+  const scroll=document.createElement('div');scroll.className='table-scroll';scroll.setAttribute('role','region');
+  scroll.setAttribute('aria-label','Bảng dữ liệu, cuộn ngang khi cần');
+  // Focusable scroll region enables keyboard navigation if it overflows.
+  scroll.tabIndex=0;
+  parent.insertBefore(scroll,t);scroll.append(t);
+ }
+}
+// Printed reports have a finite page width. Split wide tables into column groups,
+// repeating the identifier column(s), without changing the screen table or CSV export.
+function preparePrintableTables(root){
+ if(!root?.querySelectorAll)return;
+ for(const t of Array.from(root.querySelectorAll('table'))){
+  const head=t.tHead?.rows[0];if(!head)continue;
+  const headers=Array.from(head.cells).map(c=>c.textContent);
+  if(headers.length<=6){tableStyle19(t);continue;}
+  const repeat=/^(STT|Hạng|Thứ hạng)$/i.test(headers[0].trim())?2:1;
+  const rows=Array.from(t.tBodies).flatMap(b=>Array.from(b.rows)).map(r=>Array.from(r.cells).map(c=>c.textContent));
+  const keep=Array.from({length:repeat},(_,i)=>i);
+  const parts=Math.ceil((headers.length-repeat)/(6-repeat));
+  for(let offset=repeat,part=1;offset<headers.length;offset+=6-repeat,part++){
+   const indices=[...keep,...Array.from({length:Math.min(6-repeat,headers.length-offset)},(_,i)=>offset+i)];
+   const label=document.createElement('caption');label.className='print-table-part';label.textContent='Bảng tiếp nối '+part+'/'+parts+' · lặp lại cột nhận diện';
+   const chunk=makeTable(indices.map(i=>headers[i]),rows.map(r=>indices.map(i=>r[i]??'')),t.className);
+   chunk.insertBefore(label,chunk.firstChild);t.parentElement.insertBefore(chunk,t);tableStyle19(chunk);
+  }
+  t.remove();
  }
 }
 function init19(){
@@ -6469,7 +6783,7 @@ function init19(){
  document.querySelectorAll('table').forEach(tableStyle19);
  const observer=new MutationObserver(records=>{
   const tables=new Set();for(const r of records){const t=r.target.closest?.('table');if(t)tables.add(t);for(const node of r.addedNodes){if(node.nodeType!==1)continue;if(node.matches('table'))tables.add(node);node.querySelectorAll('table').forEach(t=>tables.add(t));}}
-  tables.forEach(tableStyle19);
+  tables.forEach(t=>{if(t.isConnected)tableStyle19(t)});
  });
  observer.observe(document.body,{childList:true,subtree:true});
  inspectEnter19();if(ready)inspectSetup19();
@@ -6552,6 +6866,142 @@ function initMulti19(){
  $('export-compare').onclick=()=>{if(comparisonSnapshot)downloadCsv('Quang_Ninh_So_sanh_khu_vuc.csv',...areaGrid19(comparisonSnapshot,false))};
 }
 if(document.querySelector&&$('m-list'))initMulti19();
+
+'use strict';
+/* Layout-only state. Existing filters, project, map camera and analysis are never reset here. */
+function panelContext(layout, simple, filters, page, view) {
+  if(layout!=='geo')return {key:'wide',left:false,right:false};
+  if(simple==='yes')return {key:'quick',left:true,right:false};
+  return {key:page+':'+view,left:filters==='yes',right:true};
+}
+function panelInitialState(context) {
+  return {left:true,right:context.key!=='map:dashboard',focus:false,restore:null,widths:{}};
+}
+function panelToggleState(state,side) {
+  if(state.focus){state.focus=false;state.restore=null;}
+  state[side]=!state[side];
+}
+function panelFocusState(state,context) {
+  if(state.focus){const previous=state.restore;state.focus=false;state.restore=null;
+    if(previous){state.left=previous.left;state.right=previous.right;}return;}
+  state.restore={left:state.left,right:state.right};state.focus=true;
+  if(context.left)state.left=false;if(context.right)state.right=false;
+}
+function panelSelectionState(state,on) {
+  if(!state.focus)state.right=!!on;
+}
+function atlasPanelController(){
+ const ws=$('workspace'),shell=$('map-shell'),simple=$('simple-panel'),filter=$('map-filter-panel'),inspector=$('map-inspector-panel');
+ const focus=$('map-focus-mode'), states=new Map();
+ let ctx=null, current=null, resizeFrame=0, resizeEnd=0, dragging=false;
+ const sides=['left','right'];
+ const els=Object.fromEntries(sides.map(side=>[side,{edge:$('panel-edge-'+side),button:$('panel-arrow-'+side),grip:$('panel-grip-'+side),label:$('panel-label-'+side)}]));
+ function readContext(){const b=document.body.dataset;return panelContext(b.layout,b.simple,b.mapfilters,b.page,b.view)}
+ function getState(c){if(!states.has(c.key))states.set(c.key,panelInitialState(c));return states.get(c.key)}
+ function leftPanel(){return ctx.key==='quick'?simple:filter}
+ function screenWidth(){return Math.max(0,ws.clientWidth||window.innerWidth||0)}
+ function resizeMap(){if(ready&&map&&typeof map.resize==='function'){try{map.resize()}catch(e){console.warn('Không thể cập nhật kích thước bản đồ',e)}}}
+ function queueResize(){if(!resizeFrame){resizeFrame=requestAnimationFrame(()=>{resizeFrame=0;resizeMap()})}clearTimeout(resizeEnd);resizeEnd=setTimeout(resizeMap,230)}
+ function limits(side){
+   const quick=ctx.key==='quick';
+   return {min:side==='left'?(quick?270:200):280,max:side==='left'?(quick?500:400):650};
+ }
+ function budget(){
+   return Math.max(0,screenWidth()-(window.innerWidth<=1100?360:460)-36);
+ }
+ function dimensions(){
+   const w=screenWidth(),narrow=window.innerWidth<=1250;
+   const standard={left:ctx.key==='quick'?370:narrow?210:235,right:ctx.key==='map:dashboard'?(narrow?300:320):Math.min(580,Math.max(340,w*.42))};
+   const result={};
+   for(const side of sides){const {min,max}=limits(side);result[side]=Math.max(min,Math.min(max,current.widths[side]||standard[side]));}
+   const opened=sides.filter(side=>ctx[side]&&current[side]);
+   const minimum=opened.reduce((sum,side)=>sum+limits(side).min,0);
+   const desired=opened.reduce((sum,side)=>sum+result[side],0);
+   const available=Math.max(minimum,budget());
+   if(desired>available&&desired>minimum){
+     const scale=(available-minimum)/(desired-minimum);
+     for(const side of opened){const min=limits(side).min;result[side]=Math.floor(min+(result[side]-min)*scale);}
+   }
+   return result;
+ }
+ function bounds(side){
+   const {min,max}=limits(side),other=side==='left'?'right':'left';
+   const occupied=ctx[other]&&current[other]?dimensions()[other]:0;
+   return {min,max:Math.max(min,Math.min(max,budget()-occupied))};
+ }
+ function width(side){return dimensions()[side]}
+ function render(){
+   if(!ctx||!current)return;
+   const active=ctx.key!=='wide';
+   ws.dataset.panelActive=active?'yes':'no';
+   ws.dataset.panelLeft=ctx.left&&current.left?'open':'closed';
+   ws.dataset.panelRight=ctx.right&&current.right?'open':'closed';
+   ws.dataset.panelKind=ctx.key==='quick'?'quick':ctx.key==='map:dashboard'?'inspect':'analysis';
+   // Explicitly deactivate closed panel content; its state and DOM remain intact.
+   const closed=(el,on)=>{el.inert=on;if(on)el.setAttribute('aria-hidden','true');else el.removeAttribute('aria-hidden')};
+   closed(filter,active&&(!(ctx.left&&ctx.key!=='quick')||!current.left));
+   closed(simple,active&&(!(ctx.left&&ctx.key==='quick')||!current.left));
+   closed(inspector,active&&(!ctx.right||!current.right));
+   if(active){
+     // Widths belong to each map view. CSS independently caps them at small desktop widths.
+     for(const side of sides){if(ctx[side]){const {min,max}=bounds(side), value=width(side);
+       ws.style.setProperty('--panel-'+side+'-size',value+'px');
+       els[side].grip.setAttribute('aria-valuemin',String(Math.round(min)));
+       els[side].grip.setAttribute('aria-valuemax',String(Math.round(max)));
+       els[side].grip.setAttribute('aria-valuenow',String(Math.round(value)));
+     }}
+   }
+   for(const side of sides){
+     const e=els[side], available=active&&ctx[side], expanded=available&&current[side];
+     e.edge.hidden=!available;
+     e.edge.dataset.expanded=expanded?'yes':'no';e.grip.hidden=!expanded;
+     const label=side==='left'?(ctx.key==='quick'?'Khảo sát':'Bộ lọc'):(ctx.key==='map:dashboard'?'Thông tin':'Phân tích');
+     e.label.textContent=(expanded?'Ẩn ':'Hiện ')+label.toLowerCase();
+     e.button.setAttribute('aria-expanded',String(expanded));
+     e.button.setAttribute('aria-controls',side==='left'?(ctx.key==='quick'?'simple-panel':'map-filter-panel'):'map-inspector-panel');
+     e.button.setAttribute('aria-label',(expanded?'Thu gọn ':'Mở ')+label.toLowerCase());
+     e.button.title=(expanded?'Thu gọn ':'Mở ')+label.toLowerCase()+(expanded?' · kéo vạch cạnh để đổi chiều rộng':'');
+   }
+   $('map-layout-actions').hidden=!active;
+   focus.setAttribute('aria-pressed',String(current.focus));
+   $('map-focus-label').textContent=current.focus?'Khôi phục bố cục':'Tập trung bản đồ';
+   focus.title=current.focus?'Khôi phục trạng thái các bảng trước khi tập trung':'Thu gọn các bảng để tập trung bản đồ';
+   $('inspect-empty-state').hidden=!(active&&ctx.key==='map:dashboard'&&!$('pane-details').classList.contains('has-selection19'));
+   queueResize();
+ }
+ function sync(){const next=readContext();ctx=next;current=getState(next);render()}
+ function toggle(side){sync();if(!ctx[side])return;panelToggleState(current,side);render()}
+ function open(side){sync();if(!ctx[side])return;if(current.focus){current.focus=false;current.restore=null;}current[side]=true;render()}
+ function selection(on){sync();if(ctx.key!=='map:dashboard')return;panelSelectionState(current,on);render()}
+ function simpleSelection(){sync();if(ctx.key==='quick'&&!current.focus){current.left=true;render()}}
+ function setWidth(side,value){const {min,max}=bounds(side);current.widths[side]=Math.max(min,Math.min(max,value));render()}
+ for(const side of sides){
+   const e=els[side];
+   e.button.onclick=()=>toggle(side);
+   e.grip.addEventListener('pointerdown',event=>{
+     if(event.button!==0||window.innerWidth<=900||!current[side])return;
+     event.preventDefault();
+     const start=event.clientX,initial=(side==='left'?leftPanel():inspector).getBoundingClientRect().width, key=ctx.key;
+     dragging=true;ws.dataset.panelDragging='yes';e.grip.setPointerCapture(event.pointerId);
+     const move=ev=>{if(!dragging||ctx.key!==key)return;setWidth(side,initial+(ev.clientX-start)*(side==='left'?1:-1));};
+     const end=()=>{dragging=false;delete ws.dataset.panelDragging;e.grip.removeEventListener('pointermove',move);e.grip.removeEventListener('pointerup',end);e.grip.removeEventListener('pointercancel',end);e.grip.removeEventListener('lostpointercapture',end);queueResize();};
+     e.grip.addEventListener('pointermove',move);e.grip.addEventListener('pointerup',end);e.grip.addEventListener('pointercancel',end);e.grip.addEventListener('lostpointercapture',end);
+   });
+   e.grip.addEventListener('keydown',ev=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(ev.key))return;ev.preventDefault();const {min,max}=bounds(side);setWidth(side,ev.key==='Home'?min:ev.key==='End'?max:width(side)+(ev.key==='ArrowRight'?1:-1)*(side==='left'?1:-1)*(ev.shiftKey?40:10));});
+   e.grip.addEventListener('dblclick',()=>{delete current.widths[side];render()});
+ }
+ focus.onclick=()=>{sync();if(ctx.key==='wide')return;panelFocusState(current,ctx);render()};
+ // Legacy controls remain for old code/tests, but share the same state and are not duplicated in the visible UI.
+ for(const [id,side] of [['toggle-controls','left'],['toggle-insights','right'],['v9-toggle-left','left'],['v9-toggle-right','right']])$(id).onclick=()=>toggle(side);
+ window.addEventListener('resize',()=>{sync()});
+ if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>queueResize()).observe(shell);
+ ws.addEventListener('transitionend',queueResize);
+ return {sync,open,selection,simpleSelection};
+}
+// Existing logic tests use a minimal DOM with no actual layout engine.
+if(document.querySelector&&typeof requestAnimationFrame==='function'){
+ window.atlasPanels=atlasPanelController();window.atlasPanels.sync();
+}
 </script>
 </body>
 </html>

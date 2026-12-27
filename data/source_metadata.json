@@ -1,0 +1,70 @@
+{
+  "version": "21.1",
+  "checked_on": "2026-12-26",
+  "product": "Quảng Ninh Atlas — hệ thống hỗ trợ nghiên cứu thị trường và lựa chọn địa điểm kinh doanh",
+  "datasets": [
+    {
+      "id": "wards",
+      "name": "Đơn vị hành chính cấp xã (54)",
+      "source": "ThangLeQuoc/vietnamese-provinces-database (GeoJSON ranh giới, 11Mar2026) + HuyChuong/vietnam-administrative-units (thuộc tính)",
+      "license": "CC BY 4.0 (diachiviet.com)",
+      "period": "2025 (sau sắp xếp ĐVHC)",
+      "limits": "Ranh giới mô phỏng cho hiển thị; diện tích tính trắc địa nên có thể lệch nhẹ số công bố."
+    },
+    {
+      "id": "population",
+      "name": "Dân số sơ bộ 2025",
+      "source": "Niên giám thống kê Quảng Ninh 2025, biểu 8, tr. 62-63",
+      "license": "Xem nguồn niên giám",
+      "period": "2025",
+      "limits": "Dân số trung bình sơ bộ 2025 theo địa bàn, không phải lượng khách."
+    },
+    {
+      "id": "roads",
+      "name": "43.351 đoạn đường/lối đi",
+      "source": "OpenStreetMap qua Geofabrik vietnam-latest.osm.pbf",
+      "license": "ODbL 1.0 © OpenStreetMap contributors",
+      "period": "2026-12",
+      "limits": "Đếm đoạn, không đếm số đường riêng biệt; chỉ 3.888 đoạn có tên; tách 'ngõ hẻm' theo lớp OSM là chỉ tiêu proxy."
+    },
+    {
+      "id": "pois",
+      "name": "2.002 POI",
+      "source": "OpenStreetMap (tag amenity/shop/tourism/leisure/office/railway…)",
+      "license": "ODbL 1.0 © OpenStreetMap contributors",
+      "period": "2026-12",
+      "limits": "Điểm tiện ích trong mẫu bản đồ; không đầy đủ, không phải danh sách cơ sở đăng ký."
+    },
+    {
+      "id": "companies",
+      "name": "5.039 địa điểm kinh doanh phân tích",
+      "source": "OpenStreetMap + đối chiếu Công báo (QĐ 42/2026/QĐ-TTg) và Overture Places 2026-12-16.0",
+      "license": "ODbL 1.0; Overture CDLA-Permissive-2.0",
+      "period": "2026-12",
+      "limits": "A: bằng chứng pháp nhân liên kết. B: đối chiếu danh tính và địa điểm. C: nguồn bản đồ. Có cả chi nhánh. Dữ liệu gốc 5.044 bản ghi; gộp 5 ID trùng theo V21_aliases.json. Không phải 5.039 pháp nhân."
+    },
+    {
+      "id": "heritage",
+      "name": "35 địa danh, 9 sự kiện, 6 cửa ngõ, 5 bước thủ tục",
+      "source": "Wikipedia tiếng Việt, OpenStreetMap, Cổng TTĐT tỉnh Quảng Ninh (quangninh.gov.vn)",
+      "license": "CC BY-SA (Wikipedia); ODbL (OSM)",
+      "period": "2026-12",
+      "limits": "4 sự kiện có nguồn tỉnh, 5 nguồn thứ cấp; ngày âm lịch chưa quy đổi; không phải văn bản pháp lý."
+    },
+    {
+      "id": "cost_sample",
+      "name": "Giá thuê / chi phí mặt bằng",
+      "source": "CHƯA CÓ DỮ LIỆU THU THẬP — người dùng tự nhập trong tab Tài chính",
+      "license": "—",
+      "period": "—",
+      "limits": "Không suy rộng thành giá trung bình tỉnh; mọi con số tài chính là giả định của người dùng."
+    }
+  ],
+  "method_notes": [
+    "Khoảng cách dùng Haversine (đường chim bay), không phải đường bộ và không phải isochrone.",
+    "Diện tích vùng tròn = πr²; nếu vùng cắt biển hoặc ngoài địa bàn, mẫu số vẫn là diện tích hình tròn.",
+    "Không cộng dân số xã chỉ vì vòng tròn cắt qua xã; dân số cấp xã chỉ hiển thị làm bối cảnh.",
+    "Trọng số MCDA là cấu hình khởi tạo để thử độ nhạy, không phải kết quả kiểm định kinh doanh.",
+    "Chỉ báo cạnh tranh tính riêng MCDA: số điểm cùng loại/ngành trên 1.000 dân; chưa đủ bằng chứng để xác nhận đối thủ thực tế. Khi chọn loại hình, phân biệt cùng loại, khả năng thay thế và nhóm còn lại chưa phân loại."
+  ]
+}

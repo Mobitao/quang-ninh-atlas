@@ -1,0 +1,1782 @@
+[
+{
+"id": "node/994065796",
+"name": "Động Mê Cung",
+"group": "Thiên nhiên",
+"kind": "natural:cave_entrance",
+"lon": 107.084576,
+"lat": 20.834106,
+"tags": {
+"natural": "cave_entrance"
+},
+"ward": "Phường Hồng Gai",
+"ward_code": "06685"
+},
+{
+"id": "node/1501604252",
+"name": "马通顺山",
+"group": "Thiên nhiên",
+"kind": "natural:peak",
+"lon": 107.382633,
+"lat": 21.595217,
+"tags": {
+"natural": "peak"
+},
+"ward": "Xã Bình Liêu",
+"ward_code": "06838"
+},
+{
+"id": "node/1608499060",
+"name": "Chùa Cái Bầu",
+"group": "Tâm linh",
+"kind": "amenity:place_of_worship",
+"lon": 107.504898,
+"lat": 21.121917,
+"tags": {},
+"ward": "Đặc khu Vân Đồn",
+"ward_code": "06994"
+},
+{
+"id": "node/3099046008",
+"name": "Mũi Sa Vĩ",
+"group": "Du lịch, tham quan",
+"kind": "tourism:viewpoint",
+"lon": 108.069177,
+"lat": 21.492422,
+"tags": {
+"tourism": "viewpoint",
+"natural": "cape"
+},
+"ward": "Phường Móng Cái 1",
+"ward_code": "06712"
+},
+{
+"id": "node/3494811567",
+"name": "Hang Bồ Nâu",
+"group": "Thiên nhiên",
+"kind": "natural:cave_entrance",
+"lon": 107.088863,
+"lat": 20.850515,
+"tags": {
+"natural": "cave_entrance"
+},
+"ward": "Phường Hồng Gai",
+"ward_code": "06685"
+},
+{
+"id": "node/3494812595",
+"name": "Hang Sửng Sốt",
+"group": "Thiên nhiên",
+"kind": "natural:cave_entrance",
+"lon": 107.091255,
+"lat": 20.843997,
+"tags": {
+"natural": "cave_entrance"
+},
+"ward": "Phường Hồng Gai",
+"ward_code": "06685"
+},
+{
+"id": "node/3560283504",
+"name": "Hang Luồn Cave Entrance",
+"group": "Di sản, danh thắng",
+"kind": "tourism:attraction",
+"lon": 107.094871,
+"lat": 20.853091,
+"tags": {
+"tourism": "attraction",
+"natural": "cave_entrance"
+},
+"ward": "Phường Hồng Gai",
+"ward_code": "06685"
+},
+{
+"id": "node/3724371247",
+"name": "Trần Quốc Tảng",
+"group": "Du lịch, tham quan",
+"kind": "tourism:artwork",
+"lon": 107.369083,
+"lat": 21.025992,
+"tags": {
+"tourism": "artwork"
+},
+"ward": "Phường Cửa Ông",
+"ward_code": "06781"
+},
+{
+"id": "node/3887702636",
+"name": "Skall Cave",
+"group": "Thiên nhiên",
+"kind": "natural:cave_entrance",
+"lon": 107.107077,
+"lat": 20.835554,
+"tags": {
+"natural": "cave_entrance"
+},
+"ward": "Phường Hồng Gai",
+"ward_code": "06685"
+},
+{
+"id": "node/3887713515",
+"name": "Hang Nic",
+"group": "Thiên nhiên",
+"kind": "natural:cave_entrance",
+"lon": 107.107883,
+"lat": 20.834983,
+"tags": {
+"natural": "cave_entrance"
+},
+"ward": "Phường Hồng Gai",
+"ward_code": "06685"
+},
+{
+"id": "node/4155614989",
+"name": "Buddha Temple",
+"group": "Tâm linh",
+"kind": "amenity:place_of_worship",
+"lon": 107.496516,
+"lat": 20.875792,
+"tags": {},
+"ward": "Đặc khu Vân Đồn",
+"ward_code": "06994"
+},
+{
+"id": "node/4453536667",
+"name": "Núi Bài Thơ",
+"group": "Thiên nhiên",
+"kind": "natural:peak",
+"lon": 107.078293,
+"lat": 20.948321,
+"tags": {
+"natural": "peak"
+},
+"ward": "Phường Hồng Gai",
+"ward_code": "06685"
+},
+{
+"id": "node/4599216290",
+"name": "Đinh Thường-90 Lê Lương",
+"group": "Du lịch, tham quan",
+"kind": "tourism:viewpoint",
+"lon": 107.5968,
+"lat": 21.351548,
+"tags": {
+"tourism": "viewpoint"
+},
+"ward": "Xã Đầm Hà",
+"ward_code": "06895"
+},
+{
+"id": "node/4631597517",
+"name": "Khe Nà",
+"group": "Thiên nhiên",
+"kind": "natural:peak",
+"lon": 107.1713,
+"lat": 21.233932,
+"tags": {
+"natural": "peak"
+},
+"ward": "Xã Kỳ Thượng",
+"ward_code": "06979"
+},
+{
+"id": "node/4634238323",
+"name": "Núi Cao Ba Lanh",
+"group": "Thiên nhiên",
+"kind": "natural:peak",
+"lon": 107.574723,
+"lat": 21.576379,
+"tags": {
+"natural": "peak",
+"wikipedia": "vi:Cao Ba Lanh",
+"wikidata": "Q10744197"
+},
+"ward": "Xã Hoành Mô",
+"ward_code": "06841"
+},
+{
+"id": "node/4634244862",
+"name": "Núi Cao Xiêm",
+"group": "Thiên nhiên",
+"kind": "natural:peak",
+"lon": 107.488339,
+"lat": 21.520277,
+"tags": {
+"natural": "peak"
+},
+"ward": "Xã Hoành Mô",
+"ward_code": "06841"
+},
+{
+"id": "node/4634244883",
+"name": "Núi Quảng Nam Châu",
+"group": "Thiên nhiên",
+"kind": "natural:peak",
+"lon": 107.611148,
+"lat": 21.566416,
+"tags": {
+"natural": "peak"
+},
+"ward": "Xã Hoành Mô",
+"ward_code": "06841"
+},
+{
+"id": "node/4698488290",
+"name": "công ty CP TM&XD Tiến Dũng Quảng Ninh",
+"group": "Tâm linh",
+"kind": "amenity:place_of_worship",
+"lon": 106.793085,
+"lat": 21.032009,
+"tags": {},
+"ward": "Phường Vàng Danh",
+"ward_code": "06820"
+},
+{
+"id": "node/4698512741",
+"name": "Chua Hang Son",
+"group": "Tâm linh",
+"kind": "amenity:place_of_worship",
+"lon": 106.664123,
+"lat": 21.025067,
+"tags": {},
+"ward": "Phường Yên Tử",
+"ward_code": "06832"
+},
+{
+"id": "node/4730928605",
+"name": "Động Thiên Cung",
+"group": "Thiên nhiên",
+"kind": "natural:cave_entrance",
+"lon": 107.017211,
+"lat": 20.912681,
+"tags": {
+"natural": "cave_entrance"
+},
+"ward": "Phường Bãi Cháy",
+"ward_code": "06673"
+},
+{
+"id": "node/4730928606",
+"name": "Hang Đầu Gỗ",
+"group": "Thiên nhiên",
+"kind": "natural:cave_entrance",
+"lon": 107.01866,
+"lat": 20.911213,
+"tags": {
+"natural": "cave_entrance"
+},
+"ward": "Phường Bãi Cháy",
+"ward_code": "06673"
+},
+{
+"id": "node/4775482115",
+"name": "Núi Nàng Tiên",
+"group": "Thiên nhiên",
+"kind": "natural:peak",
+"lon": 107.515184,
+"lat": 20.95589,
+"tags": {
+"natural": "peak"
+},
+"ward": "Đặc khu Vân Đồn",
+"ward_code": "06994"
+},
+{
+"id": "node/4775482116",
+"name": "Núi Vạn Hoa",
+"group": "Thiên nhiên",
+"kind": "natural:peak",
+"lon": 107.574251,
+"lat": 21.191204,
+"tags": {
+"natural": "peak"
+},
+"ward": "Đặc khu Vân Đồn",
+"ward_code": "06994"
+},
+{
+"id": "node/4778026926",
+"name": "Khu 4 thi trấn cái rồng huyện van don tinh quảng ninh",
+"group": "Di tích lịch sử – văn hoá",
+"kind": "historic:castle",
+"lon": 107.421762,
+"lat": 21.068168,
+"tags": {
+"historic": "castle"
+},
+"ward": "Đặc khu Vân Đồn",
+"ward_code": "06994"
+},
+{
+"id": "node/4886986961",
+"name": "Núi Yên Tử",
+"group": "Thiên nhiên",
+"kind": "natural:peak",
+"lon": 106.714928,
+"lat": 21.160783,
+"tags": {
+"natural": "peak",
+"wikipedia": "vi:Núi Yên Tử",
+"wikidata": "Q10802059"
+},
+"ward": "Phường Yên Tử",
+"ward_code": "06832"
+},
+{
+"id": "node/4936727363",
+"name": "Thác sông Mooc",
+"group": "Di sản, danh thắng",
+"kind": "tourism:attraction",
+"lon": 107.570813,
+"lat": 21.554249,
+"tags": {
+"tourism": "attraction"
+},
+"ward": "Xã Hoành Mô",
+"ward_code": "06841"
+},
+{
+"id": "node/5269460121",
+"name": "Nui da chong mountain - Rocky Husband",
+"group": "Du lịch, tham quan",
+"kind": "tourism:viewpoint",
+"lon": 106.872525,
+"lat": 21.036422,
+"tags": {
+"tourism": "viewpoint"
+},
+"ward": "Xã Quảng La",
+"ward_code": "07054"
+},
+{
+"id": "node/5395107122",
+"name": "Bảo tàng Quảng Ninh",
+"group": "Di sản, danh thắng",
+"kind": "tourism:museum",
+"lon": 107.097556,
+"lat": 20.948677,
+"tags": {
+"tourism": "museum"
+},
+"ward": "Phường Hồng Gai",
+"ward_code": "06685"
+},
+{
+"id": "node/5784054226",
+"name": "Biểu tượng du lịch ngã ba Trà Cổ",
+"group": "Di sản, danh thắng",
+"kind": "tourism:attraction",
+"lon": 108.011721,
+"lat": 21.483943,
+"tags": {
+"tourism": "attraction"
+},
+"ward": "Phường Móng Cái 1",
+"ward_code": "06712"
+},
+{
+"id": "node/5790023521",
+"name": "Núi Tổ Chim",
+"group": "Thiên nhiên",
+"kind": "natural:peak",
+"lon": 108.03865,
+"lat": 21.506661,
+"tags": {
+"natural": "peak"
+},
+"ward": "Phường Móng Cái 1",
+"ward_code": "06712"
+},
+{
+"id": "node/5792111783",
+"name": "1364(2)",
+"group": "Di tích lịch sử – văn hoá",
+"kind": "historic:boundary_stone",
+"lon": 107.922292,
+"lat": 21.585732,
+"tags": {
+"historic": "boundary_stone"
+},
+"ward": "Xã Hải Sơn",
+"ward_code": "06724"
+},
+{
+"id": "node/5792111796",
+"name": "1367(2)",
+"group": "Di tích lịch sử – văn hoá",
+"kind": "historic:boundary_stone",
+"lon": 107.954883,
+"lat": 21.535994,
+"tags": {
+"historic": "boundary_stone"
+},
+"ward": "Phường Móng Cái 2",
+"ward_code": "06709"
+},
+{
+"id": "node/5792111813",
+"name": "1368(2)",
+"group": "Di tích lịch sử – văn hoá",
+"kind": "historic:boundary_stone",
+"lon": 107.966902,
+"lat": 21.535354,
+"tags": {
+"historic": "boundary_stone"
+},
+"ward": "Phường Móng Cái 1",
+"ward_code": "06712"
+},
+{
+"id": "node/5792111814",
+"name": "1368(3)",
+"group": "Di tích lịch sử – văn hoá",
+"kind": "historic:boundary_stone",
+"lon": 107.96475,
+"lat": 21.535358,
+"tags": {
+"historic": "boundary_stone"
+},
+"ward": "Phường Móng Cái 2",
+"ward_code": "06709"
+},
+{
+"id": "node/5792111817",
+"name": "1369(2)",
+"group": "Di tích lịch sử – văn hoá",
+"kind": "historic:boundary_stone",
+"lon": 107.968993,
+"lat": 21.536932,
+"tags": {
+"historic": "boundary_stone"
+},
+"ward": "Phường Móng Cái 1",
+"ward_code": "06712"
+},
+{
+"id": "node/5792111822",
+"name": "1370(1)",
+"group": "Di tích lịch sử – văn hoá",
+"kind": "historic:boundary_stone",
+"lon": 107.979383,
+"lat": 21.54436,
+"tags": {
+"historic": "boundary_stone"
+},
+"ward": "Phường Móng Cái 1",
+"ward_code": "06712"
+},
+{
+"id": "node/5792111829",
+"name": "1371(2)",
+"group": "Di tích lịch sử – văn hoá",
+"kind": "historic:boundary_stone",
+"lon": 107.999442,
+"lat": 21.546736,
+"tags": {
+"historic": "boundary_stone"
+},
+"ward": "Phường Móng Cái 1",
+"ward_code": "06712"
+},
+{
+"id": "node/5792111830",
+"name": "1371(3)",
+"group": "Di tích lịch sử – văn hoá",
+"kind": "historic:boundary_stone",
+"lon": 107.998466,
+"lat": 21.546129,
+"tags": {
+"historic": "boundary_stone"
+},
+"ward": "Phường Móng Cái 1",
+"ward_code": "06712"
+},
+{
+"id": "node/5792111834",
+"name": "1372(1)",
+"group": "Di tích lịch sử – văn hoá",
+"kind": "historic:boundary_stone",
+"lon": 108.008993,
+"lat": 21.54636,
+"tags": {
+"historic": "boundary_stone"
+},
+"ward": "Phường Móng Cái 1",
+"ward_code": "06712"
+},
+{
+"id": "node/5792111839",
+"name": "1373(2)",
+"group": "Di tích lịch sử – văn hoá",
+"kind": "historic:boundary_stone",
+"lon": 108.03457,
+"lat": 21.546034,
+"tags": {
+"historic": "boundary_stone"
+},
+"ward": "Phường Móng Cái 1",
+"ward_code": "06712"
+},
+{
+"id": "node/5792111840",
+"name": "1374",
+"group": "Di tích lịch sử – văn hoá",
+"kind": "historic:boundary_stone",
+"lon": 108.037378,
+"lat": 21.544134,
+"tags": {
+"historic": "boundary_stone"
+},
+"ward": "Phường Móng Cái 1",
+"ward_code": "06712"
+},
+{
+"id": "node/5793654804",
+"name": "Cổng chào tỉnh Quảng Ninh",
+"group": "Du lịch, tham quan",
+"kind": "tourism:artwork",
+"lon": 106.467499,
+"lat": 21.116155,
+"tags": {
+"tourism": "artwork"
+},
+"ward": "Phường An Sinh",
+"ward_code": "07090"
+},
+{
+"id": "node/5803473325",
+"name": "Núi Đỏ",
+"group": "Thiên nhiên",
+"kind": "natural:peak",
+"lon": 107.969398,
+"lat": 21.448837,
+"tags": {
+"natural": "peak"
+},
+"ward": "Phường Móng Cái 1",
+"ward_code": "06712"
+},
+{
+"id": "node/6313934207",
+"name": "Cầu Koi",
+"group": "Du lịch, tham quan",
+"kind": "tourism:viewpoint",
+"lon": 107.072748,
+"lat": 20.955879,
+"tags": {
+"tourism": "viewpoint"
+},
+"ward": "Phường Hồng Gai",
+"ward_code": "06685"
+},
+{
+"id": "node/6314162950",
+"name": "Đài tưởng niệm Liệt sĩ Hạ Long",
+"group": "Di tích lịch sử – văn hoá",
+"kind": "historic:monument",
+"lon": 107.091562,
+"lat": 20.953008,
+"tags": {
+"historic": "monument"
+},
+"ward": "Phường Hồng Gai",
+"ward_code": "06685"
+},
+{
+"id": "node/6314163138",
+"name": "Tượng đài đồng chí Vũ Văn Hiếu",
+"group": "Di tích lịch sử – văn hoá",
+"kind": "historic:memorial",
+"lon": 107.090592,
+"lat": 20.95226,
+"tags": {
+"historic": "memorial"
+},
+"ward": "Phường Hồng Gai",
+"ward_code": "06685"
+},
+{
+"id": "node/6332183385",
+"name": "Đền Trấn Ải Linh Từ",
+"group": "Tâm linh",
+"kind": "amenity:place_of_worship",
+"lon": 107.170691,
+"lat": 20.950537,
+"tags": {},
+"ward": "Phường Hà Tu",
+"ward_code": "06652"
+},
+{
+"id": "node/6356206243",
+"name": "Đền Cao Lâm",
+"group": "Tâm linh",
+"kind": "amenity:place_of_worship:vietnamese_folk",
+"lon": 107.259049,
+"lat": 21.017353,
+"tags": {
+"religion": "vietnamese_folk"
+},
+"ward": "Phường Quang Hanh",
+"ward_code": "06778"
+},
+{
+"id": "node/6367480301",
+"name": "Linh Sơn",
+"group": "Thiên nhiên",
+"kind": "natural:peak",
+"lon": 107.312447,
+"lat": 20.999339,
+"tags": {
+"natural": "peak"
+},
+"ward": "Phường Cửa Ông",
+"ward_code": "06781"
+},
+{
+"id": "node/6367480869",
+"name": "Hòn Một",
+"group": "Thiên nhiên",
+"kind": "natural:peak",
+"lon": 107.315389,
+"lat": 20.997661,
+"tags": {
+"natural": "peak"
+},
+"ward": "Phường Cửa Ông",
+"ward_code": "06781"
+},
+{
+"id": "node/7092510525",
+"name": "Hàng Mã Bà Dung",
+"group": "Tâm linh",
+"kind": "amenity:place_of_worship",
+"lon": 107.27561,
+"lat": 21.008647,
+"tags": {
+"website": "https://hangmabadung.business.site"
+},
+"ward": "Phường Cẩm Phả",
+"ward_code": "06793"
+},
+{
+"id": "node/7168783160",
+"name": "Chùa trình Yên Tử",
+"group": "Tâm linh",
+"kind": "amenity:place_of_worship:buddhist",
+"lon": 106.711864,
+"lat": 21.041882,
+"tags": {
+"religion": "buddhist"
+},
+"ward": "Phường Yên Tử",
+"ward_code": "06832"
+},
+{
+"id": "node/8998746156",
+"name": "Đài liệt sĩ",
+"group": "Di tích lịch sử – văn hoá",
+"kind": "historic:memorial",
+"lon": 107.962354,
+"lat": 21.528238,
+"tags": {
+"historic": "memorial"
+},
+"ward": "Phường Móng Cái 2",
+"ward_code": "06709"
+},
+{
+"id": "node/8998748123",
+"name": "Núi Dực Vọng",
+"group": "Thiên nhiên",
+"kind": "natural:peak",
+"lon": 107.967354,
+"lat": 21.525618,
+"tags": {
+"natural": "peak"
+},
+"ward": "Phường Móng Cái 1",
+"ward_code": "06712"
+},
+{
+"id": "node/9240359646",
+"name": "Di tích Đồn Cao",
+"group": "Di tích lịch sử – văn hoá",
+"kind": "historic:fort",
+"lon": 106.512473,
+"lat": 21.079587,
+"tags": {
+"historic": "fort"
+},
+"ward": "Phường Đông Triều",
+"ward_code": "07093"
+},
+{
+"id": "node/9411874031",
+"name": "Phật hoàng Trần Nhân Tông",
+"group": "Di tích lịch sử – văn hoá",
+"kind": "historic:memorial",
+"lon": 106.716563,
+"lat": 21.157479,
+"tags": {
+"historic": "memorial"
+},
+"ward": "Phường Yên Tử",
+"ward_code": "06832"
+},
+{
+"id": "node/9421157138",
+"name": "An Kỳ Sinh",
+"group": "Di tích lịch sử – văn hoá",
+"kind": "historic:memorial",
+"lon": 106.716996,
+"lat": 21.157039,
+"tags": {
+"historic": "memorial"
+},
+"ward": "Phường Yên Tử",
+"ward_code": "06832"
+},
+{
+"id": "node/9824036844",
+"name": "Tượng Phật A Di Đà",
+"group": "Di tích lịch sử – văn hoá",
+"kind": "historic:memorial",
+"lon": 106.763946,
+"lat": 21.069989,
+"tags": {
+"historic": "memorial"
+},
+"ward": "Phường Uông Bí",
+"ward_code": "06811"
+},
+{
+"id": "node/9824036846",
+"name": "Bảo Tàng Chùa Ba Vàng",
+"group": "Di sản, danh thắng",
+"kind": "tourism:museum",
+"lon": 106.763781,
+"lat": 21.068814,
+"tags": {
+"tourism": "museum"
+},
+"ward": "Phường Uông Bí",
+"ward_code": "06811"
+},
+{
+"id": "node/9824036893",
+"name": "Chánh Điện Chùa Ba Vàng",
+"group": "Tâm linh",
+"kind": "amenity:place_of_worship:buddhist",
+"lon": 106.764295,
+"lat": 21.068688,
+"tags": {
+"religion": "buddhist"
+},
+"ward": "Phường Uông Bí",
+"ward_code": "06811"
+},
+{
+"id": "node/9824036894",
+"name": "Chùa Một Cột",
+"group": "Tâm linh",
+"kind": "amenity:place_of_worship:buddhist",
+"lon": 106.764553,
+"lat": 21.067416,
+"tags": {
+"religion": "buddhist"
+},
+"ward": "Phường Uông Bí",
+"ward_code": "06811"
+},
+{
+"id": "node/9824036900",
+"name": "Tượng Quan Âm",
+"group": "Di tích lịch sử – văn hoá",
+"kind": "historic:memorial",
+"lon": 106.764484,
+"lat": 21.067103,
+"tags": {
+"historic": "memorial"
+},
+"ward": "Phường Uông Bí",
+"ward_code": "06811"
+},
+{
+"id": "node/9959484872",
+"name": "Hòn Dê",
+"group": "Thiên nhiên",
+"kind": "natural:peak",
+"lon": 107.4536,
+"lat": 21.084746,
+"tags": {
+"natural": "peak"
+},
+"ward": "Đặc khu Vân Đồn",
+"ward_code": "06994"
+},
+{
+"id": "node/10703765820",
+"name": "Binh Huong Peak",
+"group": "Thiên nhiên",
+"kind": "natural:peak",
+"lon": 106.780421,
+"lat": 21.075691,
+"tags": {
+"natural": "peak"
+},
+"ward": "Phường Vàng Danh",
+"ward_code": "06820"
+},
+{
+"id": "node/10709724113",
+"name": "Làng đàn nông cụ Hưng Học",
+"group": "Di sản, danh thắng",
+"kind": "tourism:attraction",
+"lon": 106.796177,
+"lat": 20.913862,
+"tags": {
+"tourism": "attraction"
+},
+"ward": "Phường Phong Cốc",
+"ward_code": "07183"
+},
+{
+"id": "node/10738737005",
+"name": "Ðên Mâu Cua Ðông",
+"group": "Tâm linh",
+"kind": "amenity:place_of_worship",
+"lon": 107.471932,
+"lat": 20.824147,
+"tags": {},
+"ward": "Đặc khu Vân Đồn",
+"ward_code": "06994"
+},
+{
+"id": "node/10895510913",
+"name": "Nhà thờ Thanh Lân",
+"group": "Tâm linh",
+"kind": "amenity:place_of_worship:christian",
+"lon": 107.810948,
+"lat": 20.997556,
+"tags": {
+"religion": "christian"
+},
+"ward": "Đặc khu Cô Tô",
+"ward_code": "07192"
+},
+{
+"id": "node/11626065313",
+"name": "1337(1)",
+"group": "Di tích lịch sử – văn hoá",
+"kind": "historic:boundary_stone",
+"lon": 107.661662,
+"lat": 21.610982,
+"tags": {
+"historic": "boundary_stone",
+"start_date": "2001"
+},
+"ward": "Xã Quảng Đức",
+"ward_code": "06931"
+},
+{
+"id": "node/11850475658",
+"name": "Chùa Trúc Lâm đảo Trần",
+"group": "Tâm linh",
+"kind": "amenity:place_of_worship:buddhist",
+"lon": 107.957239,
+"lat": 21.24202,
+"tags": {
+"religion": "buddhist"
+},
+"ward": "Đặc khu Cô Tô",
+"ward_code": "07192"
+},
+{
+"id": "node/12946946822",
+"name": "Núi Mỡ Lợn",
+"group": "Thiên nhiên",
+"kind": "natural:peak",
+"lon": 107.966681,
+"lat": 21.237447,
+"tags": {
+"natural": "peak"
+},
+"ward": "Đặc khu Cô Tô",
+"ward_code": "07192"
+},
+{
+"id": "node/12949080089",
+"name": "Núi Vạn Mặc",
+"group": "Thiên nhiên",
+"kind": "natural:peak",
+"lon": 107.674374,
+"lat": 21.284549,
+"tags": {
+"natural": "peak"
+},
+"ward": "Xã Cái Chiên",
+"ward_code": "06967"
+},
+{
+"id": "node/13264947301",
+"name": "High long mountain",
+"group": "Di sản, danh thắng",
+"kind": "tourism:attraction",
+"lon": 107.245067,
+"lat": 20.998861,
+"tags": {
+"tourism": "attraction"
+},
+"ward": "Phường Quang Hanh",
+"ward_code": "06778"
+},
+{
+"id": "node/13264947401",
+"name": "High long mountain",
+"group": "Di sản, danh thắng",
+"kind": "tourism:attraction",
+"lon": 107.248045,
+"lat": 21.000345,
+"tags": {
+"tourism": "attraction"
+},
+"ward": "Phường Quang Hanh",
+"ward_code": "06778"
+},
+{
+"id": "node/13500908302",
+"name": "Mũi Phương Bắc",
+"group": "Thiên nhiên",
+"kind": "natural:cape",
+"lon": 108.016054,
+"lat": 21.195958,
+"tags": {
+"natural": "cape"
+},
+"ward": "Đặc khu Cô Tô",
+"ward_code": "07192"
+},
+{
+"id": "node/13516003549",
+"name": "Núi Lương Ngọc",
+"group": "Thiên nhiên",
+"kind": "natural:peak",
+"lon": 107.241765,
+"lat": 20.984492,
+"tags": {
+"natural": "peak"
+},
+"ward": "Phường Quang Hanh",
+"ward_code": "06778"
+},
+{
+"id": "node/13570978422",
+"name": "Hang Sửng Sốt",
+"group": "Thiên nhiên",
+"kind": "natural:cave_entrance",
+"lon": 107.090845,
+"lat": 20.843737,
+"tags": {
+"natural": "cave_entrance"
+},
+"ward": "Phường Hồng Gai",
+"ward_code": "06685"
+},
+{
+"id": "node/13720358301",
+"name": "Hùa Long Tiên",
+"group": "Tâm linh",
+"kind": "amenity:place_of_worship",
+"lon": 107.080561,
+"lat": 20.949696,
+"tags": {},
+"ward": "Phường Hồng Gai",
+"ward_code": "06685"
+},
+{
+"id": "node/14081791222",
+"name": "Vuon Cam",
+"group": "Thiên nhiên",
+"kind": "leisure:garden",
+"lon": 107.294443,
+"lat": 21.072463,
+"tags": {
+"leisure": "garden"
+},
+"ward": "Phường Mông Dương",
+"ward_code": "06760"
+},
+{
+"id": "node/14110347667",
+"name": "三那山",
+"group": "Thiên nhiên",
+"kind": "natural:peak",
+"lon": 107.398154,
+"lat": 21.610361,
+"tags": {
+"natural": "peak"
+},
+"ward": "Xã Lục Hồn",
+"ward_code": "06856"
+},
+{
+"id": "node/14356069701",
+"name": "Phòng",
+"group": "Du lịch, tham quan",
+"kind": "tourism:artwork",
+"lon": 106.469787,
+"lat": 21.118123,
+"tags": {
+"tourism": "artwork"
+},
+"ward": "Phường An Sinh",
+"ward_code": "07090"
+},
+{
+"id": "node/14449141437",
+"name": "quảng trường",
+"group": "Thiên nhiên",
+"kind": "leisure:park",
+"lon": 107.406666,
+"lat": 21.333753,
+"tags": {
+"leisure": "park"
+},
+"ward": "Xã Tiên Yên",
+"ward_code": "06862"
+},
+{
+"id": "way/368583847",
+"name": "Đền Cửa Ông",
+"group": "Tâm linh",
+"kind": "amenity:place_of_worship:chinese_folk",
+"lon": 107.369003,
+"lat": 21.028105,
+"tags": {
+"religion": "chinese_folk"
+},
+"ward": "Phường Cửa Ông",
+"ward_code": "06781"
+},
+{
+"id": "way/384652650",
+"name": "Nhà thờ Xuân Ninh",
+"group": "Tâm linh",
+"kind": "amenity:place_of_worship:christian",
+"lon": 107.974066,
+"lat": 21.506169,
+"tags": {
+"religion": "christian",
+"denomination": "roman_catholic"
+},
+"ward": "Phường Móng Cái 1",
+"ward_code": "06712"
+},
+{
+"id": "way/384652653",
+"name": "Cụm Thông tin Cổ động biên giới Sa Vĩ",
+"group": "Du lịch, tham quan",
+"kind": "tourism:artwork",
+"lon": 108.067562,
+"lat": 21.491302,
+"tags": {
+"tourism": "artwork",
+"historic": "monument"
+},
+"ward": "Phường Móng Cái 1",
+"ward_code": "06712"
+},
+{
+"id": "way/500829667",
+"name": "Đền An Sinh",
+"group": "Tâm linh",
+"kind": "amenity:place_of_worship",
+"lon": 106.537327,
+"lat": 21.117838,
+"tags": {},
+"ward": "Phường An Sinh",
+"ward_code": "07090"
+},
+{
+"id": "way/500948968",
+"name": "Chùa Ba Vàng",
+"group": "Tâm linh",
+"kind": "amenity:place_of_worship:buddhist",
+"lon": 106.764195,
+"lat": 21.068642,
+"tags": {
+"religion": "buddhist",
+"wikipedia": "vi:Chùa Ba Vàng",
+"wikidata": "Q20025119"
+},
+"ward": "Phường Uông Bí",
+"ward_code": "06811"
+},
+{
+"id": "way/501034153",
+"name": "Đài tưởng niệm liệt sĩ",
+"group": "Di tích lịch sử – văn hoá",
+"kind": "historic:memorial",
+"lon": 106.75854,
+"lat": 21.035667,
+"tags": {
+"historic": "memorial"
+},
+"ward": "Phường Uông Bí",
+"ward_code": "06811"
+},
+{
+"id": "way/501042413",
+"name": "Nghĩa trang liệt sĩ Đông Triều",
+"group": "Di tích lịch sử – văn hoá",
+"kind": "historic:memorial",
+"lon": 106.622436,
+"lat": 21.051017,
+"tags": {
+"historic": "memorial"
+},
+"ward": "Phường Mạo Khê",
+"ward_code": "07069"
+},
+{
+"id": "way/501225225",
+"name": "Biểu tượng thành phố Uông Bí",
+"group": "Di tích lịch sử – văn hoá",
+"kind": "historic:monument",
+"lon": 106.768328,
+"lat": 21.036979,
+"tags": {
+"historic": "monument"
+},
+"ward": "Phường Uông Bí",
+"ward_code": "06811"
+},
+{
+"id": "way/610529440",
+"name": "Chùa Xuân Lan",
+"group": "Tâm linh",
+"kind": "amenity:place_of_worship:buddhist",
+"lon": 107.979053,
+"lat": 21.51453,
+"tags": {
+"religion": "buddhist"
+},
+"ward": "Phường Móng Cái 1",
+"ward_code": "06712"
+},
+{
+"id": "way/610783646",
+"name": "Chùa Vạn Linh Khánh",
+"group": "Tâm linh",
+"kind": "amenity:place_of_worship:buddhist",
+"lon": 108.012624,
+"lat": 21.476928,
+"tags": {
+"religion": "buddhist"
+},
+"ward": "Phường Móng Cái 1",
+"ward_code": "06712"
+},
+{
+"id": "way/610783660",
+"name": "Đình làng Tràng Vĩ",
+"group": "Tâm linh",
+"kind": "amenity:place_of_worship:vietnamese_folk",
+"lon": 108.053594,
+"lat": 21.490963,
+"tags": {
+"religion": "vietnamese_folk"
+},
+"ward": "Phường Móng Cái 1",
+"ward_code": "06712"
+},
+{
+"id": "way/610783665",
+"name": "Nhà thờ Trà cổ",
+"group": "Tâm linh",
+"kind": "amenity:place_of_worship:christian",
+"lon": 108.037711,
+"lat": 21.486439,
+"tags": {
+"religion": "christian",
+"denomination": "roman_catholic"
+},
+"ward": "Phường Móng Cái 1",
+"ward_code": "06712"
+},
+{
+"id": "way/610783687",
+"name": "Đền Thiên Hậu Thánh Mẫu",
+"group": "Tâm linh",
+"kind": "amenity:place_of_worship:vietnamese_folk",
+"lon": 108.019941,
+"lat": 21.480144,
+"tags": {
+"religion": "vietnamese_folk"
+},
+"ward": "Phường Móng Cái 1",
+"ward_code": "06712"
+},
+{
+"id": "way/610783696",
+"name": "Đình Trà Cổ",
+"group": "Tâm linh",
+"kind": "amenity:place_of_worship:vietnamese_folk",
+"lon": 108.015716,
+"lat": 21.477129,
+"tags": {
+"religion": "vietnamese_folk"
+},
+"ward": "Phường Móng Cái 1",
+"ward_code": "06712"
+},
+{
+"id": "way/610783746",
+"name": "Đền Xã Tắc",
+"group": "Di sản, danh thắng",
+"kind": "tourism:attraction",
+"lon": 107.965405,
+"lat": 21.533786,
+"tags": {
+"tourism": "attraction",
+"religion": "vietnamese_folk"
+},
+"ward": "Phường Móng Cái 2",
+"ward_code": "06709"
+},
+{
+"id": "way/611934160",
+"name": "Nhà thờ Giáo xứ Ninh Dương",
+"group": "Tâm linh",
+"kind": "amenity:place_of_worship:christian",
+"lon": 107.955106,
+"lat": 21.507648,
+"tags": {
+"religion": "christian",
+"denomination": "roman_catholic"
+},
+"ward": "Phường Móng Cái 2",
+"ward_code": "06709"
+},
+{
+"id": "way/617182938",
+"name": "Tượng đài Anh hùng Đông Triều",
+"group": "Di tích lịch sử – văn hoá",
+"kind": "historic:memorial",
+"lon": 106.506332,
+"lat": 21.086027,
+"tags": {
+"historic": "memorial"
+},
+"ward": "Phường Đông Triều",
+"ward_code": "07093"
+},
+{
+"id": "way/625066525",
+"name": "Chùa Phả Thiên",
+"group": "Tâm linh",
+"kind": "amenity:place_of_worship:buddhist",
+"lon": 107.307084,
+"lat": 21.006906,
+"tags": {
+"religion": "buddhist"
+},
+"ward": "Phường Cửa Ông",
+"ward_code": "06781"
+},
+{
+"id": "way/625066598",
+"name": "Khu vui chơi thiếu niên nhi đồng",
+"group": "Du lịch, tham quan",
+"kind": "tourism:theme_park",
+"lon": 107.262307,
+"lat": 21.009482,
+"tags": {
+"tourism": "theme_park"
+},
+"ward": "Phường Quang Hanh",
+"ward_code": "06778"
+},
+{
+"id": "way/662555829",
+"name": "Chùa Vạn Ninh",
+"group": "Tâm linh",
+"kind": "amenity:place_of_worship:buddhist",
+"lon": 107.943253,
+"lat": 21.477692,
+"tags": {
+"religion": "buddhist"
+},
+"ward": "Phường Móng Cái 2",
+"ward_code": "06709"
+},
+{
+"id": "way/673097001",
+"name": "Đền thờ vua Lê Thánh Tông",
+"group": "Tâm linh",
+"kind": "amenity:place_of_worship:vietnamese_folk",
+"lon": 107.075079,
+"lat": 20.948388,
+"tags": {
+"religion": "vietnamese_folk"
+},
+"ward": "Phường Hồng Gai",
+"ward_code": "06685"
+},
+{
+"id": "way/674066843",
+"name": "Cung Quy hoạch, Hội chợ và Triển lãm tỉnh Quảng Ninh",
+"group": "Di tích lịch sử – văn hoá",
+"kind": "historic:yes",
+"lon": 107.101179,
+"lat": 20.946117,
+"tags": {
+"historic": "yes"
+},
+"ward": "Phường Hạ Long",
+"ward_code": "06688"
+},
+{
+"id": "way/674228542",
+"name": "Tháp Đồng Hồ",
+"group": "Di sản, danh thắng",
+"kind": "tourism:attraction",
+"lon": 107.085197,
+"lat": 20.951613,
+"tags": {
+"tourism": "attraction"
+},
+"ward": "Phường Hồng Gai",
+"ward_code": "06685"
+},
+{
+"id": "way/674228548",
+"name": "Đền Quan Sơn",
+"group": "Tâm linh",
+"kind": "amenity:place_of_worship:vietnamese_folk",
+"lon": 107.083556,
+"lat": 20.955887,
+"tags": {
+"religion": "vietnamese_folk"
+},
+"ward": "Phường Hồng Gai",
+"ward_code": "06685"
+},
+{
+"id": "way/674228574",
+"name": "Nhà thờ Hòn Gai",
+"group": "Tâm linh",
+"kind": "amenity:place_of_worship:christian",
+"lon": 107.082437,
+"lat": 20.953193,
+"tags": {
+"religion": "christian",
+"denomination": "roman_catholic"
+},
+"ward": "Phường Hồng Gai",
+"ward_code": "06685"
+},
+{
+"id": "way/674419334",
+"name": "Đền Cái Lân cũ",
+"group": "Tâm linh",
+"kind": "amenity:place_of_worship:vietnamese_folk",
+"lon": 107.049625,
+"lat": 20.973345,
+"tags": {
+"religion": "vietnamese_folk"
+},
+"ward": "Phường Bãi Cháy",
+"ward_code": "06673"
+},
+{
+"id": "way/675567588",
+"name": "Chùa Quang Nghiêm",
+"group": "Tâm linh",
+"kind": "amenity:place_of_worship:buddhist",
+"lon": 107.152088,
+"lat": 20.958708,
+"tags": {
+"religion": "buddhist"
+},
+"ward": "Phường Hà Tu",
+"ward_code": "06652"
+},
+{
+"id": "way/675996045",
+"name": "Đình làng Hà Phong",
+"group": "Tâm linh",
+"kind": "amenity:place_of_worship:vietnamese_folk",
+"lon": 107.15871,
+"lat": 20.970411,
+"tags": {
+"religion": "vietnamese_folk"
+},
+"ward": "Phường Hà Tu",
+"ward_code": "06652"
+},
+{
+"id": "way/676780280",
+"name": "Nhà thờ Giáo họ Hồng Hải",
+"group": "Tâm linh",
+"kind": "amenity:place_of_worship:christian",
+"lon": 107.111055,
+"lat": 20.945399,
+"tags": {
+"religion": "christian",
+"denomination": "roman_catholic"
+},
+"ward": "Phường Hạ Long",
+"ward_code": "06688"
+},
+{
+"id": "way/676796073",
+"name": "Chùa Minh Tâm",
+"group": "Tâm linh",
+"kind": "amenity:place_of_worship:buddhist",
+"lon": 107.001023,
+"lat": 20.986877,
+"tags": {
+"religion": "buddhist",
+"denomination": "mahayana"
+},
+"ward": "Phường Việt Hưng",
+"ward_code": "06661"
+},
+{
+"id": "way/676796113",
+"name": "Đình Chùa Tiêu Dao",
+"group": "Tâm linh",
+"kind": "amenity:place_of_worship:buddhist",
+"lon": 107.002411,
+"lat": 20.977054,
+"tags": {
+"religion": "buddhist"
+},
+"ward": "Phường Việt Hưng",
+"ward_code": "06661"
+},
+{
+"id": "way/677038212",
+"name": "Nhạc nước",
+"group": "Di sản, danh thắng",
+"kind": "tourism:attraction",
+"lon": 107.04316,
+"lat": 20.950078,
+"tags": {
+"tourism": "attraction"
+},
+"ward": "Phường Bãi Cháy",
+"ward_code": "06673"
+},
+{
+"id": "way/677629841",
+"name": "Chùa Lôi Âm Hạ",
+"group": "Tâm linh",
+"kind": "amenity:place_of_worship:buddhist",
+"lon": 106.91768,
+"lat": 20.975014,
+"tags": {
+"religion": "buddhist",
+"denomination": "mahayana"
+},
+"ward": "Phường Tuần Châu",
+"ward_code": "06706"
+},
+{
+"id": "way/678143560",
+"name": "Chùa Triều",
+"group": "Tâm linh",
+"kind": "amenity:place_of_worship:buddhist",
+"lon": 106.881292,
+"lat": 21.019881,
+"tags": {
+"religion": "buddhist",
+"denomination": "mahayana"
+},
+"ward": "Phường Đông Mai",
+"ward_code": "07135"
+},
+{
+"id": "way/678143729",
+"name": "Nhà thờ Giáo xứ Biểu Nghi",
+"group": "Tâm linh",
+"kind": "amenity:place_of_worship:christian",
+"lon": 106.843402,
+"lat": 21.000794,
+"tags": {
+"religion": "christian",
+"denomination": "roman_catholic"
+},
+"ward": "Phường Đông Mai",
+"ward_code": "07135"
+},
+{
+"id": "way/678843319",
+"name": "Đền Đông Cuông Vọng Từ",
+"group": "Tâm linh",
+"kind": "amenity:place_of_worship:vietnamese_folk",
+"lon": 107.260397,
+"lat": 21.011689,
+"tags": {
+"religion": "vietnamese_folk"
+},
+"ward": "Phường Quang Hanh",
+"ward_code": "06778"
+},
+{
+"id": "way/679438389",
+"name": "Nhà thờ Giáo xứ Cẩm Phả",
+"group": "Tâm linh",
+"kind": "amenity:place_of_worship:christian",
+"lon": 107.286953,
+"lat": 21.010999,
+"tags": {
+"religion": "christian",
+"denomination": "roman_catholic"
+},
+"ward": "Phường Cẩm Phả",
+"ward_code": "06793"
+},
+{
+"id": "way/680054145",
+"name": "Đền Vũng Đục",
+"group": "Tâm linh",
+"kind": "amenity:place_of_worship:vietnamese_folk",
+"lon": 107.296767,
+"lat": 20.993323,
+"tags": {
+"religion": "vietnamese_folk"
+},
+"ward": "Phường Cẩm Phả",
+"ward_code": "06793"
+},
+{
+"id": "way/680054381",
+"name": "Đền Ông Hoàng Đôi",
+"group": "Tâm linh",
+"kind": "amenity:place_of_worship:vietnamese_folk",
+"lon": 107.296071,
+"lat": 21.010752,
+"tags": {
+"religion": "vietnamese_folk"
+},
+"ward": "Phường Cẩm Phả",
+"ward_code": "06793"
+},
+{
+"id": "way/680690057",
+"name": "Đền Trung",
+"group": "Tâm linh",
+"kind": "amenity:place_of_worship:vietnamese_folk",
+"lon": 107.369498,
+"lat": 21.027432,
+"tags": {
+"religion": "vietnamese_folk"
+},
+"ward": "Phường Cửa Ông",
+"ward_code": "06781"
+},
+{
+"id": "way/683639731",
+"name": "Legend Pearl",
+"group": "Di sản, danh thắng",
+"kind": "tourism:attraction",
+"lon": 106.951343,
+"lat": 20.957354,
+"tags": {
+"tourism": "attraction"
+},
+"ward": "Phường Tuần Châu",
+"ward_code": "06706"
+},
+{
+"id": "way/743192131",
+"name": "Dolphinarium (closed?)",
+"group": "Di sản, danh thắng",
+"kind": "tourism:attraction",
+"lon": 106.986757,
+"lat": 20.927355,
+"tags": {
+"tourism": "attraction"
+},
+"ward": "Phường Tuần Châu",
+"ward_code": "06706"
+},
+{
+"id": "way/743192138",
+"name": "Tuan Chau Park",
+"group": "Du lịch, tham quan",
+"kind": "tourism:theme_park",
+"lon": 106.987722,
+"lat": 20.926769,
+"tags": {
+"tourism": "theme_park"
+},
+"ward": "Phường Tuần Châu",
+"ward_code": "06706"
+},
+{
+"id": "way/971390960",
+"name": "Nhà thờ Giáo họ Móng Cái",
+"group": "Tâm linh",
+"kind": "amenity:place_of_worship:christian",
+"lon": 107.969679,
+"lat": 21.519947,
+"tags": {
+"religion": "christian",
+"denomination": "roman_catholic"
+},
+"ward": "Phường Móng Cái 1",
+"ward_code": "06712"
+},
+{
+"id": "way/971999801",
+"name": "Chùa Linh Sơn",
+"group": "Tâm linh",
+"kind": "amenity:place_of_worship:buddhist",
+"lon": 107.928727,
+"lat": 21.549731,
+"tags": {
+"religion": "buddhist"
+},
+"ward": "Phường Móng Cái 3",
+"ward_code": "06736"
+},
+{
+"id": "way/1001921203",
+"name": "Đình Làng Cầm",
+"group": "Tâm linh",
+"kind": "amenity:place_of_worship",
+"lon": 106.544247,
+"lat": 21.075938,
+"tags": {},
+"ward": "Phường Mạo Khê",
+"ward_code": "07069"
+},
+{
+"id": "way/1020461299",
+"name": "Chùa Đồng",
+"group": "Tâm linh",
+"kind": "amenity:place_of_worship:buddhist",
+"lon": 106.714897,
+"lat": 21.160827,
+"tags": {
+"religion": "buddhist",
+"denomination": "mahayana",
+"wikipedia": "vi:Chùa Đồng",
+"wikidata": "Q86005884"
+},
+"ward": "Phường Yên Tử",
+"ward_code": "06832"
+},
+{
+"id": "way/1020461321",
+"name": "Chùa Giải Oan",
+"group": "Tâm linh",
+"kind": "amenity:place_of_worship:buddhist",
+"lon": 106.72163,
+"lat": 21.141575,
+"tags": {
+"religion": "buddhist",
+"denomination": "mahayana"
+},
+"ward": "Phường Yên Tử",
+"ward_code": "06832"
+},
+{
+"id": "way/1020716323",
+"name": "Chùa Vân Tiêu",
+"group": "Tâm linh",
+"kind": "amenity:place_of_worship:buddhist",
+"lon": 106.717186,
+"lat": 21.154634,
+"tags": {
+"religion": "buddhist",
+"denomination": "mahayana"
+},
+"ward": "Phường Yên Tử",
+"ward_code": "06832"
+},
+{
+"id": "way/1020716548",
+"name": "Chùa Bảo Sái",
+"group": "Tâm linh",
+"kind": "amenity:place_of_worship:buddhist",
+"lon": 106.718834,
+"lat": 21.155504,
+"tags": {
+"religion": "buddhist",
+"denomination": "mahayana"
+},
+"ward": "Phường Yên Tử",
+"ward_code": "06832"
+},
+{
+"id": "way/1209944970",
+"name": "Nhà thờ Giáo họ Cô Tô",
+"group": "Tâm linh",
+"kind": "amenity:place_of_worship:christian",
+"lon": 107.767472,
+"lat": 20.968026,
+"tags": {
+"religion": "christian"
+},
+"ward": "Đặc khu Cô Tô",
+"ward_code": "07192"
+},
+{
+"id": "way/1252774078",
+"name": "Phi Long Thần Tốc",
+"group": "Di sản, danh thắng",
+"kind": "tourism:attraction",
+"lon": 107.047411,
+"lat": 20.953704,
+"tags": {
+"tourism": "attraction",
+"wikidata": "Q28563538"
+},
+"ward": "Phường Bãi Cháy",
+"ward_code": "06673"
+},
+{
+"id": "way/1549018367",
+"name": "Thái Miếu",
+"group": "Tâm linh",
+"kind": "amenity:place_of_worship:vietnamese_folk",
+"lon": 106.551157,
+"lat": 21.131295,
+"tags": {
+"religion": "vietnamese_folk"
+},
+"ward": "Phường An Sinh",
+"ward_code": "07090"
+},
+{
+"id": "way/1567975868",
+"name": "Bãi cọc Yên Giang",
+"group": "Di tích lịch sử – văn hoá",
+"kind": "historic:archaeological_site",
+"lon": 106.785415,
+"lat": 20.935194,
+"tags": {
+"historic": "archaeological_site"
+},
+"ward": "Phường Quảng Yên",
+"ward_code": "07132"
+},
+{
+"id": "way/1579506026",
+"name": "Chùa Hoa Yên",
+"group": "Tâm linh",
+"kind": "amenity:place_of_worship:buddhist",
+"lon": 106.717482,
+"lat": 21.151576,
+"tags": {
+"religion": "buddhist",
+"denomination": "mahayana"
+},
+"ward": "Phường Yên Tử",
+"ward_code": "06832"
+}
+]

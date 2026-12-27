@@ -1,0 +1,1 @@
+[out:json][timeout:90];(way["building"]["building"!="no"](20.947,107.012,20.971,107.061);way["building"]["building"!="no"](20.939,107.071,20.967,107.107);way["building"]["building"!="no"](20.996,107.266,21.022,107.299);way["building"]["building"!="no"](21.023,106.752,21.047,106.785);way["building"]["building"!="no"](21.514,107.951,21.541,107.987););out geom;

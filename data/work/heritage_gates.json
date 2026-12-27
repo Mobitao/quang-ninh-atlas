@@ -1,0 +1,146 @@
+[
+{
+"id": "node/642980512",
+"name": "Vạn Gia",
+"kind": "amenity:ferry_terminal",
+"lon": 107.945384,
+"lat": 21.392989,
+"ward": ""
+},
+{
+"id": "node/839480851",
+"name": "Old Hon Gai Ferry Terminal",
+"kind": "amenity:ferry_terminal",
+"lon": 107.067295,
+"lat": 20.958094,
+"ward": "Phường Hồng Gai"
+},
+{
+"id": "node/1884244080",
+"name": "Phà Rừng",
+"kind": "amenity:ferry_terminal",
+"lon": 106.774472,
+"lat": 20.941035,
+"ward": "Phường Quảng Yên"
+},
+{
+"id": "node/3548486132",
+"name": "Mũi Ngọc",
+"kind": "amenity:ferry_terminal",
+"lon": 107.965559,
+"lat": 21.435217,
+"ward": ""
+},
+{
+"id": "node/3724072615",
+"name": "Chợ Tiên Yên",
+"kind": "amenity:marketplace",
+"lon": 107.398676,
+"lat": 21.331053,
+"ward": "Xã Tiên Yên"
+},
+{
+"id": "node/5774456886",
+"name": "甲水岛",
+"kind": "place:island",
+"lon": 107.806764,
+"lat": 21.658705,
+"ward": ""
+},
+{
+"id": "node/5790023653",
+"name": "Bãi Lục Lầm",
+"kind": "place:island",
+"lon": 108.039572,
+"lat": 21.532931,
+"ward": ""
+},
+{
+"id": "node/5793751954",
+"name": "Núi Đỏ",
+"kind": "amenity:ferry_terminal",
+"lon": 107.967721,
+"lat": 21.448459,
+"ward": ""
+},
+{
+"id": "node/6367481530",
+"name": "Chợ Độc Lập",
+"kind": "amenity:marketplace",
+"lon": 107.302262,
+"lat": 21.008703,
+"ward": "Phường Cửa Ông"
+},
+{
+"id": "node/7044140886",
+"name": "Ha Long International Cruise Port",
+"kind": "amenity:ferry_terminal",
+"lon": 107.055705,
+"lat": 20.953276,
+"ward": "Phường Bãi Cháy"
+},
+{
+"id": "node/7168778356",
+"name": "Senna Cruise",
+"kind": "amenity:ferry_terminal",
+"lon": 106.984044,
+"lat": 20.921713,
+"ward": ""
+},
+{
+"id": "node/8978958400",
+"name": "Chợ Hải Tiến",
+"kind": "amenity:marketplace",
+"lon": 107.859792,
+"lat": 21.537973,
+"ward": "Phường Móng Cái 3"
+},
+{
+"id": "node/8978963816",
+"name": "Chợ Hải Đông",
+"kind": "amenity:marketplace",
+"lon": 107.887097,
+"lat": 21.540363,
+"ward": "Phường Móng Cái 3"
+},
+{
+"id": "node/8995474586",
+"name": "Chợ số 4",
+"kind": "amenity:marketplace",
+"lon": 107.9765,
+"lat": 21.535805,
+"ward": "Phường Móng Cái 1"
+},
+{
+"id": "node/12759133301",
+"name": "Cảng tàu khách quốc tế Hạ Long",
+"kind": "amenity:ferry_terminal",
+"lon": 107.05571,
+"lat": 20.953275,
+"ward": "Phường Bãi Cháy"
+},
+{
+"id": "node/14053384506",
+"name": "Cảng tàu khách quốc tế Hạ Long",
+"kind": "amenity:ferry_terminal",
+"lon": 107.055454,
+"lat": 20.953643,
+"ward": "Phường Bãi Cháy"
+},
+{
+"id": "way/587323606",
+"name": "Sân bay quốc tế Vân Đồn",
+"kind": "aeroway:aerodrome",
+"lon": 107.41772,
+"lat": 21.116172,
+"ward": "Đặc khu Vân Đồn"
+},
+{
+"id": "way/674647531",
+"name": "Vinpearl Ferry Terminal",
+"kind": "amenity:ferry_terminal",
+"lon": 107.024649,
+"lat": 20.947359,
+"ward": "Phường Bãi Cháy"
+}
+]

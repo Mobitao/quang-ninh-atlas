@@ -1,0 +1,252 @@
+[
+ {
+  "title": "Vịnh Hạ Long",
+  "missing": false,
+  "lon": 107.2,
+  "lat": 20.9,
+  "extract": "Vịnh Hạ Long nằm ở phía Đông Bắc Việt Nam, thuộc địa phận thành phố Quảng Ninh, cách thủ đô Hà Nội về phía tây 165 km. Vịnh Hạ Long có diện tích 1553 km vuông bao gồm 1969 hòn đảo (trong đó 980 hòn đảo đã được đặt tên). Phía Bắc và Tây Bắc kéo dài qua các phường Hà An, Tuần Châu, Bãi Cháy, Hồng Gai, Hạ Long, Hà Tu, Quang Hanh và đặc khu Vân Đồn. Phía Nam giáp vịnh Bắc Bộ. Phía Tây Nam giáp đặc khu Cát Hải, thành phố Hải Phòng. Khu vực được UNESCO công nhận di sản (một bộ phận thuộc Di sản Thiên nhiên Thế giới Vịnh Hạ Long – Quần đảo Cát Bà) có diện tích 434 km vuông với 775 hòn đảo (441 hòn đảo đã được đặt tên) là khu vực trung tâm của vịnh, quy tụ hàng loạt đảo đá, hang động, bãi tắm đẹp và nổi tiếng thế giới.",
+  "url": "https://vi.wikipedia.org/wiki/V%E1%BB%8Bnh_H%E1%BA%A1_Long",
+  "group": "Di sản, danh thắng",
+  "kind": "di sản thiên nhiên thế giới"
+ },
+ {
+  "title": "Vườn quốc gia Bái Tử Long",
+  "missing": false,
+  "lon": 107.63333333,
+  "lat": 21.1,
+  "extract": "Vườn quốc gia Bái Tử Long là một khu bảo tồn nằm tại khu vực vịnh Bái Tử Long, thuộc đặc khu Vân Đồn, thành phố Quảng Ninh, Việt Nam. Vườn được thành lập theo quyết định 85/2001/QĐ-TTg của Thủ tướng chính phủ nước Cộng hòa Xã hội chủ nghĩa Việt Nam vào ngày 1 tháng 6 năm 2001 trên cơ sở Khu bảo tồn thiên nhiên Ba Mùn trước đây. Đây là một trong số bảy vườn quốc gia tại Việt Nam bảo vệ cả diện tích trên cạn lẫn dưới nước. Bái Tử Long cùng với vịnh Hạ Long tạo thành cảnh quan biển đảo vô cùng ấn tượng với hàng ngàn đảo và đảo đá trở thành một trong những khu vực vịnh biển đẹp nhất thế giới. Năm 2016, vườn quốc gia được công nhận là Vườn di sản ASEAN. Một phần vườn quốc gia cũng nằm trong Di sản thế giới Vịnh Hạ Long được UNESCO công nhận.",
+  "url": "https://vi.wikipedia.org/wiki/V%C6%B0%E1%BB%9Dn_qu%E1%BB%91c_gia_B%C3%A1i_T%E1%BB%AD_Long",
+  "group": "Di sản, danh thắng",
+  "kind": "vườn quốc gia"
+ },
+ {
+  "title": "Hang Sửng Sốt",
+  "missing": false,
+  "lon": 107.090432,
+  "lat": 20.844753,
+  "extract": "Hang Sửng Sốt là một hang động dạng karst trong khối núi đá vôi của đảo Bồ Hòn, vịnh Hạ Long, thành phố Quảng Ninh, Việt Nam.",
+  "url": "https://vi.wikipedia.org/wiki/Hang_S%E1%BB%ADng_S%E1%BB%91t",
+  "group": "Di sản, danh thắng",
+  "kind": "hang động"
+ },
+ {
+  "title": "Động Thiên Cung",
+  "missing": false,
+  "lon": 107.075,
+  "lat": 20.8733,
+  "extract": "Động Thiên Cung là một hang động đẹp nổi tiếng ở Vịnh Hạ Long, nằm trong dãy đảo Đầu Gỗ thuộc phía Tây Nam vịnh Hạ Long cách cảng tàu du lịch khoảng 4 km.",
+  "url": "https://vi.wikipedia.org/wiki/%C4%90%E1%BB%99ng_Thi%C3%AAn_Cung",
+  "group": "Di sản, danh thắng",
+  "kind": "hang động"
+ },
+ {
+  "title": "Hang Đầu Gỗ",
+  "missing": false,
+  "lon": 107.020833,
+  "lat": 20.908333,
+  "extract": "Hang Đầu Gỗ là hang trên hòn Đầu Gỗ trong vịnh Hạ Long, thành phố Quảng Ninh, Việt Nam. Hang thuộc dạng karst trong khối núi đá vôi. Hang Đầu Gỗ là một trong những hang đẹp nhất Việt Nam, nằm cách Cảng tàu du lịch Bãi Cháy khoảng 6 km.",
+  "url": "https://vi.wikipedia.org/wiki/Hang_%C4%90%E1%BA%A7u_G%E1%BB%97",
+  "group": "Di sản, danh thắng",
+  "kind": "hang động"
+ },
+ {
+  "title": "Yên Tử",
+  "missing": false,
+  "lon": 106.715149,
+  "lat": 21.160515,
+  "extract": "Yên Tử (chữ Hán: 安子山, Yên Tử sơn) là một dãy núi trải dài trên địa bàn 3 thành phố gồm Quảng Ninh, Bắc Ninh, Hải Phòng và cũng là tên ngọn núi cao nhất trong dãy. Đây là dãy núi gắn liền với nhà Trần trong lịch sử Việt Nam cũng như gắn với Thiền phái Trúc Lâm.",
+  "url": "https://vi.wikipedia.org/wiki/Y%C3%AAn_T%E1%BB%AD",
+  "group": "Di sản, danh thắng",
+  "kind": "di tích quốc gia đặc biệt"
+ },
+ {
+  "title": "Đền An Sinh",
+  "missing": false,
+  "lon": null,
+  "lat": null,
+  "extract": "Đền An Sinh là một trong những di tích quan trọng thuộc Khu di tích lịch sử Quốc gia đặc biệt nhà Trần tại Đông Triều, nơi thờ tự và tế lễ của các vua Trần và là trung tâm tín ngưỡng quan trọng dưới thời Trần, Lê, Nguyễn trong lịch sử Việt Nam.",
+  "url": "https://vi.wikipedia.org/wiki/%C4%90%E1%BB%81n_An_Sinh",
+  "group": "Di tích lịch sử – văn hoá",
+  "kind": "di tích nhà Trần"
+ },
+ {
+  "title": "Đình Trà Cổ",
+  "missing": false,
+  "lon": null,
+  "lat": null,
+  "extract": "Đình Trà Cổ nằm ở khu Nam Thọ, phường Móng Cái 1, thành phố Quảng Ninh, Việt Nam. Đây được đánh giá là ngôi đình khá đồ sộ ở địa đầu đất nước và hoàn toàn mang dấu ấn nền văn hoá Việt. Ngày 24 tháng 10 năm 2023, đình đã được Thủ tướng chính phủ ký quyết định số 1225/QĐ-TTg xếp hạng Di tích Quốc gia Đặc biệt.",
+  "url": "https://vi.wikipedia.org/wiki/%C4%90%C3%ACnh_Tr%C3%A0_C%E1%BB%95",
+  "group": "Di tích lịch sử – văn hoá",
+  "kind": "di tích kiến trúc"
+ },
+ {
+  "title": "Đền Cửa Ông",
+  "missing": false,
+  "lon": null,
+  "lat": null,
+  "extract": "Đền Cửa Ông nằm tại phường Cửa Ông, thành phố Quảng Ninh. Đây là nơi thờ Hưng Nhượng Đại Vương Trần Quốc Tảng cùng nhiều nhân vật nổi tiếng thời nhà Trần, và cũng là nơi diễn ra Lễ hội đền Cửa Ông hằng năm. Cuối năm 2017, đền Cửa Ông được Chính phủ xếp hạng là Di tích quốc gia đặc biệt.",
+  "url": "https://vi.wikipedia.org/wiki/%C4%90%E1%BB%81n_C%E1%BB%ADa_%C3%94ng",
+  "group": "Tâm linh",
+  "kind": "đền"
+ },
+ {
+  "title": "Chùa Ba Vàng",
+  "missing": false,
+  "lon": null,
+  "lat": null,
+  "extract": "Chùa Ba Vàng (còn gọi là Bảo Quang Tự) là một ngôi chùa tọa lạc ở lưng chừng núi Thành Đẳng, thuộc phường Uông Bí, thành phố Quảng Ninh.",
+  "url": "https://vi.wikipedia.org/wiki/Ch%C3%B9a_Ba_V%C3%A0ng",
+  "group": "Tâm linh",
+  "kind": "chùa"
+ },
+ {
+  "title": "Chùa Cái Bầu",
+  "missing": true,
+  "lon": null,
+  "lat": null,
+  "extract": "",
+  "url": null,
+  "group": "Tâm linh",
+  "kind": "chùa"
+ },
+ {
+  "title": "Chùa Long Tiên",
+  "missing": true,
+  "lon": null,
+  "lat": null,
+  "extract": "",
+  "url": "https://vi.wikipedia.org/wiki/Ch%C3%B9a_Long_Ti%C3%AAn",
+  "group": "Tâm linh",
+  "kind": "chùa"
+ },
+ {
+  "title": "Núi Bài Thơ",
+  "missing": false,
+  "lon": 107.078005,
+  "lat": 20.947977,
+  "extract": "Núi Bài Thơ là một ngọn núi đá vôi thuộc phường Hồng Gai, thành phố Quảng Ninh. Trên núi này còn lưu lại các bài thơ chữ Hán của Lê Thánh Tông khắc trên đá năm 1468, và của Trịnh Cương năm 1729. Các bài thơ này đã đem lại tên gọi cho núi.",
+  "url": "https://vi.wikipedia.org/wiki/N%C3%BAi_B%C3%A0i_Th%C6%A1",
+  "group": "Thiên nhiên",
+  "kind": "núi"
+ },
+ {
+  "title": "Cao Ba Lanh",
+  "missing": false,
+  "lon": 107.542377,
+  "lat": 21.587661,
+  "extract": "Núi Cao Ba Lanh là ngọn núi thuộc địa phận xã Hoành Mô, thành phố Quảng Ninh. Núi Cao Ba Lanh có độ cao 2.820ft / 860 mét, được xem là ngọn núi cao thứ tư của tỉnh Quảng Ninh, đồng thời là ngọn núi cao thứ 786 tại Việt Nam. Núi là một địa danh lịch sử của thành phố Quảng Ninh.",
+  "url": "https://vi.wikipedia.org/wiki/Cao_Ba_Lanh",
+  "group": "Thiên nhiên",
+  "kind": "núi"
+ },
+ {
+  "title": "Mũi Sa Vĩ",
+  "missing": false,
+  "lon": 108.06805556,
+  "lat": 21.4925,
+  "extract": "Mũi Sa Vĩ, còn gọi là mũi Gót là mũi đất ở cực đông bắc Việt Nam tọa độ 21°29'33\" bắc, 108°4'5\" đông thuộc phường Móng Cái 1, thành phố Quảng Ninh. Phía bắc là cửa sông Bắc Luân đổ ra biển rộng khoảng 5 km nhìn ra hòn Dậu Gót (1/3 thuộc Việt Nam) đối diện đất Trung Quốc. Ở mũi Sa Vĩ có dựng một Bức phù điêu hình 3 ngọn thông vươn thẳng lên trời, trên ghi câu thơ của nhà thơ Tố Hữu: \"... Từ Trà Cổ rừng dương / Đến Cà Mau rừng đước...\" Ngay gần với Mũi Sa Vĩ là Cụm Thông tin cổ động biên giới Sa Vĩ, được khởi công xây dựng năm 2009, hoàn thành vào tháng 10-2013. Công trình này bao gồm 3 phần: phần quảng trường, phần cụm công trình chính và phần nhà dịch vụ. Khu vực quảng trường trung tâm có hai hàng trụ đá với chất liệu đá tự nhiên lấy từ vùng Hoa Lư, Ninh Bình. Cụm công trình chính được xây dựng với 8 ngọn dương vút thẳng lên trời xanh, chiều cao 27m, được đúc từ bê tông và được mạ một lớp kẽm trên bề mặt.",
+  "url": "https://vi.wikipedia.org/wiki/M%C5%A9i_Sa_V%C4%A9",
+  "group": "Thiên nhiên",
+  "kind": "mũi đất"
+ },
+ {
+  "title": "Cô Tô",
+  "missing": true,
+  "lon": null,
+  "lat": null,
+  "extract": "",
+  "url": null,
+  "group": "Thiên nhiên",
+  "kind": "đảo"
+ },
+ {
+  "title": "Quan Lạn",
+  "missing": true,
+  "lon": null,
+  "lat": null,
+  "extract": "",
+  "url": null,
+  "group": "Thiên nhiên",
+  "kind": "đảo"
+ },
+ {
+  "title": "Đảo Tuần Châu",
+  "missing": false,
+  "lon": 106.98990916,
+  "lat": 20.92331789,
+  "extract": "Tuần Châu là một hòn đảo trong vịnh Hạ Long, thuộc quyền quản lý hành chính của phường Tuần Châu, thành phố Quảng Ninh, Việt Nam.",
+  "url": "https://vi.wikipedia.org/wiki/%C4%90%E1%BA%A3o_Tu%E1%BA%A7n_Ch%C3%A2u",
+  "group": "Du lịch, tham quan",
+  "kind": "đảo du lịch"
+ },
+ {
+  "title": "Bảo tàng Quảng Ninh",
+  "missing": false,
+  "lon": null,
+  "lat": null,
+  "extract": "Bảo tàng Quảng Ninh là bảo tàng công lập đầu ngành của thành phố Quảng Ninh. Bảo tàng Quảng Ninh là đơn vị sự nghiệp trực thuộc Sở Văn hóa và Thể thao thành phố Quảng Ninh; thực hiện chức năng sưu tầm, bảo quản, nghiên cứu, trưng bày, giới thiệu di sản văn hóa, bằng chứng vật chất về lịch sử, văn hóa, thiên nhiên, con người Quảng Ninh và Việt Nam. Năm 2018, Ban Quản lý di tích và Danh thắng thành phố Quảng Ninh được sát nhập vào Bảo tàng Quảng Ninh vì thế Bào tàng kiêm thêm nhiệm vụ hướng dẫn và tổ chức các hoạt động bảo vệ, phát huy giá trị di sản văn hóa trên địa bàn tỉnh. Tòa nhà mới của Bảo tàng Quảng Ninh khánh thành vào tháng 10 năm 2013 được nhận giải kiến trúc Ashui Awards, hạng mục Công trình của năm 2013 do Hội Quy hoạch phát triển Đô thị Việt Nam trao thưởng. Bảo tàng Quảng Ninh trở thành một điểm tham quan thu hút hàng trăm nghìn lượt khách du lịch mỗi năm và là một trong ba bảo tàng trên cả nước tự chủ hoàn toàn nguồn tài chính chi thường xuyên.",
+  "url": "https://vi.wikipedia.org/wiki/B%E1%BA%A3o_t%C3%A0ng_Qu%E1%BA%A3ng_Ninh",
+  "group": "Du lịch, tham quan",
+  "kind": "bảo tàng"
+ },
+ {
+  "title": "Sân bay quốc tế Vân Đồn",
+  "missing": false,
+  "lon": 107.40944444,
+  "lat": 21.09805556,
+  "extract": "Cảng Hàng không Quốc tế Vân Đồn hay Sân bay quốc tế Vân Đồn (IATA: VDO, ICAO: VVVD) là sân bay kết hợp dân dụng - quân sự nằm trên đảo Cái Bầu, đặc khu Vân Đồn, thành phố Quảng Ninh, Việt Nam. Sân bay này còn có chức năng là sân bay dự bị mới cho Nội Bài. Sân bay cách thành phố Hạ Long cũ khoảng 60 km và cách thành phố Cẩm Phả cũ gần 20 km, chủ yếu phục vụ cho đặc khu Vân Đồn và Hạ Long với công suất lên đến 10 triệu hành khách/năm khi hoàn tất các giai đoạn (gồm 3 giai đoạn). Đây là sân bay do Tập đoàn Sun Group làm chủ đầu tư và là sân bay tư nhân đầu tiên của Việt Nam.",
+  "url": "https://vi.wikipedia.org/wiki/S%C3%A2n_bay_qu%E1%BB%91c_t%E1%BA%BF_V%C3%A2n_%C4%90%E1%BB%93n",
+  "group": "Cửa ngõ",
+  "kind": "sân bay"
+ },
+ {
+  "title": "Cảng Cái Lân",
+  "missing": false,
+  "lon": null,
+  "lat": null,
+  "extract": "Cảng Cái Lân là một cảng nước sâu thuộc cụm cảng Hòn Gai thành phố Quảng Ninh, đang được xây dựng và mở rộng thành một trong những cảng lớn nhất Việt Nam.",
+  "url": "https://vi.wikipedia.org/wiki/C%E1%BA%A3ng_C%C3%A1i_L%C3%A2n",
+  "group": "Cửa ngõ",
+  "kind": "cảng biển"
+ },
+ {
+  "title": "Cửa khẩu quốc tế Móng Cái",
+  "missing": true,
+  "lon": null,
+  "lat": null,
+  "extract": "",
+  "url": "https://vi.wikipedia.org/wiki/C%E1%BB%ADa_kh%E1%BA%A9u_qu%E1%BB%91c_t%E1%BA%BF_M%C3%B3ng_C%C3%A1i",
+  "group": "Cửa ngõ",
+  "kind": "cửa khẩu"
+ },
+ {
+  "title": "Lễ hội đền Cửa Ông",
+  "missing": true,
+  "lon": null,
+  "lat": null,
+  "extract": "",
+  "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_%C4%91%E1%BB%81n_C%E1%BB%ADa_%C3%94ng",
+  "group": "Lễ hội",
+  "kind": "lễ hội"
+ },
+ {
+  "title": "Hội Yên Tử",
+  "missing": true,
+  "lon": null,
+  "lat": null,
+  "extract": "",
+  "url": "https://vi.wikipedia.org/wiki/H%E1%BB%99i_Y%C3%AAn_T%E1%BB%AD",
+  "group": "Lễ hội",
+  "kind": "lễ hội"
+ },
+ {
+  "title": "Hội đình Trà Cổ",
+  "missing": true,
+  "lon": null,
+  "lat": null,
+  "extract": "",
+  "url": "https://vi.wikipedia.org/wiki/H%E1%BB%99i_%C4%91%C3%ACnh_Tr%C3%A0_C%E1%BB%95",
+  "group": "Lễ hội",
+  "kind": "lễ hội"
+ }
+]

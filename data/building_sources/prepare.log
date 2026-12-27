@@ -1,0 +1,27 @@
+Grid 1829 wards 54
+/usr/lib/python3/dist-packages/osgeo/osr.py:410: FutureWarning: Neither osr.UseExceptions() nor osr.DontUseExceptions() has been explicitly called. In GDAL 4.0, exceptions will be enabled by default.
+  warnings.warn(
+OSM 1186
+132210113 100000 accepted in tile 10239 seconds 3.7
+132210113 200000 accepted in tile 20659 seconds 7.4
+132210113 300000 accepted in tile 31191 seconds 11.1
+132210113 400000 accepted in tile 41834 seconds 14.3
+132210113 500000 accepted in tile 52370 seconds 16.8
+132210113 600000 accepted in tile 62958 seconds 19.2
+132210113 700000 accepted in tile 73527 seconds 21.7
+132210113 800000 accepted in tile 84269 seconds 24.6
+132210113 900000 accepted in tile 94949 seconds 28.3
+Warning 1: Self-intersection at or near point 106.76334357723421 21.028101606581728
+132210113 1000000 accepted in tile 105474 seconds 32.2
+132210113 1100000 accepted in tile 116069 seconds 36.1
+132210113 1200000 accepted in tile 126545 seconds 39.9
+132210113 1300000 accepted in tile 137091 seconds 43.5
+132210113 1400000 accepted in tile 147850 seconds 47.1
+DONE 132210113 1452479 153286
+DONE 132211000 39477 7758
+DONE 132211001 22509 22172
+Warning 1: Self-intersection at or near point 107.02219219536219 20.980016012273822
+132211002 100000 accepted in tile 93744 seconds 15.7
+DONE 132211002 157880 148078
+DONE 132211003 2036 1937
+FINISHED 334417 {'OSM': 1186, 'Microsoft': 333231} {'osm_height': 20, 'osm_levels': 21, 'ms_estimate': 0, 'illustrative': 334376} 737 wards with data 43 {'outside_ward': 104169, 'outside_coarse': 1235891, 'overlaps_osm': 1104, 'invalid': 2}

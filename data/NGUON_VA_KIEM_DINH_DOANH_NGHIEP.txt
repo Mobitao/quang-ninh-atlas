@@ -1,0 +1,27 @@
+﻿BƯỚC 17–18 | MARKET RESEARCH QUẢNG NINH
+Ngày đối chiếu: 22/12/2026
+Số điểm có thể nạp QGIS: 33; số đơn vị hành chính có điểm: 17.
+Danh mục nguồn: 199 bản ghi từ hai nguồn; có thể trùng và KHÔNG phải 199 pháp nhân riêng biệt; không dùng lớp danh mục này để vẽ bản đồ.
+Mục tiêu 100 công ty có tọa độ chưa đạt. Chỉ giữ những đối tượng ghép được tên/đơn vị vận hành và địa điểm từ bằng chứng công khai, không tự đặt tọa độ.
+
+NGUỒN
+1. Công báo, Quyết định 42/2026/QĐ-TTg, 10/08/2026: https://congbao.chinhphu.vn/van-ban/quyet-dinh-so-42-2026-qd-ttg-470263.htm
+2. BDSG Innovation Park Quảng Ninh: https://quangninh.bdsg.vn/api/innovation/datasets/organizations (101 hồ sơ; nguồn này KHÔNG cung cấp tọa độ).
+3. Tọa độ: OpenStreetMap, tải PBF Việt Nam từ https://download.geofabrik.de/asia/vietnam-latest.osm.pbf ngày 22/12/2026; © OpenStreetMap contributors, ODbL https://www.openstreetmap.org/copyright. source_url từng dòng trỏ đến đối tượng OSM.
+4. Nguồn bổ sung xác nhận tên, địa chỉ và ngành nghề được ghi trong cột registry_source. Không mặc định là cổng đăng ký chính thức.
+5. Địa giới và mã phường/xã: quang_ninh_wards_population.geojson, gói V1 của nhóm.
+
+PHƯƠNG PHÁP
+- Trích xuất danh mục tên cơ sở tại Quảng Ninh từ phụ lục quyết định và danh mục BDSG; giữ nguyên từng dòng nguồn, không coi là danh sách pháp nhân đã đăng ký toàn địa bàn.
+- Đọc dữ liệu OSM gốc, chọn đối tượng có tên/operator phù hợp và đối chiếu nguồn độc lập.
+- Dùng tọa độ node nếu dữ liệu gốc là điểm, PointOnSurface nếu dạng vùng.
+- Giữ đối tượng thuộc đúng một đơn vị cấp xã theo dữ liệu V1. Tọa độ WGS84, X=longitude, Y=latitude.
+- company_id là mã nội bộ do nhóm sinh, không phải MST. tax_code chỉ điền khi nguồn đối chiếu cung cấp mã; để trống nếu chưa xác minh. site_id là mã đối tượng OSM duy nhất.
+- Các dòng chi nhánh/đơn vị vận hành không được đếm thành pháp nhân độc lập. Các điểm nhà máy/mỏ/cảng không phải địa chỉ chính xác văn phòng hoặc cổng.
+- Nguồn công báo và website có thể mô tả địa chỉ trụ sở hoặc địa chỉ cơ sở khác với vị trí bản đồ; không dùng điểm đại diện để điều hướng.
+- Không khẳng định tình trạng đang hoạt động hiện nay nếu chưa tra cứu chính thức từng pháp nhân.
+- Danh mục chưa hoàn tất tọa độ và thiếu doanh nghiệp nhỏ, thiên lệch vào công nghiệp; không dùng để suy rộng mật độ doanh nghiệp toàn tỉnh.
+- Không sử dụng tọa độ [0,0] của cổng du lịch; không dùng tâm xã hoặc tâm khu công nghiệp làm điểm thay thế.
+
+CÁCH TIẾP TỤC
+Chỉ nhập companies_raw.csv (CSV UTF-8, dấu phẩy, X longitude, Y latitude, EPSG:4326) ở bước 19. File GeoJSON là kết quả kiểm tra tương đương, cung cấp tùy chọn nạp trực tiếp. Danh mục nguồn giữ để mở rộng phạm vi, không nạp như lớp điểm.

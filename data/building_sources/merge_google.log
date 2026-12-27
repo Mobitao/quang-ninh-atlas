@@ -1,0 +1,12 @@
+/usr/lib/python3/dist-packages/osgeo/osr.py:410: FutureWarning: Neither osr.UseExceptions() nor osr.DontUseExceptions() has been explicitly called. In GDAL 4.0, exceptions will be enabled by default.
+  warnings.warn(
+53177 accepted 35258 sec 10.8
+100545 accepted 68811 sec 20.2
+150536 accepted 100829 sec 33.4
+200880 accepted 130460 sec 52.3
+251554 accepted 151228 sec 62.3
+300758 accepted 174900 sec 73.9
+350218 accepted 201428 sec 84.3
+400091 accepted 247839 sec 91.2
+452823 accepted 295537 sec 99.4
+FINAL 635560 {'OSM': 1186, 'Microsoft': 333231, 'Google': 301143} tiles 1265 wards 54 {'google_outside': 11707, 'google_overlaps_existing': 150335}
