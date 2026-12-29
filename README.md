@@ -1,90 +1,61 @@
-# QUẢNG NINH ATLAS — MARKET RESEARCH WEBGIS
+# QUẢNG NINH ATLAS
 
-Quảng Ninh Atlas là hệ thống WebGIS hỗ trợ nghiên cứu thị trường, phân tích không gian, sàng lọc địa bàn kinh doanh và lập kế hoạch khảo sát tại Quảng Ninh. Hệ thống kết hợp bản đồ WeMap SDK với dữ liệu dân cư, giao thông, POI và cơ sở kinh doanh.
+**Hệ thống WebGIS hỗ trợ nghiên cứu thị trường tại tỉnh Quảng Ninh**
 
-- Website triển khai: https://mobitao.github.io/quang-ninh-atlas/
-- Repository: https://github.com/Mobitao/quang-ninh-atlas
+Bài tập lớn học phần Hệ thống thương mại điện tử — Trường Đại học Công nghệ, Đại học Quốc gia Hà Nội (VNU-UET).
 
-## Dữ liệu
+- [Truy cập website](https://mobitao.github.io/quang-ninh-atlas/)
+- [Mã nguồn dự án](https://github.com/Mobitao/quang-ninh-atlas)
 
-| Lớp dữ liệu | Quy mô |
-|---|---:|
-| Địa giới toàn tỉnh | 1 |
-| Đơn vị cấp xã | 54 (30 phường, 22 xã, 2 đặc khu) |
-| Dân số trung bình sơ bộ 2025 | 1.411.579 người |
-| Đoạn đường và lối đi | 43.351 |
-| Điểm quan tâm (POI) | 2.002 |
-| Địa điểm kinh doanh phân tích | 5.038 |
+## 1. Tổng quan dự án
 
-Nguồn dữ liệu kinh doanh gồm 5.044 quan sát; hợp nhất sáu bản ghi trùng, bảo toàn ID nguồn và hồ sơ kiểm định. 5.038 là số điểm phân tích, không phải số pháp nhân đã đăng ký. Lớp công trình dùng 635.560 hình dạng theo metadata, phân thành 1.265 ô dữ liệu để tải theo vùng.
+Quảng Ninh Atlas là hệ thống nghiên cứu thị trường (Market Research) ứng dụng công nghệ GIS và bản đồ số WeMap SDK, hỗ trợ người dùng tìm hiểu đặc điểm dân cư, giao thông, tiện ích và hoạt động kinh doanh tại tỉnh Quảng Ninh.
 
-## Chức năng
+Hệ thống tích hợp dữ liệu không gian với các công cụ phân tích nhằm hỗ trợ đánh giá tiềm năng thị trường, nhận diện mức độ cạnh tranh, lựa chọn địa bàn kinh doanh và lập kế hoạch khảo sát thực tế.
 
-- **Tổng quan:** Thống kê dân số, địa bàn, giao thông, POI và cơ sở kinh doanh.
-- **Bản đồ và dữ liệu:** Bật/tắt sáu lớp GIS, tìm kiếm, truy vấn đối tượng, bản đồ 2D/3D, phân tích Atlas theo mật độ và độ phủ.
-- **Tìm địa bàn:** Xếp hạng MCDA (Min–Max, tổng trọng số WSM), tùy chỉnh trọng số, phân tích cạnh tranh riêng theo ngành/loại hình và kiểm tra độ nhạy theo diện tích.
-- **Khảo sát vị trí:** Phân tích bán kính, so sánh A/B, phân bố theo các khoảng không chồng lặp, nguồn khách tiềm năng và nhóm dịch vụ hỗ trợ.
-- **So sánh và tài chính:** Đối chiếu địa bàn, lập giả định chi phí, doanh thu và hòa vốn.
-- **Lập kế hoạch khảo sát:** Điểm xuất phát cố định và tối đa 25 điểm ghé; tính lộ trình ô tô OSRM hoặc tối ưu thứ tự với điểm cuối tự do.
-- **Báo cáo:** Tổng hợp kết quả, xuất CSV, lưu hồ sơ trên trình duyệt và in báo cáo.
+## 2. Hệ thống dữ liệu
 
-## Công nghệ
+Dự án xây dựng sáu lớp dữ liệu chính theo phạm vi nghiên cứu:
 
-HTML, CSS, JavaScript, WeMap SDK, GeoJSON, QGIS, Python, MCDA, OSRM và GitHub Pages.
+| Lớp dữ liệu | Quy mô và nội dung |
+| --- | --- |
+| Địa giới hành chính | Ranh giới tỉnh Quảng Ninh |
+| Đơn vị hành chính cấp xã | 54 đơn vị: 30 phường, 22 xã và 2 đặc khu |
+| Giao thông | 43.351 đoạn đường và lối đi |
+| Điểm quan tâm (POI) | 2.002 địa điểm tiện ích và dịch vụ |
+| Dân số | 1.411.579 người, phân bố theo đơn vị cấp xã (số liệu sơ bộ năm 2025) |
+| Cơ sở kinh doanh | 5.038 địa điểm kinh doanh có tọa độ địa lý trong tập dữ liệu phân tích |
 
-## Sử dụng
+Ngoài sáu lớp chính, hệ thống tích hợp dữ liệu đường bao công trình để trực quan hóa không gian đô thị trên bản đồ 2D và 3D.
 
-Giải nén toàn bộ dự án hoặc clone repository. Giữ nguyên các đường dẫn tương đối.
+Dữ liệu được tổng hợp từ niên giám thống kê Quảng Ninh, OpenStreetMap, các nguồn dữ liệu mở và nguồn thu thập của dự án. Thông tin nguồn chi tiết được lưu tại [hồ sơ dữ liệu](quality/DATA_SOURCES.md).
 
-    python -m http.server 8000
+## 3. Chức năng chính
 
-Mở http://localhost:8000/ bằng Chrome hoặc Edge. Bản đồ nội bộ chạy bằng SDK và dữ liệu trong dự án; để dùng thêm nền bản đồ trực tuyến, nhập khóa của bạn trong Cài đặt WeMap. Không đưa khóa cá nhân vào mã nguồn công khai.
+| Chức năng | Nội dung |
+| --- | --- |
+| **Tổng quan thị trường** | Thống kê dân số, giao thông, địa điểm kinh doanh và tiện ích trên toàn tỉnh. |
+| **Tìm địa bàn** | Xếp hạng các xã, phường và đặc khu theo tiêu chí thị trường; hỗ trợ điều chỉnh trọng số và phân tích theo ngành kinh doanh. |
+| **Khảo sát vị trí** | Đánh giá khu vực xung quanh một vị trí, phân tích đối thủ cạnh tranh tiềm năng, tiện ích, nguồn khách và so sánh hai vị trí A/B. |
+| **So sánh** | Đối chiếu các địa bàn và các chỉ tiêu quan trọng để hỗ trợ lựa chọn khu vực kinh doanh. |
+| **Chi phí và hòa vốn** | Ước tính chi phí, doanh thu và điểm hòa vốn theo các giả định do người dùng thiết lập. |
+| **Lập kế hoạch khảo sát** | Lựa chọn điểm xuất phát, các điểm cần ghé, tính lộ trình ô tô và tối ưu thứ tự khảo sát. |
+| **Báo cáo** | Tổng hợp kết quả nghiên cứu, lưu hồ sơ và xuất dữ liệu phục vụ phân tích. |
+| **Bản đồ và dữ liệu** | Trực quan hóa sáu lớp dữ liệu, tìm kiếm đối tượng, lọc thông tin và hiển thị bản đồ 2D/3D. |
 
-Để mở dữ liệu GIS, sử dụng QGIS và tệp GIS/Quang_Ninh_FIXED.qgz.
+## 4. Phương pháp và công nghệ
 
-## Cấu trúc
+- **WeMap SDK:** Hiển thị bản đồ số và các lớp dữ liệu không gian.
+- **QGIS và GeoJSON:** Xử lý, tổ chức và trực quan hóa dữ liệu địa lý.
+- **MCDA:** Đánh giá và xếp hạng địa bàn dựa trên nhiều tiêu chí thông qua chuẩn hóa Min-Max và mô hình tổng trọng số WSM.
+- **Haversine:** Tính khoảng cách địa lý phục vụ phân tích bán kính khảo sát.
+- **OSRM:** Tính lộ trình theo mạng lưới đường bộ và hỗ trợ tối ưu thứ tự điểm ghé với điểm kết thúc tự do.
+- **HTML, CSS, JavaScript và Python:** Xây dựng giao diện, xử lý dữ liệu và phát triển hệ thống; website được triển khai trên GitHub Pages.
 
-| Tệp/thư mục | Mục đích |
-|---|---|
-| index.html | Trang vào của website |
-| data/runtime/ | JavaScript, CSS và dữ liệu triển khai theo từng lớp |
-| assets/, vendor/, data/buildings_v17/ | Tài nguyên, SDK và ô dữ liệu công trình |
-| wemap-key.js | Cấu hình khóa để trống mặc định |
-| src/, build.py | Mã nguồn và công cụ xây dựng |
-| GIS/ | Dự án QGIS, dữ liệu không gian gốc và phân tích |
-| quality/ | Nguồn, dữ liệu nguyên trạng, đối chiếu và kiểm định |
-| tests/, tools/ | Kiểm thử và công cụ xử lý |
-| docs/, QA/ | Tài liệu kỹ thuật và hồ sơ kiểm thử |
+## 5. Giá trị ứng dụng
 
-Khi triển khai GitHub Pages cần giữ index.html, data/, assets/, vendor/, wemap-key.js và .nojekyll. Không chỉ thay riêng index.html vì mã nguồn và dữ liệu runtime được tải từ tệp riêng. Không cần đưa ZIP lên repository; có thể đưa đầy đủ thư mục mã nguồn để phục vụ chấm bài nếu được phép công khai dữ liệu.
+Quảng Ninh Atlas kết nối dữ liệu, bản đồ và công cụ phân tích trong một quy trình nghiên cứu thị trường thống nhất, từ khảo sát tổng quan đến lựa chọn địa bàn, đánh giá vị trí, dự kiến chi phí và lập kế hoạch khảo sát thực tế.
 
-## Xây dựng và kiểm thử
+Hệ thống hướng đến việc hỗ trợ ra quyết định kinh doanh có căn cứ, tiết kiệm thời gian thu thập thông tin và nâng cao hiệu quả khảo sát thị trường.
 
-Python 3, Node.js và QGIS Python (Shapely, pyproj) cho kiểm định hình học.
-
-    python build.py
-    python tests/verify-v21_1.py
-    python tests/verify-geometry.py
-    node tests/test-logic.cjs
-    node tests/test-routing20.cjs
-    node tests/test-free-end.cjs
-    node tests/test-table-layout.cjs
-    node tests/test-panels.cjs
-    node tests/test-browser.cjs
-
-Với môi trường PyQGIS, chạy python tests/verify-v21_1.py --qgis để tải và kiểm tra trực tiếp sáu lớp trong QGIS. Kiểm thử Chrome tùy chọn khóa qua biến môi trường WEMAP_TEST_TOKEN, không lưu khóa vào dự án.
-
-## Phương pháp và giới hạn
-
-- Dữ liệu địa giới hiển thị sử dụng bộ polygon cộng đồng; ranh tỉnh là hợp hình học của 54 đơn vị. Không phải bản đồ địa giới pháp lý.
-- Mật độ và MCDA sử dụng diện tích thuộc tính nguồn; diện tích hình học WGS84 lưu riêng để so sánh. Hồng Gai (5 km²) và Hạ Long (6,08 km²) đã đối chiếu [Cổng thông tin Quảng Ninh](https://quangninh.gov.vn/Trang/ChiTietBVGioiThieu.aspx?bvid=526). Các đơn vị còn lại chưa được đối chiếu riêng với bản đồ pháp lý. Xem quality/area_comparison.csv và quality/geometry_audit.json.
-- Dân số là số liệu sơ bộ, không phải lượng khách; POI và cơ sở kinh doanh có thể giao nhau, không cộng cơ học. Dữ liệu kinh doanh không phải tổng điều tra.
-- Khoảng cách bán kính dùng Haversine; không phải thời gian đi lại. Chiều cao mô hình công trình chủ yếu minh họa.
-- MCDA và các chỉ số cạnh tranh là công cụ sàng lọc tương đối, không dự báo thành công. Chi phí và hòa vốn phụ thuộc giả định người dùng.
-- OSRM cần Internet, không có SLA hay giao thông thời gian thực; tọa độ định tuyến gửi tới routing.openstreetmap.de. Nếu không tạo được tuyến thật, hệ thống báo lỗi, không vẽ tuyến giả.
-
-Nguồn và hồ sơ kiểm định gốc trong quality/; tài liệu cũ và ảnh QA lịch sử không thay thế kết quả kiểm thử hiện hành. Xem docs/TECHNICAL_VALIDATION.md.
-
-## Học phần
-
-Hệ thống thương mại điện tử — Trường Đại học Công nghệ, Đại học Quốc gia Hà Nội (VNU-UET).
+*Phạm vi sử dụng: Kết quả phân tích mang tính hỗ trợ sàng lọc và tham khảo. Dữ liệu kinh doanh là tập địa điểm ghi nhận, không phải danh sách toàn bộ doanh nghiệp đã đăng ký; ranh giới hiển thị không thay thế bản đồ địa giới pháp lý.*
