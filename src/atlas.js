@@ -17,13 +17,13 @@ const atlasKindOrder = ['Phường', 'Xã', 'Đặc khu'];
 const atlasKindColor = { 'Phường': '#245c64', 'Xã': '#548e88', 'Đặc khu': '#8a6d00' };
 
 const atlasMetrics = [
-  { key: 'density', label: 'Mật độ dân số', unit: 'người/km²', period: 'Niên giám thống kê Quảng Ninh 2025 (sơ bộ) · diện tích GIS', decimals: 0, help: 'Dân số sơ bộ 2025 chia diện tích đơn vị.' },
+  { key: 'density', label: 'Mật độ dân số', unit: 'người/km²', period: 'Niên giám thống kê Quảng Ninh 2025 (sơ bộ) · diện tích thuộc tính', decimals: 0, help: 'Dân số sơ bộ 2025 chia diện tích đơn vị.' },
   { key: 'population', label: 'Dân số sơ bộ 2025', unit: 'người', period: 'Niên giám thống kê Quảng Ninh 2025 (sơ bộ)', decimals: 0 },
-  { key: 'companies', label: 'Cơ sở kinh doanh (mẫu)', unit: 'điểm', period: 'Mẫu phân tích V21.1 · OSM + nguồn đối chiếu + Overture 2026-12-16.0', decimals: 0, help: 'Mẫu có chủ đích, gồm chi nhánh; không phải số pháp nhân.' },
-  { key: 'poiDensity', label: 'POI trên km²', unit: 'điểm/km²', period: 'POI OSM · diện tích GIS 2025', decimals: 1 },
+  { key: 'companies', label: 'Cơ sở kinh doanh (mẫu)', unit: 'điểm', period: 'Mẫu phân tích · OSM + nguồn đối chiếu + Overture 2026-12-16.0', decimals: 0, help: 'Mẫu có chủ đích, gồm chi nhánh; không phải số pháp nhân.' },
+  { key: 'poiDensity', label: 'POI trên km²', unit: 'điểm/km²', period: 'POI OSM · diện tích thuộc tính 2025', decimals: 1 },
   { key: 'sector', label: 'Nhóm dịch vụ trội', unit: '% số POI', period: 'POI OSM', decimals: 0, categorical: true, help: 'Tô màu theo nhóm POI chiếm nhiều điểm nhất trong đơn vị.' },
-  { key: 'streetDensity', label: 'Mật độ đường phố (không gồm ngõ)', unit: 'km/km²', period: 'Đường OSM · diện tích GIS 2025', decimals: 2, help: 'Gồm motorway, trunk, primary, secondary, tertiary, unclassified và các nhánh _link.' },
-  { key: 'alleyDensity', label: 'Mật độ ngõ, đường nhánh', unit: 'km/km²', period: 'Đường OSM · diện tích GIS 2025', decimals: 2, help: 'Gồm residential, service, living_street, track, path, footway, steps, pedestrian, cycleway. Tách theo lớp OSM vì chỉ 133/43.351 đoạn có tên khớp "kiệt/ngõ/ngách/hẻm".' },
+  { key: 'streetDensity', label: 'Mật độ đường phố (không gồm ngõ)', unit: 'km/km²', period: 'Đường OSM · diện tích thuộc tính 2025', decimals: 2, help: 'Gồm motorway, trunk, primary, secondary, tertiary, unclassified và các nhánh _link.' },
+  { key: 'alleyDensity', label: 'Mật độ ngõ, đường nhánh', unit: 'km/km²', period: 'Đường OSM · diện tích thuộc tính 2025', decimals: 2, help: 'Gồm residential, service, living_street, track, path, footway, steps, pedestrian, cycleway. Tách theo lớp OSM vì chỉ 133/43.351 đoạn có tên khớp "kiệt/ngõ/ngách/hẻm".' },
   { key: 'coverage', label: 'Độ phủ nhóm POI', unit: '% nhóm có điểm', period: 'POI OSM · ' + atlasGroups.length + ' nhóm', decimals: 0 },
   { key: 'gaps', label: 'Nhóm dịch vụ còn thiếu', unit: 'nhóm', period: 'POI OSM · ' + atlasGroups.length + ' nhóm', decimals: 0, inverse: true, help: 'Càng nhiều càng nhiều lỗ hổng dịch vụ trong ảnh chụp OSM.' }
 ];
@@ -442,7 +442,8 @@ function atlasRenderShortlist() {
     const rows = [
       ['Lý do chọn', w => (list.find(e => e.code === w.code) || {}).reason || '—'],
       ['Dân số sơ bộ 2025 (người)', w => fmt(w.population)],
-      ['Diện tích (km²)', w => number2(w.areaKm2)],
+      ['Diện tích thuộc tính (km²)', w => number2(w.areaKm2)],
+       ['Diện tích polygon (km²)', w => number2(w.geometryAreaKm2)],
       ['Mật độ dân số (người/km²)', w => number1(w.density)],
       ['Cơ sở kinh doanh (mẫu)', w => fmt(w.companies)],
       ['Cơ sở / 1.000 dân', w => number2(w.companies / w.population * 1000)],

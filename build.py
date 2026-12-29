@@ -21,14 +21,23 @@ data['types']={x['record_id']:x['subcategory'] or x['category'] for x in records
 # V21: keep source archives intact, consolidate matching Overture sites in the built views.
 from collections import Counter
 groups={}
+market_keep='overture-b9f0738b-41fd-442f-9f2d-12fa29dce376'
+market_alias='overture-7293288c-8b8a-4731-a686-36ab47236010'
+market_ids={market_keep,market_alias}
+market_features=[f for f in data['companies']['features'] if f['properties']['site_id'] in market_ids]
+assert len(market_features)==2 and market_features[0]['geometry']==market_features[1]['geometry']
+assert len({(f['properties']['company_name'].casefold(),f['properties']['ward_code']) for f in market_features})==1
+assert all(any(d.get('provider')=='meta' and d.get('record_id')=='264963700271698' for d in json.loads(f['properties']['source_details'])) for f in market_features)
+
 for feat in data['companies']['features']:
  p=feat['properties']
  key=(p['source_dataset'],p['ward_code'],p['company_name'],p['industry'],str(feat['geometry'])) if p['source_dataset']=='Overture Places' else p['site_id']
+ if p["site_id"] in market_ids:key="same_meta_central_market"
  groups.setdefault(key,[]).append(feat)
 points=[]
 aliases=[]
 for group in groups.values():
- group.sort(key=lambda x: -(x['properties'].get('source_confidence') or 0))
+ group.sort(key=lambda x: (x['properties']['site_id']!=market_keep,-(x['properties'].get('source_confidence') or 0)))
  points.append(group[0])
  for other in group[1:]:
   winner=group[0]['properties']
@@ -62,9 +71,25 @@ with sqlite3.connect(tmp) as db:
 db.close()
 os.replace(tmp,out_gpkg)
 counts=Counter(x['properties']['ward_code'] for x in points)
-assert len(points)==5039 and len(aliases)==5 and len(counts)==53
+assert len(points)==5038 and len(aliases)==6 and len(counts)==53
 (BASE/'V21_aliases.json').write_text(json.dumps(aliases,ensure_ascii=False,indent=2),encoding='utf-8')
-data_text=json.dumps(data,ensure_ascii=False,separators=(",",":")).replace("<","\\u003c")
+runtime=BASE/'data/runtime'
+runtime.mkdir(parents=True,exist_ok=True)
+def js_json(x):
+    return json.dumps(x,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
+data_scripts=[]
+# Keep the complete source-provenance fields in the GIS analysis export, not in the browser.
+# OSM road URLs are deterministically reconstructed on load from osm_id.
+for key,value in data.items():
+    if key=='companies':
+        value={**value,'features':[{**f,'properties':{k:v for k,v in f['properties'].items() if k!='source_details'}} for f in value['features']]}
+    if key=='roads':
+        assert all(f['properties']['source_url']=='https://www.openstreetmap.org/way/'+str(f['properties']['osm_id']) for f in value['features'])
+        value={**value,'features':[{**f,'properties':{k:v for k,v in f['properties'].items() if k!='source_url'}} for f in value['features']]}
+    filename=key+'.js'
+    (runtime/filename).write_text('window.ATLAS_DATA['+json.dumps(key)+']='+js_json(value)+';\n',encoding='utf-8')
+    data_scripts.append('<script src="data/runtime/'+filename+'" onerror="document.getElementById(\'boot-error\').hidden=false"></script>')
+
 shell=(BASE/"src"/"index.template.html").read_text(encoding="utf-8")
 metrics=json.loads((BASE/"GIS"/"road_metrics_v5.json").read_text(encoding="utf-8"))
 assert len(metrics["ward_road_km"])==54
@@ -89,11 +114,14 @@ her_text=json.dumps(her,ensure_ascii=False,separators=(",",":")).replace("<","\\
 assert len(atlas["wards"])==54 and len(atlas["groups"])==11, "atlas_metrics.json lệch số đơn vị/nhóm."
 for ward in atlas['wards']:ward['companies']=counts[ward['code']]
 assert sum(w['companies'] for w in atlas['wards'])==len(points)
+(BASE/'GIS/atlas_metrics.json').write_text(json.dumps(atlas,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
 atlas_text=json.dumps(atlas,ensure_ascii=False,separators=(",",":")).replace("<","\\u003c")
 bmeta=json.loads((BASE/"data"/"buildings_v17"/"meta.json").read_text(encoding="utf-8"))
 assert len(bmeta["zones"])==54 and sum(z["count"] for z in bmeta["zones"])==bmeta["count"]
 assert sum(t["count"] for t in bmeta["tiles"])==bmeta["count"]
 assert all((BASE/"data"/"buildings_v17"/"tiles"/(t["id"]+".js")).is_file() for t in bmeta["tiles"])
 bmeta_text=json.dumps(bmeta,ensure_ascii=False,separators=(",",":")).replace("<","\\u003c")
-(BASE/"index.html").write_text(shell.replace("__DATA__",data_text).replace("__METRICS__",json.dumps(metrics,ensure_ascii=False,separators=(",",":")).replace("<","\\u003c")).replace("__ATLAS__",atlas_text).replace("__HERITAGE__",her_text).replace("__PROFILES__",prof_text).replace("__META__",meta_text).replace("__BUILDINGS_META__",bmeta_text).replace("__STYLE__",style).replace("__CODE__",code),encoding="utf-8")
+(runtime/'app.js').write_text(code,encoding='utf-8')
+(runtime/'style.css').write_text(style.replace('url(assets/','url(../../assets/').replace('url("assets/','url("../../assets/').replace("url('assets/","url('../../assets/"),encoding='utf-8')
+(BASE/"index.html").write_text(shell.replace("__DATA_SCRIPTS__",'\n'.join(data_scripts)).replace("__METRICS__",json.dumps(metrics,ensure_ascii=False,separators=(",",":")).replace("<","\\u003c")).replace("__ATLAS__",atlas_text).replace("__HERITAGE__",her_text).replace("__PROFILES__",prof_text).replace("__META__",meta_text).replace("__BUILDINGS_META__",bmeta_text),encoding="utf-8")
 print("Đã tạo index.html (kèm atlas).")

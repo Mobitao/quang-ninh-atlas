@@ -2,7 +2,12 @@
 // Does NOT perform real map rendering or request WeMap services.
 const fs=require('node:fs'), vm=require('node:vm'), assert=require('node:assert/strict'), path=require('node:path');
 const html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
-const data=html.match(/<script type="application\/json" id="data">([\s\S]*?)<\/script>/)[1];
+const runtime=path.join(__dirname,'..','data','runtime'),payload={};
+for(const key of ['city','wards','roads','pois','companies','groupMap','links','types','aliasMap']){
+ const js=fs.readFileSync(path.join(runtime,key+'.js'),'utf8');
+ const prefix='window.ATLAS_DATA['+JSON.stringify(key)+']=';
+ assert(js.startsWith(prefix));payload[key]=JSON.parse(js.slice(prefix.length).trim().slice(0,-1));
+}
 const metrics=html.match(/<script type="application\/json" id="metrics">([\s\S]*?)<\/script>/)[1];
 const atlas=html.match(/<script type="application\/json" id="atlas">([\s\S]*?)<\/script>/)[1];
 const heritage=html.match(/<script type="application\/json" id="heritage">([\s\S]*?)<\/script>/)[1];
@@ -10,7 +15,7 @@ const profiles=html.match(/<script type="application\/json" id="profiles">([\s\S
 const meta=html.match(/<script type="application\/json" id="source_meta_placeholder">/) ? '{}' : html.match(/<script type="application\/json" id="meta">([\s\S]*?)<\/script>/)[1];
 const bmeta=html.match(/<script type="application\/json" id="buildings-meta">([\s\S]*?)<\/script>/)[1];
 const template=fs.readFileSync(path.join(__dirname,'..','src','index.template.html'),'utf8');
-const code=html.match(/<script>([\s\S]*?)<\/script>/)[1];
+const code=fs.readFileSync(path.join(runtime,'app.js'),'utf8');
 class Element{
   constructor(id=''){this.id=id;this.children=[];this.handlers={};this.style={};this.dataset={};this.value='';this.checked=false;this.disabled=false;this.hidden=false;this._text='';this.className='';this.attributes={};this.classList={toggle(){},add(){},remove(){},contains(){return false}};}
   setAttribute(key,value){this.attributes[key]=value}
@@ -28,7 +33,7 @@ class Element{
 const ids=[...template.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
 assert.equal(new Set(ids).size,ids.length,'Unique HTML IDs');
 const elements=Object.fromEntries(ids.map(id=>[id,new Element(id)]));
-elements['buildings-meta'].textContent=bmeta;elements.data.textContent=data;elements.metrics.textContent=metrics;elements.atlas.textContent=atlas;elements.heritage.textContent=heritage;elements.profiles.textContent=profiles;elements.meta.textContent=meta;elements['market-radius'].value='1';
+elements['buildings-meta'].textContent=bmeta;elements.metrics.textContent=metrics;elements.atlas.textContent=atlas;elements.heritage.textContent=heritage;elements.profiles.textContent=profiles;elements.meta.textContent=meta;elements['market-radius'].value='1';
 const boxes=['city','wards','population','roads','pois','companies'].map(layer=>Object.assign(new Element(),{dataset:{layer},checked:true,disabled:true}));
 let mock;
 class WM {
@@ -50,23 +55,23 @@ class WM {
 const document={head:{append(s){queueMicrotask(()=>{try{vm.runInContext(fs.readFileSync(path.join(__dirname,'..',s.src),'utf8'),context);s.onload();}catch(e){s.onerror();}})}},body:new Element('body'),addEventListener(){},removeEventListener(){},dispatchEvent(){return true},getElementById:id=>{assert(elements[id],id);return elements[id]},querySelectorAll:()=>boxes,createElement:()=>new Element(),createTextNode:t=>({textContent:String(t)})};
 const wemapgl={Map:WM,NavigationControl:class{},ScaleControl:class{}};
 class Event{constructor(type){this.type=type}}
-let printed=false;const context=vm.createContext({document,window:{wemapgl,print(){printed=true}},wemapgl,Event,Intl,console,setTimeout:()=>1,clearTimeout:()=>{}});
+let printed=false;const context=vm.createContext({document,window:{ATLAS_DATA:payload,wemapgl,print(){printed=true}},wemapgl,Event,Intl,console,setTimeout:()=>1,clearTimeout:()=>{}});
 vm.runInContext(code,context);
 const evalJS=expr=>vm.runInContext(expr,context);
 assert.equal(document.body.dataset.simple,'yes','Map-first initial mode');
 assert.equal(elements['simple-panel'].hidden,false);
 evalJS("simpleExpert('map')");
-assert.equal(elements['filtered-companies'].textContent,'5.039','Offline dashboard populated');
+assert.equal(elements['filtered-companies'].textContent,'5.038','Offline dashboard populated');
 assert.equal(elements['filtered-pois'].textContent,'2.002');
 elements['market-status'].value='matched';elements['market-search'].fire('input');assert.equal(elements['filtered-companies'].textContent,'48','Offline filtering');
-elements['market-reset'].fire('click');assert.equal(elements['filtered-companies'].textContent,'5.039');
+elements['market-reset'].fire('click');assert.equal(elements['filtered-companies'].textContent,'5.038');
 assert.equal(elements['count-wards'].textContent,'54');
 assert.equal(elements['count-pop'].textContent,'1.411.579');
 assert.equal(elements['ward-select'].children.length,54);
 elements.token.value='MOCK_KEY';elements['token-form'].fire('submit');mock.fire('load');
 assert(elements.status.className.includes('ok'),elements.status.textContent);
 assert.equal(Object.keys(mock.sources).length,19);assert.equal(Object.keys(mock.layers).length,41);
-assert.equal(elements['count-points'].textContent,'2.002 / 5.039');assert(elements['filtered-companies'].textContent.includes('5.039'));assert(elements['matched-label'].textContent.includes('4.991'));assert.equal(elements['market-area-a'].children.length,54);assert.equal(elements['market-area-b'].children.length,54);assert.equal(elements.token.value,'');assert.equal(elements.legend.hidden,false);
+assert.equal(elements['count-points'].textContent,'2.002 / 5.038');assert(elements['filtered-companies'].textContent.includes('5.038'));assert(elements['matched-label'].textContent.includes('4.990'));assert.equal(elements['market-area-a'].children.length,54);assert.equal(elements['market-area-b'].children.length,54);assert.equal(elements.token.value,'');assert.equal(elements.legend.hidden,false);
 elements['all-off'].fire('click');assert(Object.values(mock.layers).filter(l=>!['market-circle','atlas-fill','atlas-3d','atlas-scope-line','her-dots','her-ring-fill','her-ring-line','fw-dots','fw-line','fw-label','biz-dots','biz-line','biz-pins','rec-fill','rec-line','ab-a-fill','ab-b-fill','ab-a-line','ab-b-line','ab-a-dot','ab-b-dot','simple-radius-fill','simple-radius-line','simple-pin','simple-region-fill','simple-region-line','qn-building-footprints','qn-building-extrusions','inspect19-fill','inspect19-line','inspect19-point'].includes(l.id)).every(l=>l.layout.visibility==='none'));assert(elements.legend.hidden);
 elements['all-on'].fire('click');assert(Object.values(mock.layers).filter(l=>!['market-circle','atlas-fill','atlas-3d','atlas-scope-line','her-dots','her-ring-fill','her-ring-line','fw-dots','fw-line','fw-label','biz-dots','biz-line','biz-pins','rec-fill','rec-line','ab-a-fill','ab-b-fill','ab-a-line','ab-b-line','ab-a-dot','ab-b-dot','simple-radius-fill','simple-radius-line','simple-pin','simple-region-fill','simple-region-line','qn-building-footprints','qn-building-extrusions','inspect19-fill','inspect19-line','inspect19-point'].includes(l.id)).every(l=>l.layout.visibility==='visible'));
 for(const box of boxes){box.checked=false;box.fire('change');assert(Object.values(mock.layers).some(l=>l.layout.visibility==='none'));box.checked=true;box.fire('change');assert(Object.values(mock.layers).filter(l=>!['market-circle','atlas-fill','atlas-3d','atlas-scope-line','her-dots','her-ring-fill','her-ring-line','fw-dots','fw-line','fw-label','biz-dots','biz-line','biz-pins','rec-fill','rec-line','ab-a-fill','ab-b-fill','ab-a-line','ab-b-line','ab-a-dot','ab-b-dot','simple-radius-fill','simple-radius-line','simple-pin','simple-region-fill','simple-region-line','qn-building-footprints','qn-building-extrusions','inspect19-fill','inspect19-line','inspect19-point'].includes(l.id)).every(l=>l.layout.visibility==='visible'))}
@@ -91,17 +96,17 @@ elements['all-off'].fire('click');assert.equal(mock.sources.inspect19.data.featu
 console.log('PASS V19: point/line/polygon, single highlight, no fit on click, close and layer-off clear.');
 elements['fit-sample'].fire('click');assert.equal(mock.fits.at(-1).o.maxZoom,15);elements['fit-all'].fire('click');assert.equal(mock.fits.at(-1).o.maxZoom,10);
 assert(Object.values(mock.sources).every(s=>s.type==='geojson'));
-const initial=JSON.parse(data), visibleCompanies=()=>mock.sources['qn-companies-src'].data.features;
+const initial=structuredClone(payload), visibleCompanies=()=>mock.sources['qn-companies-src'].data.features;
 elements['ward-select'].value='';elements['market-reset'].fire('click');
-assert.equal(visibleCompanies().length,5039);
+assert.equal(visibleCompanies().length,5038);
 elements['market-status'].value='matched';elements['market-search'].fire('input');assert.equal(visibleCompanies().length,48);
-elements['market-status'].value='unmatched';elements['market-search'].fire('input');assert.equal(visibleCompanies().length,4991);
+elements['market-status'].value='unmatched';elements['market-search'].fire('input');assert.equal(visibleCompanies().length,4990);
 elements['market-reset'].fire('click');
 const ov=initial.companies.features.find(f=>f.properties.source_dataset==='Overture Places');
 mock.hits=[{layer:{id:'qn-companies'},properties:ov.properties}];mock.fire('click',{point:{x:1,y:1}});
 assert(elements.details.textContent.includes('C · Ghi nhận từ bản đồ'));assert(elements.details.textContent.includes(ov.properties.source_record_id));
 elements['market-search'].value='Petrolimex';elements['market-search'].fire('input');
-assert(visibleCompanies().length>0&&visibleCompanies().length<5039);
+assert(visibleCompanies().length>0&&visibleCompanies().length<5038);
 assert(visibleCompanies().every(f=>f.properties.company_name.toLowerCase().includes('petrolimex')));
 elements['market-reset'].fire('click');
 const wardCode=ov.properties.ward_code;elements['ward-select'].value=wardCode;elements['ward-select'].fire('change');
@@ -118,7 +123,7 @@ assert(evalJS('Math.abs(comparisonSnapshot.a.roadDensity-comparisonSnapshot.a.ro
 elements['market-radius'].value='2';elements['market-pick'].fire('click');assert.equal(elements['map-prompt'].hidden,false);
 mock.hits=[];mock.fire('click',{point:{x:1,y:1},lngLat:{lng:ov.geometry.coordinates[0],lat:ov.geometry.coordinates[1]}});
 assert.equal(mock.sources['market-circle-src'].data.features.length,1);
-assert(visibleCompanies().length>0&&visibleCompanies().length<5039);
+assert(visibleCompanies().length>0&&visibleCompanies().length<5038);
 assert(visibleCompanies().some(f=>f.properties.site_id===ov.properties.site_id));
 assert.equal(elements['map-prompt'].hidden,true);
 assert.equal(elements['filtered-companies'].textContent, new Intl.NumberFormat('vi-VN').format(visibleCompanies().length));
@@ -129,11 +134,11 @@ assert(elements['competition-summary'].textContent.includes('Điểm gần nhấ
 assert(evalJS('Math.abs(competitionMetrics().density-activeResults.companies.length/(Math.PI*4))<1e-10'));
 elements['export-report'].fire('click');assert(printed);assert(elements['print-report'].textContent.includes('Không có dữ liệu dân số trong bán kính'));
 elements['ward-select'].value=wardCode;elements['ward-select'].fire('change');assert.equal(mock.sources['market-circle-src'].data.features.length,0,'Ward and radius mutually exclusive');
-elements['market-reset'].fire('click');assert.equal(visibleCompanies().length,5039);assert.equal(mock.sources['market-circle-src'].data.features.length,0);
+elements['market-reset'].fire('click');assert.equal(visibleCompanies().length,5038);assert.equal(mock.sources['market-circle-src'].data.features.length,0);
 elements['market-industry'].value=ov.properties.industry;elements['market-search'].fire('input');assert(visibleCompanies().every(f=>f.properties.industry===ov.properties.industry));
 elements['market-reset'].fire('click');
-elements.token.value='RECONNECT_MOCK_KEY';elements['token-form'].fire('submit');mock.fire('load');assert(elements.status.className.includes('ok'));assert.equal(elements['market-area-a'].children.length,54);assert.equal(visibleCompanies().length,5039);
-assert.equal(evalJS('companyExport().rows.length'),5039);assert.equal(evalJS('poiExport().rows.length'),2002);
+elements.token.value='RECONNECT_MOCK_KEY';elements['token-form'].fire('submit');mock.fire('load');assert(elements.status.className.includes('ok'));assert.equal(elements['market-area-a'].children.length,54);assert.equal(visibleCompanies().length,5038);
+assert.equal(evalJS('companyExport().rows.length'),5038);assert.equal(evalJS('poiExport().rows.length'),2002);
 assert(evalJS(`marketCsv(['col'],[['=1+1']]).includes("'=1+1")`));
 elements['market-area-b'].value=elements['market-area-a'].value;elements['market-compare'].fire('click');assert(elements['export-compare'].disabled);
 elements['left-tab-layers'].fire('click');assert.equal(elements['left-pane-layers'].hidden,false);assert.equal(elements['left-pane-filters'].hidden,true);elements['left-tab-filters'].fire('click');
@@ -315,7 +320,7 @@ assert(!evalJS("bizState.a||bizState.b"),'xóa khoảng cách');
 elements['biz-clear'].fire('click');
 assert.equal(evalJS("bizState.kind"),'poi');
 elements['biz-kind'].value='company';elements['biz-kind'].fire('change');
-assert.equal(elements['biz-list'].children.length,81,'quay lại doanh nghiệp: 5039 dòng, hiện 80 + ghi chú');
+assert.equal(elements['biz-list'].children.length,81,'quay lại doanh nghiệp: 5038 dòng, hiện 80 + ghi chú');
 elements['nav-map'].fire('click');
 assert.equal(mock.layers['biz-dots'].layout.visibility,'none');
 /* đánh giá khu vực trong So sánh */
@@ -490,7 +495,7 @@ assert(elements['rep-progress'].textContent.includes('3 địa bàn'));
 assert(evalJS("repCsvText().includes('Nguon gia dinh')"));
 elements['nav-map'].fire('click');assert.equal(document.body.dataset.mapfilters,'yes');assert.equal(document.body.dataset.layout,'geo');
 console.log('PASS v14: 8 tab, bố cục theo công việc, trọng số nâng cao, 3 địa bàn, chọn vị trí A/B, nhập thực địa không trùng, tài chính bỏ số mẫu, báo cáo và lưu hồ sơ.');
-console.log('PASS: v13 (scoring Min–Max/WSM, REC 54 đơn vị, shortlist→So sánh, A/B, tài chính hòa vốn 1500/1750, báo cáo 8 phần, CSV chống công thức, thực địa note/done/lên xuống/checklist) + Tổng quan (4 chỉ số, 54 đơn vị) + Doanh nghiệp & tiện ích (lọc tên/loại, A–B km) + đánh giá So sánh + 8 trang + 6 trang (Bản đồ/Địa bàn/Khách hàng/So sánh/Thực địa/Bản sắc) + Thực địa (2 điểm, km, CSV, bỏ/xóa) + Bản sắc (35 địa danh/6 nhóm, vòng 2 km, lịch lễ hội 9 sự kiện, 5 bước thủ tục, cửa ngõ, tìm kiếm gồm địa danh) + fallback nền nội bộ khi khoá lỗi + V9 UI (tìm kiếm toàn cục, HUD, thẻ hồ sơ xã, chip POI 11 nhóm, nút 2D/3D, ẩn/hiện panel) + V8 offline dashboard + Atlas (9 chỉ tiêu, 5 lớp phân vị, xếp hạng, loại trừ, bảng 54 đơn vị, độ phủ 11 nhóm, rút gọn + so sánh, phạm vi 3, cột 3D); V7 offline dashboard, scope filters and map synchronization, road metrics, comparison, competition, CSV safety/data, print report content, paging and tabs; 54 wards; 1,411,579 population; all six toggles; six GeoJSON sources/ten display sublayers including radius overlay; density legend; ward selection; five object types; fit actions; 5039 points; status filtering, search, source details, ward filtering, comparison, radius, reset, industry filter, reconnect, key clearing and auth error handling. Mock SDK only.');
+console.log('PASS: v13 (scoring Min–Max/WSM, REC 54 đơn vị, shortlist→So sánh, A/B, tài chính hòa vốn 1500/1750, báo cáo 8 phần, CSV chống công thức, thực địa note/done/lên xuống/checklist) + Tổng quan (4 chỉ số, 54 đơn vị) + Doanh nghiệp & tiện ích (lọc tên/loại, A–B km) + đánh giá So sánh + 8 trang + 6 trang (Bản đồ/Địa bàn/Khách hàng/So sánh/Thực địa/Bản sắc) + Thực địa (2 điểm, km, CSV, bỏ/xóa) + Bản sắc (35 địa danh/6 nhóm, vòng 2 km, lịch lễ hội 9 sự kiện, 5 bước thủ tục, cửa ngõ, tìm kiếm gồm địa danh) + fallback nền nội bộ khi khoá lỗi + V9 UI (tìm kiếm toàn cục, HUD, thẻ hồ sơ xã, chip POI 11 nhóm, nút 2D/3D, ẩn/hiện panel) + V8 offline dashboard + Atlas (9 chỉ tiêu, 5 lớp phân vị, xếp hạng, loại trừ, bảng 54 đơn vị, độ phủ 11 nhóm, rút gọn + so sánh, phạm vi 3, cột 3D); V7 offline dashboard, scope filters and map synchronization, road metrics, comparison, competition, CSV safety/data, print report content, paging and tabs; 54 wards; 1,411,579 population; all six toggles; six GeoJSON sources/ten display sublayers including radius overlay; density legend; ward selection; five object types; fit actions; 5038 points; status filtering, search, source details, ward filtering, comparison, radius, reset, industry filter, reconnect, key clearing and auth error handling. Mock SDK only.');
 /* v15 – easy map-first workflow: test real data with mock SDK and DOM */
 evalJS("project.simplePlaces=[];fwClear();simpleHome()");
 assert.equal(document.body.dataset.simple,'yes');
@@ -642,6 +647,6 @@ assert(evalJS(`(()=>{
  const m=multiData19(codes), metric=m.metrics.find(x=>x.label.startsWith('Mật độ cùng loại/ngành'));
  const parity=metric.values.every((v,i)=>v===pressure211(codes[i]).per1000);
  const alias=Object.values(raw.aliasMap).every(id=>raw.companies.features.some(f=>f.properties.site_id===id));
- Object.assign(project,before);return valid&&parity&&alias&&Object.keys(raw.aliasMap).length===5;
+ Object.assign(project,before);return valid&&parity&&alias&&Object.keys(raw.aliasMap).length===6;
 })()`),'V21.1 distance-bands, pressure and alias parity');
 console.log('PASS V21.1: category candidates, duplicate/self handling, disjoint ring totals, comparison/CSV metric parity, source aliases');

@@ -64,9 +64,9 @@ function inspectSelect19(kind,f){
  const source=(label,url)=>add('Nguồn',label,url);
  const xy=g.type==='Point'?g.coordinates:null;
  if(kind==='city'){
-  add('Dân số sơ bộ 2025',inspectNumber19(totalPopulation,'người',0));add('Diện tích',inspectNumber19(p.areaKm2,'km²'));add('Mật độ',inspectNumber19(totalPopulation/p.areaKm2,'người/km²',0));add('Số đơn vị cấp xã',fmt(raw.wards.features.length));source('Ranh giới GIS v5.2.0');add('Nguồn dân số','Niên giám Quảng Ninh 2025');
+  add('Dân số sơ bộ 2025',inspectNumber19(totalPopulation,'người',0));add('Diện tích thuộc tính',inspectNumber19(p.areaKm2,'km²'));add('Diện tích polygon bản đồ',inspectNumber19(p.geometryAreaKm2,'km²'));add('Mật độ',inspectNumber19(totalPopulation/p.areaKm2,'người/km²',0));add('Số đơn vị cấp xã',fmt(raw.wards.features.length));source('Ranh giới hiển thị từ bộ 54 đơn vị cộng đồng');if(p.areaReference)add('Đối chiếu diện tích','Cổng thông tin Quảng Ninh',p.areaReference);add('Nguồn dân số','Niên giám Quảng Ninh 2025');
  }else if(kind==='wards'||kind==='population'){
-  add('Dân số sơ bộ 2025',inspectNumber19(p.avg_population_2025_preliminary,'người',0));add('Diện tích',inspectNumber19(p.areaKm2,'km²'));add('Mật độ',inspectNumber19(p.density_people_km2,'người/km²',0));source('Ranh giới GIS v5.2.0');add('Nguồn dân số','Niên giám Quảng Ninh 2025');
+  add('Dân số sơ bộ 2025',inspectNumber19(p.avg_population_2025_preliminary,'người',0));add('Diện tích thuộc tính',inspectNumber19(p.areaKm2,'km²'));add('Diện tích polygon bản đồ',inspectNumber19(p.geometryAreaKm2,'km²'));add('Mật độ',inspectNumber19(p.density_people_km2,'người/km²',0));source('Ranh giới hiển thị từ bộ 54 đơn vị cộng đồng');if(p.areaReference)add('Đối chiếu diện tích','Cổng thông tin Quảng Ninh',p.areaReference);add('Nguồn dân số','Niên giám Quảng Ninh 2025');
  }else if(kind==='companies'){
   add('Ngành nghề',poiLabel(p.industry));add('Loại hình',raw.types[p.site_id]);add('Phạm vi',companyScope(p.record_scope));add(p.address_detail==='locality_only'?'Khu vực theo nguồn':'Địa chỉ',p.raw_address||'Chưa có địa chỉ chi tiết');add('Đơn vị hành chính',p.ward_name);
   if(xy)add('Kinh độ / Vĩ độ',xy.map(x=>inspectNumber19(x,'',6)).join(' / '));

@@ -54,7 +54,7 @@ function ovRender() {
     kpi('Diện tích', number2(d.area), 'km² (theo thuộc tính nguồn)'),
     kpi('Mật độ dân số', Math.round(d.dens), 'người/km² bình quân'),
   );
-  $('ov-note').textContent = 'Dân số trung bình năm 2025 (sơ bộ): Niên giám thống kê Quảng Ninh; diện tích lấy từ trường areaKm2. Polygon hiển thị và diện tích thuộc tính có thể khác nhau đáng kể tại vùng ven biển. Mật độ tính từ dân số và diện tích tỉnh.';
+  $('ov-note').textContent = 'Dân số trung bình năm 2025 (sơ bộ): Niên giám thống kê Quảng Ninh. Mật độ dùng diện tích thuộc tính cấp tỉnh; ranh giới hiển thị là hợp 54 polygon cấp xã, không phải bản đồ địa giới pháp lý. Diện tích polygon được trình bày riêng.';
   barChart('ov-industry', d.byInd, 8);
   ovTopList('ov-top-biz', d.byWardCo.slice(0, 5));
   ovTopList('ov-top-pop', d.byWardPop);

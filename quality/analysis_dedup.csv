@@ -1,0 +1,2 @@
+keep_id,alias_id,source_provider,provider_record_id,longitude,latitude,ward_code,reason,classification,reference
+overture-b9f0738b-41fd-442f-9f2d-12fa29dce376,overture-7293288c-8b8a-4731-a686-36ab47236010,meta,264963700271698,106.76869946,21.03504644,06811,same normalized name and coordinates and Meta source ID,retail source category retained as proxy,https://quangninh.gov.vn/Trang/ChiTietTinTuc.aspx?nid=171272

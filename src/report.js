@@ -55,7 +55,7 @@ function repBuild() {
     ['Mục tiêu nghiên cứu', (project.goal || '').trim() || '(chưa nhập — thêm ở ô phía trên)'],
     ['Phạm vi', projectScopeLabel()],
     ['Ngày lập', new Date().toLocaleString('vi-VN')],
-    ['Phiên bản dữ liệu', 'V21.1 · 5.039 điểm phân tích sau gộp 5 bản ghi; nguồn kiểm tra 2026-12-25/26'],
+    ['Dữ liệu kinh doanh', fmt(raw.companies.features.length)+' điểm phân tích sau hợp nhất '+Object.keys(raw.aliasMap).length+' bản ghi nguồn trùng'],
     ['Sản phẩm', SOURCE_META.product],
   ];
   box.append(repSection('1. Thông tin nghiên cứu', [repTable(['Nội dung', 'Giá trị'], info)]));
@@ -65,7 +65,7 @@ function repBuild() {
   box.append(repSection('2. Phương pháp', [
     repP('Đánh giá đa tiêu chí (MCDA): chuẩn hóa Min–Max 0–100 trên chính tập ứng viên đang lọc, sau đó cộng có trọng số (WSM): N = 100·(x − min)/(max − min); S = Σ w·N với Σw = 100%. Tiêu chí không biến thiên bị loại và trọng số được chuẩn hóa lại.'),
     repP('Tiêu chí và trọng số đang dùng: ' + wTxt + '.'),
-    repP('Trọng số là cấu hình khởi tạo để thử độ nhạy, chưa kiểm định bằng kết quả kinh doanh; điểm là tương đối, không phải xác suất thành công hay dự báo lợi nhuận.'),
+    repP('Mật độ dân số và giao thông dùng diện tích thuộc tính; diện tích hình học chỉ dùng kiểm tra độ nhạy. Trọng số là cấu hình khởi tạo để thử độ nhạy, chưa kiểm định bằng kết quả kinh doanh; điểm là tương đối, không phải xác suất thành công hay dự báo lợi nhuận.'),
     repP('Chỉ báo cạnh tranh: cùng loại/ngành trên 1.000 dân cấp xã được tính riêng với MCDA; phân loại theo tag nguồn, có thể thay thế chỉ là ứng viên gián tiếp, nhóm chưa phân loại không được tính là đối thủ xác nhận. Không chọn loại cụ thể thì chỉ có tổng cùng ngành. Dân số không đại diện lượng khách du lịch.'),
     repP('Phân tích thị trường: hai tâm A/B cùng bán kính ' + C.r + ' km, khoảng cách Haversine (đường chim bay), diện tích hình tròn πr²; mật độ tính trên diện tích hình tròn, không phải diện tích đất.'),
   ]));
@@ -160,7 +160,7 @@ function repCsvText() {
   const rows = [['Phan', 'Chi_tieu', 'Gia_tri']];
   rows.push(['Thong tin', 'Nganh', C.ind.name]);
   rows.push(['Thong tin','Loai hinh',project.sub18||'Tat ca trong nganh']);
-  rows.push(['Thong tin','Phien ban','V21.1']);
+  rows.push(['Thong tin','So diem kinh doanh phan tich',raw.companies.features.length]);
   rows.push(['Thong tin', 'Muc tieu', (project.goal || '').trim()]);
   rows.push(['Thong tin', 'Pham vi', projectScopeLabel()]);
   rows.push(['Thong tin', 'Ngay lap', new Date().toISOString()]);

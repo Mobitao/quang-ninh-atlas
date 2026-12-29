@@ -1,6 +1,8 @@
 'use strict';
 const $=id=>document.getElementById(id);
-const raw=JSON.parse($('data').textContent);
+const raw=window.ATLAS_DATA;
+if(!raw||!['city','wards','roads','pois','companies','groupMap','links','types','aliasMap'].every(k=>Object.prototype.hasOwnProperty.call(raw,k))){$('boot-error').hidden=false;throw new Error('Thiếu tệp dữ liệu triển khai');}
+for(const f of raw.roads.features)f.properties.source_url='https://www.openstreetmap.org/way/'+f.properties.osm_id;
 Object.assign(businessGroups,raw.groupMap);
 const roadMetrics=JSON.parse($('metrics').textContent);
 const layers={city:['qn-city-hit','qn-city-line'],wards:['qn-ward-hit','qn-ward-line'],population:['qn-density'],roads:['qn-road-casing','qn-alleys','qn-streets'],pois:['qn-pois'],companies:['qn-companies']};
@@ -104,10 +106,10 @@ function showDetails(kind,p,navigate=true){
  let title='',items=[],isSample=kind==='companies'&&!String(p.verification_status).startsWith('matched_');
  const badge=document.createElement('span');badge.className='badge-inline'+(isSample?' sample':'');badge.textContent=kind==='companies'?companyStatus(p.verification_status):['roads','pois'].includes(kind)?'OpenStreetMap':kind==='city'?'Địa giới cấp tỉnh/thành':'Đơn vị cấp xã';body.append(badge);
  if(kind==='city'){
-  title=p.name||'Quảng Ninh';items=[['Mã cấp tỉnh',p.code],['Diện tích theo nguồn GIS',fmt(p.areaKm2)+' km²'],['Số đơn vị cấp xã',fmt(wardData.features.length)],['Dân số trung bình 2025 (sơ bộ)',fmt(totalPopulation)+' người']];
+  title=p.name||'Quảng Ninh';items=[['Mã cấp tỉnh',p.code],['Diện tích theo nguồn thuộc tính',fmt(p.areaKm2)+' km²'],['Diện tích polygon hiển thị',fmt(Math.round(p.geometryAreaKm2*100)/100)+' km²'],['Số đơn vị cấp xã',fmt(wardData.features.length)],['Dân số trung bình 2025 (sơ bộ)',fmt(totalPopulation)+' người']];
  }else if(kind==='wards'||kind==='population'){
   const full=wardMap.get(String(p.ward_code||p.code))?.properties||p;
-  title=full.ward_name||full.fullName||full.name;items=[['Mã đơn vị',full.ward_code||full.code],['Dân số trung bình 2025 (sơ bộ)',fmt(full.avg_population_2025_preliminary)+' người'],['Diện tích theo nguồn GIS',fmt(full.areaKm2)+' km²'],['Mật độ dân số',densityFormat(full.density_people_km2)+' người/km²'],['POI ghi nhận',fmt(raw.pois.features.filter(f=>String(f.properties.ward_code)===String(full.ward_code)).length)],['Điểm doanh nghiệp ghi nhận',fmt(raw.companies.features.filter(f=>String(f.properties.ward_code)===String(full.ward_code)).length)]];
+  title=full.ward_name||full.fullName||full.name;items=[['Mã đơn vị',full.ward_code||full.code],['Dân số trung bình 2025 (sơ bộ)',fmt(full.avg_population_2025_preliminary)+' người'],['Diện tích theo nguồn thuộc tính',fmt(full.areaKm2)+' km²'],['Diện tích polygon hiển thị',fmt(Math.round(full.geometryAreaKm2*100)/100)+' km²'],['Mật độ dân số',densityFormat(full.density_people_km2)+' người/km²'],['POI ghi nhận',fmt(raw.pois.features.filter(f=>String(f.properties.ward_code)===String(full.ward_code)).length)],['Điểm doanh nghiệp ghi nhận',fmt(raw.companies.features.filter(f=>String(f.properties.ward_code)===String(full.ward_code)).length)]];
  }else if(kind==='roads'){
   title=p.name||'Đường chưa có tên trong OSM';items=[['Loại đường',roadNames[p.highway]||'Chưa phân loại'],['Mã OSM',p.osm_id],['Nguồn','Xem đối tượng OpenStreetMap',p.source_url]];
  }else if(kind==='pois'){

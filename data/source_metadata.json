@@ -1,6 +1,5 @@
 {
-  "version": "21.1",
-  "checked_on": "2026-12-26",
+  "checked_on": "2026-12-29",
   "product": "Quảng Ninh Atlas — hệ thống hỗ trợ nghiên cứu thị trường và lựa chọn địa điểm kinh doanh",
   "datasets": [
     {
@@ -9,7 +8,7 @@
       "source": "ThangLeQuoc/vietnamese-provinces-database (GeoJSON ranh giới, 11Mar2026) + HuyChuong/vietnam-administrative-units (thuộc tính)",
       "license": "CC BY 4.0 (diachiviet.com)",
       "period": "2025 (sau sắp xếp ĐVHC)",
-      "limits": "Ranh giới cộng đồng dùng để hiển thị. Mật độ và MCDA dùng diện tích thuộc tính areaKm2. Ranh cấp thành phố và hợp 54 đơn vị có khác biệt tại biên."
+      "limits": "Ranh hiển thị cấp tỉnh là hợp 54 polygon cộng đồng; mật độ và MCDA dùng diện tích thuộc tính. Diện tích polygon WGS84 lưu riêng. Hồng Gai 5 km², Hạ Long 6,08 km² đã đối chiếu cổng thông tin Quảng Ninh; không xem polygon là ranh pháp lý."
     },
     {
       "id": "population",
@@ -37,11 +36,11 @@
     },
     {
       "id": "companies",
-      "name": "5.039 địa điểm kinh doanh phân tích",
+      "name": "5.038 địa điểm kinh doanh phân tích",
       "source": "OpenStreetMap + đối chiếu Công báo (QĐ 42/2026/QĐ-TTg) và Overture Places 2026-12-16.0",
       "license": "ODbL 1.0; Overture CDLA-Permissive-2.0",
       "period": "2026-12",
-      "limits": "A: bằng chứng pháp nhân liên kết. B: đối chiếu danh tính và địa điểm. C: nguồn bản đồ. Có cả chi nhánh. Dữ liệu gốc 5.044 bản ghi; gộp 5 ID trùng theo V21_aliases.json. Không phải 5.039 pháp nhân."
+      "limits": "A: 3; B: 45; C: 4.990. Nguồn 5.044; hợp nhất 6 bản ghi trùng, gồm hai quan sát chợ Uông Bí cùng ID Meta, giữ phân loại bán lẻ. Không phải 5.038 pháp nhân. Alias lưu trong V21_aliases.json."
     },
     {
       "id": "heritage",
@@ -65,6 +64,7 @@
     "Diện tích vùng tròn = πr²; nếu vùng cắt biển hoặc ngoài địa bàn, mẫu số vẫn là diện tích hình tròn.",
     "Không cộng dân số xã chỉ vì vòng tròn cắt qua xã; dân số cấp xã chỉ hiển thị làm bối cảnh.",
     "Trọng số MCDA là cấu hình khởi tạo để thử độ nhạy, không phải kết quả kiểm định kinh doanh.",
-    "Chỉ báo cạnh tranh tính riêng MCDA: số điểm cùng loại/ngành trên 1.000 dân; chưa đủ bằng chứng để xác nhận đối thủ thực tế. Khi chọn loại hình, phân biệt cùng loại, khả năng thay thế và nhóm còn lại chưa phân loại."
+    "Chỉ báo cạnh tranh tính riêng MCDA: số điểm cùng loại/ngành trên 1.000 dân; chưa đủ bằng chứng để xác nhận đối thủ thực tế. Khi chọn loại hình, phân biệt cùng loại, khả năng thay thế và nhóm còn lại chưa phân loại.",
+    "Diện tích thuộc tính được giữ nguyên; diện tích polygon cho kiểm tra độ nhạy MCDA và ranh hiển thị, không dùng thay thế số liệu chính thức."
   ]
 }

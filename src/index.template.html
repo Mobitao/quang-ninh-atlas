@@ -8,7 +8,8 @@
 <meta property="og:title" content="Quảng Ninh Atlas – Nghiên cứu thị trường">
 <meta property="og:description" content="Bản đồ và công cụ khảo sát thị trường theo địa bàn tại Quảng Ninh.">
 <meta property="og:image" content="https://mobitao.github.io/quang-ninh-atlas/assets/halong-hero.png">
-<style>__STYLE__</style>
+<link rel="icon" href="assets/halong-hero.png" type="image/png">
+<link rel="stylesheet" href="data/runtime/style.css">
 <link rel="stylesheet" href="vendor/wemap-gl.css">
 </head>
 <body>
@@ -428,7 +429,9 @@
  <div class="simple-dialog-actions"><button id="simple-fin-more" class="simple-secondary" type="button">Mở phân tích tài chính đầy đủ</button></div>
 </dialog>
 <article id="print-report" aria-label="Báo cáo phân tích" hidden></article>
-<script type="application/json" id="data">__DATA__</script>
+<p id="boot-error" role="alert" hidden style="padding:12px;color:#982b22;background:#fff3f0">Không thể tải đầy đủ dữ liệu. Hãy kiểm tra thư mục data/runtime và tải lại trang.</p>
+<script>window.ATLAS_DATA={};</script>
+__DATA_SCRIPTS__
 <script type="application/json" id="metrics">__METRICS__</script>
 <script type="application/json" id="atlas">__ATLAS__</script>
 <script type="application/json" id="heritage">__HERITAGE__</script>
@@ -438,6 +441,6 @@
 
 <script src="wemap-key.js"></script>
 <script src="vendor/wemap-gl.js"></script>
-<script>__CODE__</script>
+<script src="data/runtime/app.js" onerror="document.getElementById('boot-error').hidden=false"></script>
 </body>
 </html>

@@ -34,17 +34,18 @@ function recInScope(w) {
   return true;
 }
 
-function recRows() {
+function recRows(areaMode = "attribute") {
   const ind = projectIndustry(); const pool = recPool();
   const rows = [];
   for (const w of pool.values()) {
     if (!recInScope(w)) continue;
+    const area=areaMode==="geometry"?Number(w.feature.properties.geometryAreaKm2):w.area;
     rows.push({
       key: w.code, code: w.code, name: w.name,
       values: {
         pop: w.pop,
-        density: w.area > 0 && w.pop!==null && Number.isFinite(w.pop) ? w.pop / w.area : null,
-        transport: w.roadKm !== null && w.area > 0 ? w.roadKm / w.area : null,
+        density: area > 0 && w.pop!==null && Number.isFinite(w.pop) ? w.pop / area : null,
+        transport: w.roadKm !== null && area > 0 ? w.roadKm / area : null,
         attraction: recCatSum(w, ind.attraction_cats),
         support: recCatSum(w, ind.support_cats),
       },
@@ -145,6 +146,7 @@ function recRefresh() {
     else {
       mk('Ngành xét: ' + ind.name + ' · phạm vi: ' + projectScopeLabel() + ' · ' + res.ranked.length + ' đơn vị được xếp hạng' + (res.results.length - res.ranked.length > 0 ? (' · ' + (res.results.length - res.ranked.length) + ' đơn vị chưa đủ dữ liệu') : '') + '.');
       mk('Điểm từ 0–100 dùng để sàng lọc địa bàn, không phải xác suất kinh doanh thành công. Cột điểm/1.000 dân là '+directLabel211().toLowerCase()+', tính riêng; * địa bàn chưa có mẫu cơ sở kinh doanh.');
+      mk('Mật độ dân số và giao thông dùng diện tích thuộc tính. Mở chi tiết địa bàn để kiểm tra độ nhạy khi dùng diện tích polygon bản đồ.');
       for (const n of (res.notes || [])) mk(n);
       const used = res.active.map(c => labels[c] + ' ' + Math.round(res.weights[c] * 100) + '%').join(' · ');
       const method=document.createElement('details');method.className='method-box';const sm=document.createElement('summary');sm.textContent='Cách tính điểm và trọng số';const pn=document.createElement('p');pn.className='note';pn.textContent='Min–Max: N = 100·(x−min)/(max−min); điểm tổng = Σ w·N. '+used+'. Trọng số ban đầu chưa kiểm định thực nghiệm.';method.append(sm,pn);notes.append(method);
@@ -240,6 +242,9 @@ function recRenderDetail() {
   ]),simpleEl('p','note',(cp.hasBusinessSample?'':'* Chưa có điểm cơ sở kinh doanh được chấp nhận ở địa bàn này. ')+
     'Dấu —: chưa chọn loại hình để tách cạnh tranh. Chỉ số dùng dân số sơ bộ 2025 toàn địa bàn; không phản ánh lượt khách du lịch, sức mua hay số đối thủ thực tế. Điểm 0 không chứng minh không có cạnh tranh.'));
   box.append(detail211);
+  const wf=recPool().get(String(item.code)).feature.properties;
+  const alternate=scoreWsm(recRows('geometry'),projectWeights(),SCORE_CRITERIA).ranked.find(x=>x.code===item.code);
+  box.append(simpleEl('p','note','Độ nhạy diện tích: thuộc tính '+number2(wf.areaKm2)+' km²; polygon '+number2(wf.geometryAreaKm2)+' km². '+(alternate?'Nếu dùng diện tích polygon, hạng '+alternate.rank+' ('+fwNum(alternate.score)+' điểm) thay vì hạng '+item.rank+'.':'Không tính được phương án polygon.')+' Kết quả chính vẫn dùng diện tích thuộc tính.'));
   const base=scoreWsm(recRows(),projectIndustry().weights,SCORE_CRITERIA);
   const previous=base.results.find(x=>x.code===item.code);
   if(previous?.rank&&item.rank){
