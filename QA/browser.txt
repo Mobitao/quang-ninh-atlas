@@ -1,0 +1,24 @@
+saved [ 1, 1 ]
+v9-zoom-in 14.012504706403478
+v9-zoom-out 13.012504706403478
+v9-home 8.291170385507384
+1280 [ 653, 5044, 36, 'visible', 3, 1280 ]
+1280 [ 1014, 5044, 36, 'visible', 3, 1280 ]
+1920 [ 1113, 5044, 36, 'visible', 3, 1920 ]
+1920 [ 1654, 5044, 36, 'visible', 3, 1920 ]
+1366 [ 714, 5044, 36, 'visible', 3, 1366 ]
+1366 [ 1100, 5044, 36, 'visible', 3, 1366 ]
+nav-overview overview
+nav-rec rec
+nav-market market
+nav-place place
+nav-finance finance
+nav-fieldwork fieldwork
+nav-report report
+nav-map map
+cancel false
+3d [
+  53,
+  '3D · Phường Hồng Gai · 7.685 công trình trong các ô đang nạp. Xám: cao 6 m minh họa; xanh: nguồn có thông tin độ cao.'
+]
+2d 0

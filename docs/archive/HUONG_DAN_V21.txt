@@ -1,0 +1,22 @@
+QUẢNG NINH MARKET RESEARCH V21
+
+Giải nén toàn bộ ZIP. Mở index.html bằng Chrome, Edge hoặc Brave. Giữ nguyên vendor và data cạnh index.html. Bản đồ nội bộ chạy với SDK kèm theo. Nếu cần nền trực tuyến, nhập khóa riêng trong Cài đặt WeMap. Không chia sẻ tệp chứa khóa.
+
+1. Tổng quan hiển thị dân số, diện tích, Atlas và du lịch. Đọc nhãn nguồn trước khi sử dụng dữ liệu.
+2. Tìm địa bàn cho phép chọn ngành, phạm vi và trọng số. Điểm là thứ hạng tương đối theo mẫu. 0 cơ sở ghi nhận không đồng nghĩa với 0 cơ sở thực tế.
+3. So sánh cho phép tìm có dấu hoặc không dấu. Đánh dấu 2–54 khu vực, bấm So sánh. Có thể chọn toàn tỉnh, bỏ chọn tất cả hoặc bỏ từng thẻ. Bản nháp chỉ thay kết quả sau khi bấm nút. Nút chọn lại nhóm gần nhất khôi phục lựa chọn. Bảng cuộn ngang, cột chỉ tiêu cố định. Mở Xuất kết quả để lấy CSV hoặc in. Hồ sơ chỉ nhớ nhóm cuối, chỉ tiêu được tính lại theo ngành và bộ lọc hiện hành.
+4. Khảo sát vị trí A/B dùng hai tâm và vòng tròn. Mục Đã lưu trong Khảo sát nhanh quản lý các điểm riêng. Chi phí và hòa vốn dùng số minh họa cho đến khi bạn nhập số thực.
+5. Bản đồ và dữ liệu cho phép tìm cơ sở, POI, đường, địa bàn. Bật công trình rồi chọn khu vực để tải 3D. Chiều cao 6 m là minh họa khi thiếu số liệu.
+6. Hồ sơ và kế hoạch lưu tại trình duyệt. Chế độ riêng tư, đổi đường dẫn hoặc đổi trình duyệt có thể khiến dữ liệu cũ không hiện. Hãy xuất báo cáo trước khi đổi máy. Dùng hộp thoại in để lưu PDF.
+
+LẬP KẾ HOẠCH KHẢO SÁT
+
+
+2. Chọn Lập kế hoạch khảo sát (hoặc Công cụ > Lập kế hoạch khảo sát). Tại Điểm xuất phát, chọn trên bản đồ hoặc chọn 'Điểm xuất phát' trong ô 'Thêm địa điểm vào', sau đó tìm tên doanh nghiệp/POI hoặc chọn nhanh.
+3. Chuyển mục tiêu về 'Danh sách khảo sát'. Tìm và thêm từng điểm; cũng có thể bấm Thêm điểm rồi chọn trên bản đồ hoặc nhập A/B từ Khảo sát vị trí.
+4. Đổi thứ tự bằng ↑/↓; xóa từng điểm bằng ×. Tính lộ trình để hiển thị tuyến thực từ OSRM, điểm xuất phát S, các điểm 1–25, km và thời gian dự kiến từng chặng. Tuyến ô tô, một chiều, không tự quay về điểm đầu.
+5. Chỉ cố định điểm xuất phát. Từ 2 điểm khảo sát, hệ thống tự chọn thứ tự và điểm cuối để giảm tổng km theo bảng khoảng cách OSRM. Đi qua đủ các điểm, không tự quay về. Nút Tính lộ trình giữ thứ tự hiện tại. Bấm nút này trước để xem số km tiết kiệm sau khi tối ưu. Chỉ thứ tự được lưu. Phép tính dùng các chặng ô tô do OSRM cung cấp, không xét mọi đường có thể có. Với nhiều điểm, thời gian tính có thể lâu hơn.
+6. Lưu kế hoạch lưu điểm xuất phát, thứ tự, ghi chú, trạng thái đã khảo sát trong trình duyệt; checklist giữ nguyên. Khi mở lại cần bấm tính lộ trình; không lưu kết quả cũ như dữ liệu hiện thời. Xuất CSV hoặc in PDF qua hộp thoại in. Cột km/phút để trống khi chưa có tuyến.
+7. Khảo sát vị trí/bán kính vẫn dùng khoảng cách đường chim bay cho spatial buffer, không phải đường bộ.
+8. Chỉ gọi API khi bấm tính hoặc tối ưu. OSRM demo dùng cho đồ án/học tập: no SLA, giới hạn một request mỗi 1,2 giây trong trang; không scraping. Tọa độ gửi đến máy chủ FOSSGIS (không gửi khóa WeMap) và có thể lưu log. Dùng dịch vụ định tuyến riêng nếu triển khai doanh nghiệp. Điểm quá xa mạng đường (100 m), không kết nối hoặc mất mạng: không vẽ tuyến giả. Thời gian không dựa trên giao thông thời gian thực.
+Nguồn: https://wemap.vn/ ; https://project-osrm.org/docs/v5.24.0/api/ ; https://routing.openstreetmap.de/about.html

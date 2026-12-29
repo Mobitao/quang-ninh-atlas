@@ -1,0 +1,24 @@
+NGUỒN BỔ SUNG — OVERTURE PLACES 364 ĐIỂM
+Overture Maps Foundation, overturemaps.org, truy cập 22/12/2026.
+Release 2026-12-16.0, theme=places, type=place.
+Tài liệu: https://docs.overturemaps.org/guides/places/
+Giấy phép và ghi công: https://docs.overturemaps.org/attribution/
+Tra cứu bản đồ: https://explore.overturemaps.org/
+Giấy phép dữ liệu được chọn: CDLA-Permissive-2.0 (353 điểm Meta, 11 điểm Microsoft; Overture tính confidence).
+https://cdla.dev/permissive-2-0/
+Asset dùng:
+https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/release/2026-12-16.0/theme=places/type=place/part-00015-5869a337-1c30-5f8b-b560-94c22616ff97-c000.zstd.parquet
+
+Tải bằng HTTP byte range chính xác theo row-group Parquet giao với bounding box [106.438,20.685,108.094,21.665].
+73.096 điểm trong hình chữ nhật; kiểm tra bằng STRtree và hình học 54 xã/phường/đặc khu.
+Chỉ lấy điểm nằm bên trong duy nhất một đơn vị, có tên, ID và nguồn; confidence >=0,78; lọc theo taxonomy kinh doanh, loại địa danh hành chính/đối tượng không phù hợp, tọa độ thô và trùng/gần trùng.
+4.850 ứng viên đủ điều kiện ban đầu (trước bước khử trùng cuối); chọn 364 có ưu tiên tên công ty, ngành và phủ địa bàn. Xã Vĩnh Thực không có điểm đạt tiêu chí sau lọc.
+Lưu 364 bản ghi nguồn trong overture_selected_364.geojson; mã id khớp source_record_id trong bộ dữ liệu cuối. Gán ward_code và ward_name từ giao không gian. Địa chỉ nguồn có thể thiếu hoặc dùng địa danh trước sắp xếp; không dùng địa chỉ để khẳng định pháp nhân.
+Không đồng nhất confidence với độ chính xác tọa độ, xác minh pháp nhân hay tình trạng hoạt động. Không sử dụng MST giả.
+Các bản ghi Overture không có xác minh đăng ký. Mẫu không thu thập toàn bộ cơ sở.
+Tái tạo trong môi trường có Python, pyarrow, shapely:
+  python tools/fetch_overture_snapshot.py
+  python tools/expand_companies.py GIS/01_Raw/companies_v3_original.geojson data_work/overture_qn_bbox.geojson
+  (lệnh thứ hai ghi đè GeoJSON/CSV dự án; chỉ chạy trên bản sao, đồng bộ lại 2 GPKG bằng OGR và project QGIS, rồi build.py.)
+Dữ liệu nguồn chọn lọc, thống kê và code đã lưu cùng bản V4; tệp bbox thô không đóng gói vì dung lượng lớn.
+Bộ dữ liệu tích hợp giữ ghi công OSM và Overture; phần OSM theo ODbL, phần Overture chọn lọc theo CDLA-Permissive-2.0.

@@ -1,0 +1,32 @@
+{
+  "base_version": "V4 - original GIS and data files checked byte-for-byte against the project source ZIP",
+  "data": {
+    "ward_count": 54,
+    "population_2025_preliminary": 1411579,
+    "road_features": 43351,
+    "poi_points": 2002,
+    "business_sites": 500,
+    "matched_sources": 33,
+    "unverified_legal_entity": 467
+  },
+  "derived_road_metrics": {
+    "ward_count": 54,
+    "eligible_road_features": 43073,
+    "excluded_road_features": 278,
+    "method": "QGIS geometry intersection + WGS84 geodesic length"
+  },
+  "checks": {
+    "original_gis_data_integrity": "PASS",
+    "actual_qgis_load_and_geometry": "PASS",
+    "source_provenance_and_embedded_data": "PASS",
+    "html_structure_and_ids": "PASS",
+    "javascript_mock_we_map_and_dom": "PASS",
+    "filter_comparison_competition_csv_data_and_print_content": "PASS"
+  },
+  "limitations": {
+    "actual_browser_render": "NOT TESTED - Chromium executable unavailable, download blocked",
+    "live_wemap_sdk_render": "NOT TESTED - requires group browser and key",
+    "actual_browser_csv_download_print_dialog": "NOT TESTED - export data and print content generation tested via mock"
+  },
+  "user_api_key_embedded": false
+}

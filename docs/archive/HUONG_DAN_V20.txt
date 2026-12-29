@@ -1,0 +1,11 @@
+QUẢNG NINH ATLAS V20 — LẬP KẾ HOẠCH KHẢO SÁT
+
+1. Giải nén toàn bộ thư mục, mở index.html trong Chrome. Nếu muốn nền trực tuyến, nhập khóa WeMap tại Cài đặt WeMap; khóa không nằm trong gói bàn giao. Nền nội bộ WeMap SDK vẫn đọc dữ liệu GIS.
+2. Chọn Lập kế hoạch khảo sát (hoặc Công cụ > Lập kế hoạch khảo sát). Tại Điểm xuất phát, chọn trên bản đồ hoặc chọn 'Điểm xuất phát' trong ô 'Thêm địa điểm vào', sau đó tìm tên doanh nghiệp/POI hoặc chọn nhanh.
+3. Chuyển mục tiêu về 'Danh sách khảo sát'. Tìm và thêm từng điểm; cũng có thể bấm Thêm điểm rồi chọn trên bản đồ hoặc nhập A/B từ Khảo sát vị trí.
+4. Đổi thứ tự bằng ↑/↓; xóa từng điểm bằng ×. Tính lộ trình để hiển thị tuyến thực từ OSRM, điểm xuất phát S, các điểm 1–25, km và thời gian dự kiến từng chặng. Tuyến ô tô, một chiều, không tự quay về điểm đầu.
+5. Tối ưu thứ tự: cần ít nhất 3 điểm khảo sát; giữ điểm đầu/cuối và dùng OSRM Trip để đề xuất thứ tự theo chi phí định tuyến. Không đảm bảo tối ưu toàn cục. Xóa lộ trình không xóa danh sách; thay đổi danh sách làm mất kết quả cũ.
+6. Lưu kế hoạch lưu điểm xuất phát, thứ tự, ghi chú, trạng thái đã khảo sát trong trình duyệt; checklist giữ nguyên. Khi mở lại cần bấm tính lộ trình; không lưu kết quả cũ như dữ liệu hiện thời. Xuất CSV hoặc in PDF qua hộp thoại in. Cột km/phút để trống khi chưa có tuyến.
+7. Khảo sát vị trí/bán kính vẫn dùng khoảng cách đường chim bay cho spatial buffer, không phải đường bộ.
+8. Chỉ gọi API khi bấm tính hoặc tối ưu. OSRM demo dùng cho đồ án/học tập: no SLA, giới hạn một request mỗi 1,2 giây trong trang; không scraping. Tọa độ gửi đến máy chủ FOSSGIS (không gửi khóa WeMap) và có thể lưu log. Dùng dịch vụ định tuyến riêng nếu triển khai doanh nghiệp. Điểm quá xa mạng đường (100 m), không kết nối hoặc mất mạng: không vẽ tuyến giả. Thời gian không dựa trên giao thông thời gian thực.
+Nguồn: https://wemap.vn/ ; https://project-osrm.org/docs/v5.24.0/api/ ; https://routing.openstreetmap.de/about.html

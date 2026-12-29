@@ -9,7 +9,7 @@
       "source": "ThangLeQuoc/vietnamese-provinces-database (GeoJSON ranh giới, 11Mar2026) + HuyChuong/vietnam-administrative-units (thuộc tính)",
       "license": "CC BY 4.0 (diachiviet.com)",
       "period": "2025 (sau sắp xếp ĐVHC)",
-      "limits": "Ranh giới mô phỏng cho hiển thị; diện tích tính trắc địa nên có thể lệch nhẹ số công bố."
+      "limits": "Ranh giới cộng đồng dùng để hiển thị. Mật độ và MCDA dùng diện tích thuộc tính areaKm2. Ranh cấp thành phố và hợp 54 đơn vị có khác biệt tại biên."
     },
     {
       "id": "population",

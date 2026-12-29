@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quảng Ninh Atlas – Nghiên cứu thị trường</title>
+<meta name="description" content="Tra cứu 54 đơn vị cấp xã, dân số, giao thông và địa điểm kinh doanh tại Quảng Ninh.">
+<meta property="og:title" content="Quảng Ninh Atlas – Nghiên cứu thị trường">
+<meta property="og:description" content="Bản đồ và công cụ khảo sát thị trường theo địa bàn tại Quảng Ninh.">
+<meta property="og:image" content="https://mobitao.github.io/quang-ninh-atlas/assets/halong-hero.png">
+<style>__STYLE__</style>
+<link rel="stylesheet" href="vendor/wemap-gl.css">
+</head>
+<body>
+<header class="topbar">
+<div class="brand"><div class="brandmark"><svg viewBox="0 0 40 40" width="38" height="38" fill="none"><path fill="#75dfcc" d="M2 26L9 12L13 11L16 17L21 5L26 6L33 26Z"/><path d="M3 29Q11 26 20 29T37 29M7 34Q13 32 20 34T33 34" stroke="white" stroke-width="2.4"/></svg></div><div><h1>Quảng Ninh</h1><p>Market Research</p></div></div>
+<div class="search-wrap"><input id="v9-search" class="v9-search" type="search" autocomplete="off" spellcheck="false" placeholder="Tìm địa điểm, tên đường, cửa hàng…" aria-label="Tìm kiếm xã, phường, công ty, POI"><div id="v9-search-results" class="v9-search-results" hidden></div></div>
+<div class="quick-actions">
+<button id="map19-nav" class="quick-nav" type="button">Bản đồ</button><button id="quick-map" class="quick-nav" type="button">Khảo sát nhanh</button>
+<button id="quick-saved" class="quick-nav" type="button">Đã lưu <span id="quick-saved-count">0</span></button>
+<details id="quick-tools" class="quick-tools"><summary>Công cụ <span aria-hidden="true">⌄</span></summary><div class="tool-menu">
+<button id="quick-finance" type="button">Tính hòa vốn nhanh</button><button id="quick-field" type="button">Lập kế hoạch khảo sát</button><button id="quick-report" type="button">Báo cáo nghiên cứu A/B</button><button id="quick-advanced" type="button">Phân tích chuyên sâu</button><button id="quick-settings" type="button">Cài đặt bản đồ</button><button id="quick-help" type="button">Hướng dẫn</button></div></details>
+</div>
+<div class="topbar-actions">
+<button class="btn" id="v9-toggle-left" title="Ẩn/hiện bảng lớp và bộ lọc">☰ Lớp &amp; lọc</button><button class="btn" id="v9-toggle-right" title="Ẩn/hiện bảng phân tích">▤ Phân tích</button><button class="btn" id="stats-open">Dữ liệu toàn tỉnh</button><button id="help" class="btn" title="Hướng dẫn sử dụng">Hướng dẫn</button><button class="btn" id="settings" title="Cài đặt WeMap">WeMap</button>
+</div>
+</header>
+<nav class="pagenav" id="pagenav" aria-label="Các công việc nghiên cứu"><button class="pnav active" id="nav-overview" data-page="overview" aria-pressed="true"><b>Tổng quan</b></button><button class="pnav" id="nav-rec" data-page="rec" aria-pressed="false"><b>Tìm địa bàn</b></button><button class="pnav" id="nav-market" data-page="market" aria-pressed="false"><b>Khảo sát vị trí</b></button><button class="pnav" id="nav-place" data-page="place" aria-pressed="false"><b>So sánh</b></button><button class="pnav" id="nav-finance" data-page="finance" aria-pressed="false"><b>Chi phí & hòa vốn</b></button><button class="pnav" id="nav-fieldwork" data-page="fieldwork" aria-pressed="false"><b>Lập kế hoạch khảo sát</b></button><button class="pnav" id="nav-report" data-page="report" aria-pressed="false"><b>Báo cáo</b></button><button class="pnav" id="nav-map" data-page="map" aria-pressed="false"><b>Bản đồ & dữ liệu</b></button></nav><div id="project-strip" class="project-strip"><div><strong id="project-industry-label">Ngành: Ăn uống</strong><span id="project-state-label">Chưa lưu địa bàn</span></div><button type="button" id="project-continue" class="btn small">Tiếp tục nghiên cứu</button></div>
+<dialog id="guide"><h2>Sử dụng Quảng Ninh Atlas</h2><ol>
+<li><strong>Tìm nơi muốn xem:</strong> nhập tên địa điểm, đường hoặc cơ sở trong ô tìm kiếm. Bạn cũng có thể bấm trực tiếp lên bản đồ.</li>
+<li><strong>Khảo sát:</strong> chọn ngành và bán kính, xem cơ sở cùng ngành, nơi tạo nhu cầu và tiện ích lân cận.</li>
+<li><strong>Lưu và so sánh:</strong> lưu các điểm quan tâm (tối đa 3), mở Đã lưu để đối chiếu hoặc lập kế hoạch khảo sát.</li>
+</ol><p>Trong Công cụ có tính hòa vốn nhanh, lập kế hoạch khảo sát, báo cáo và phân tích chuyên sâu. Tìm kiếm chỉ trong dữ liệu có sẵn; bán kính là đường chim bay, không phải chỉ đường. Không suy ra số khách thực tế từ số điểm.</p><form method="dialog"><button class="btn primary">Đã hiểu</button></form></dialog>
+<dialog id="config"><h2>Bản đồ WeMap</h2><p>Web tự mở bản đồ dữ liệu nội bộ bằng WeMap SDK. Nhập khóa để xem thêm bản đồ nền trực tuyến.</p><form class="token-form" id="token-form">
+  <label for="token">WeMap</label><input id="token" type="password" required autocomplete="off" spellcheck="false" placeholder="Nhập khóa API"><button class="btn primary" id="connect" type="submit">Kết nối bản đồ</button>
+ </form>
+<button class="btn" id="local">Dùng nền nội bộ</button><form method="dialog"><button class="btn">Đóng</button></form></dialog>
+<dialog id="totals"><h2>Dữ liệu toàn Quảng Ninh</h2><section class="overview" aria-label="Tổng quan bộ dữ liệu toàn Quảng Ninh">
+ <div class="overview-heading"><span class="eyebrow">TOÀN QUẢNG NINH</span><b>Tổng quan dữ liệu</b><span>Không thay đổi theo bộ lọc</span></div>
+ <div class="stat"><span>Đơn vị cấp xã</span><b id="count-wards">—</b></div>
+ <div class="stat"><span>Dân số 2025 <small>· sơ bộ</small></span><b id="count-pop">—</b></div>
+ <div class="stat"><span>Đoạn đường và lối đi</span><b id="count-roads">—</b></div>
+ <div class="stat"><span>Địa điểm (POI)</span><b id="count-pois">—</b></div>
+ <div class="stat"><span>Điểm kinh doanh</span><b id="count-companies">—</b><span id="count-points" hidden></span></div>
+</section>
+<p>Các điểm trong mẫu gồm cả cơ sở và chi nhánh. Một số địa điểm (POI) trùng vị trí với cơ sở kinh doanh.</p><form method="dialog"><button class="btn primary">Đóng</button></form></dialog>
+<div id="simple-bar" class="simple-bar" hidden>
+ <div class="simple-layers"><span class="simple-layer-label">Hiện trên bản đồ</span><button type="button" id="simple-layer-companies" class="simple-chip" aria-pressed="true"><i class="simple-dot business-dot"></i>Cơ sở</button><button type="button" id="simple-layer-pois" class="simple-chip" aria-pressed="true"><i class="simple-dot poi-dot"></i>Tiện ích</button><button type="button" id="simple-layer-population" class="simple-chip" aria-pressed="false">Mật độ dân số</button><button type="button" id="simple-layer-roads" class="simple-chip" aria-pressed="true">Đường</button></div>
+ <div class="building-controls">
+ <button id="building-show" type="button" class="simple-chip" aria-pressed="true">Công trình</button>
+ <div class="building-mode" role="group" aria-label="Chế độ công trình"><button id="building-2d" type="button" aria-pressed="true">2D</button><button id="building-3d" type="button" aria-pressed="false">3D</button></div>
+ <select id="building-zone" aria-label="Chọn xã, phường hoặc đặc khu"><option value="">Toàn Quảng Ninh</option></select>
+ <button type="button" id="building-info-open" class="simple-text-btn" title="Nguồn và phạm vi mô hình công trình">Dữ liệu 3D</button>
+ <button type="button" id="simple-reset-map" class="simple-text-btn">Toàn tỉnh</button>
+ </div>
+</div>
+<main class="workspace" id="workspace">
+ <aside id="simple-panel" class="simple-panel" aria-label="Khám phá thị trường" hidden>
+ <div class="simple-panel-inner">
+  <div id="simple-head" class="simple-panel-head"><div><span id="simple-panel-kicker">QUẢNG NINH</span><h2 id="simple-title">Khám phá thị trường</h2></div><button class="simple-close" id="simple-back" type="button" aria-label="Về khám phá" hidden>×</button></div>
+  <div id="simple-intro" class="simple-intro">
+   <p id="guide18">Chọn ngành và bấm vào vùng để khảo sát. Bấm cụm số để phóng to, chọn cơ sở để xem chi tiết. <button class="simple-text-btn" onclick="this.parentElement.hidden=true;try{localStorage.setItem('guide18',1)}catch{}">Đã hiểu</button></p>
+   <button class="simple-primary" onclick="simpleExpert('rec')">Tìm khu vực kinh doanh</button><button id="simple-pick" class="simple-secondary" type="button">Khảo sát một điểm cụ thể</button><button class="simple-secondary" onclick="simpleEnter('saved')">So sánh vị trí đã lưu</button>
+  </div>
+  <div class="simple-profile" id="simple-profile">
+   <label for="simple-industry">Bạn muốn kinh doanh gì?</label><select id="simple-industry" class="simple-select"></select>
+   <select class="simple-select" aria-label="Loại hình cụ thể" id="sub18"></select>
+  </div>
+  <div class="region-switch" role="group" aria-label="Cách chọn trên bản đồ"><button id="region-mode" type="button" aria-pressed="true">Toàn địa bàn</button><button id="point-mode" type="button" aria-pressed="false">Quanh vị trí</button></div>
+  <div id="simple-body" class="simple-body"></div>
+  <p id="simple-message" class="simple-message" role="status" hidden></p>
+  <div class="simple-source">Dữ liệu GIS và cơ sở ghi nhận trong mẫu. Không phải dữ liệu trực tiếp về lượt khách hoặc giá thuê.</div>
+ </div>
+ </aside>
+ <aside id="map-filter-panel" class="side panel" aria-label="Bộ lọc và lớp bản đồ">
+  <div class="panel-head"><h2>Bộ lọc bản đồ</h2><span class="subtle">Lọc dữ liệu bản đồ</span></div>
+  <div class="tabs" aria-label="Điều khiển bản đồ"><button class="tab active" id="left-tab-filters" aria-pressed="true">Bộ lọc</button><button class="tab" id="left-tab-layers" aria-pressed="false">6 lớp dữ liệu</button></div><div id="left-pane-filters">
+  <div class="section filter-section">
+   <label for="ward-select">Xã, phường hoặc đặc khu</label><select class="field" id="ward-select"><option value="">Toàn Quảng Ninh</option></select>
+   <label for="market-search">Tìm theo tên</label><input id="market-search" class="field" placeholder="Tên cơ sở hoặc POI">
+   <label for="biz-group">Nhóm ngành kinh doanh</label><select class="field" id="biz-group"><option value="">Tất cả nhóm ngành</option></select><details id="advanced"><summary>Bộ lọc nâng cao</summary><label for="market-industry">Loại hình kinh doanh</label><select id="market-industry" class="field"><option value="">Tất cả loại hình</option></select>
+   <label for="poi-group">Nhóm địa điểm (POI)</label><select class="field" id="poi-group"><option value="">Tất cả nhóm địa điểm</option></select><label for="market-poi">Loại địa điểm</label><select id="market-poi" class="field"><option value="">Tất cả loại</option></select>
+   <label for="market-status">Trạng thái nguồn</label><select id="market-status" class="field"><option value="">Tất cả trạng thái</option><option value="A">A · Có bằng chứng pháp nhân</option><option value="B">B · Đã đối chiếu vị trí</option><option value="C">C · Từ bản đồ</option><option value="matched">Đã đối chiếu nguồn</option><option value="unmatched">Chưa có nguồn đối chiếu bổ sung</option></select>
+   </details><div class="button-row"><button id="market-reset" class="btn">Đặt lại toàn bộ</button></div>
+   
+  </div>
+<div class="section actions"><button id="survey" class="btn primary full">◎　Khảo sát quanh điểm</button><button id="compare" class="btn full">⇄　So sánh khu vực</button></div>
+<div class="section"><h3>Đọc bản đồ</h3><div class="key"><i></i>Cơ sở kinh doanh</div><div class="key poi-key"><i></i>Địa điểm (POI)</div><p class="note">Điểm tiện ích (POI) gồm chợ, trường học, bến xe… Phóng gần để xem loại điểm. Bấm vào điểm để xem chi tiết.</p></div>
+  </div><div id="left-pane-layers" hidden><div class="section" id="layers">
+   <div class="section-head"><h3>Lớp bản đồ</h3><span class="subtle">bật/tắt hiển thị</span></div>
+   <div class="button-row"><button class="btn small" id="all-on" disabled>Bật tất cả</button><button class="btn small" id="all-off" disabled>Tắt tất cả</button></div>
+   <div class="v9-lgroup"><h4>Hành chính</h4>
+    <label class="layer"><input type="checkbox" data-layer="city" checked disabled><i class="sym city"></i><span>Địa giới tỉnh Quảng Ninh</span></label>
+    <label class="layer"><input type="checkbox" data-layer="wards" checked disabled><i class="sym ward"></i><span>Ranh xã, phường &amp; nhãn tên</span></label>
+   </div>
+   <div class="v9-lgroup"><h4>Dân số</h4>
+    <label class="layer"><input type="checkbox" data-layer="population" checked disabled><i class="sym pop"></i><span>Mật độ dân số</span></label>
+   </div>
+   <div class="v9-lgroup"><h4>Giao thông</h4>
+    <label class="layer"><input type="checkbox" data-layer="roads" checked disabled><i class="sym road"></i><span>Đường phố &amp; ngõ, đường nhánh</span></label>
+   </div>
+   <div class="v9-lgroup"><h4>Điểm</h4>
+    <label class="layer"><input type="checkbox" data-layer="pois" checked disabled><i class="sym poi"></i><span>POI — lọc nhanh theo nhóm</span></label>
+    <div class="v9-chips" id="v9-poi-chips"></div>
+    <label class="layer"><input type="checkbox" data-layer="companies" checked disabled><i class="sym company"></i><span>Cơ sở kinh doanh (mẫu)</span></label>
+   </div>
+   <p class="note">Bật/tắt chỉ điều khiển hiển thị bản đồ, không thay đổi thống kê.</p>
+  </div>
+  <div class="section source-summary"><h3>Phạm vi dữ liệu</h3><p class="note">Điểm kinh doanh có thể gồm nhiều chi nhánh của một pháp nhân; bộ dữ liệu chọn mẫu, không đại diện toàn thị trường.</p></div></div>
+ </aside>
+ <section id="map-shell" class="map-shell panel">
+  <div class="map-toolbar"><div><h2 id="map-scope">Toàn Quảng Ninh</h2><span id="status" role="status">Đang tải WeMap…</span></div>
+<div class="map-actions"><button class="btn small" id="fit-all" disabled>Xem toàn tỉnh</button><button class="btn small" id="toggle-controls">Ẩn bộ lọc</button><button class="btn small" id="toggle-insights">Ẩn thông tin</button></div><div class="map-layout-actions" id="map-layout-actions" hidden><button type="button" id="map-focus-mode" class="btn small focus-map-btn" aria-pressed="false" title="Thu gọn các bảng để tập trung bản đồ"><span aria-hidden="true">⛶</span> <span id="map-focus-label">Tập trung bản đồ</span></button></div></div>
+<div id="building-status" class="building-status" role="status" hidden></div>
+<div class="map-frame">
+   <button class="btn small" id="fit-sample" disabled>Đến các cơ sở</button><button type="button" id="simple-mobile-details" class="simple-mobile-details" hidden>Xem thông tin vị trí ↓</button><div id="map" aria-label="Bản đồ trực tuyến Quảng Ninh"></div>
+   <div class="v9-hud" id="v9-hud" aria-label="Tổng quan dữ liệu"><span class="v9-chip"><b id="v9-hud-wards">—</b> xã, phường</span><span class="v9-chip"><b id="v9-hud-pop">—</b> dân 2025</span><span class="v9-chip"><b id="v9-hud-pois">—</b> POI</span><span class="v9-chip"><b id="v9-hud-companies">—</b> cơ sở mẫu</span></div><div class="v9-view" role="group" aria-label="Điều khiển chế độ xem"><div class="v9-seg"><button id="v9-2d" class="active" title="Phẳng 2D (phím 2)">2D</button><button id="v9-3d" title="Nghiêng 3D (phím 3)">3D</button></div><button id="v9-zoom-in" title="Phóng to (phím +)">＋</button><button id="v9-zoom-out" title="Thu nhỏ (phím −)">－</button><button id="north18" title="Đưa hướng Bắc lên trên" onclick="if(ready)map.resetNorth()">N</button><button id="v9-home" title="Toàn cảnh tỉnh (phím 0)">⤢</button><button id="v9-share" title="Sao chép liên kết chia sẻ" data-label="🔗">🔗</button></div><div class="v9-card" id="v9-card" hidden></div><div class="v9-hint" id="v9-hint" hidden>Bấm vào một xã/phường để xem hồ sơ · bấm điểm để xem chi tiết · kéo chuột phải để xoay 3D · nhấn / để tìm kiếm<button type="button" id="v9-hint-close" title="Đóng gợi ý">×</button></div>
+   <div class="empty" id="empty">
+    <div class="empty-card"><div class="empty-icon" aria-hidden="true">⌖</div><h3 id="empty-title">Đang mở bản đồ Quảng Ninh</h3><p id="empty-detail">Bạn có thể dùng bộ lọc và so sánh trong lúc chờ bản đồ.</p></div>
+   </div>
+   <div class="map-prompt" id="map-prompt" hidden>Nhấp vị trí cần phân tích trên bản đồ</div>
+   <div class="map-legend-stack"><button class="btn small" id="legend-toggle" hidden>Ẩn chú giải</button><div class="legend" id="legend" hidden><strong>Mật độ dân số (người/km²)</strong><div id="legend-items"></div></div>
+   <div class="point-legend" id="point-legend" hidden><div id="legend-business"><span><i class="dot overture"></i>Cơ sở trong mẫu</span></div><span id="legend-poi"><i class="dot poi"></i>Địa điểm (POI)</span></div></div>
+  </div>
+  <div class="map-foot">© OpenStreetMap contributors · Overture Maps Foundation · Niên giám Quảng Ninh 2025 · Microsoft Global ML Building Footprints (CDLA-Permissive-2.0) · Google Open Buildings (CC BY 4.0)</div>
+  <div class="panel-edges" aria-label="Điều khiển bảng bên">
+  <div class="panel-edge panel-edge-left" id="panel-edge-left" hidden>
+    <div class="panel-grip" id="panel-grip-left" role="separator" tabindex="0" aria-label="Điều chỉnh chiều rộng bảng bên trái" aria-orientation="vertical"></div>
+    <button class="panel-arrow" id="panel-arrow-left" type="button" aria-expanded="true" aria-label="Thu gọn bảng bên trái"><span class="panel-chevron" aria-hidden="true"></span><span class="panel-mobile-label" id="panel-label-left">Bộ lọc</span></button>
+   </div>
+   <div class="panel-edge panel-edge-right" id="panel-edge-right" hidden>
+    <div class="panel-grip" id="panel-grip-right" role="separator" tabindex="0" aria-label="Điều chỉnh chiều rộng bảng bên phải" aria-orientation="vertical"></div>
+    <button class="panel-arrow" id="panel-arrow-right" type="button" aria-expanded="true" aria-label="Thu gọn bảng bên phải"><span class="panel-chevron" aria-hidden="true"></span><span class="panel-mobile-label" id="panel-label-right">Thông tin</span></button>
+   </div>
+   </div>
+ </section>
+ <aside id="map-inspector-panel" class="inspector panel" aria-label="Kết quả nghiên cứu">
+  <div class="page-head">
+   
+   <div class="page-title-row"><h2 id="page-title">Bản đồ</h2><span class="page-scope" id="scope-caption">Toàn Quảng Ninh</span></div>
+   <div class="subnav" id="pagenav-sub" role="tablist" aria-label="Mục trong trang"></div>
+   <p class="page-sub" id="page-sub">Xem toàn bộ dữ liệu tỉnh trên một bản đồ.</p><div class="page-next" id="page-next"></div>
+  </div><div class="tab-body" id="pane-overview" hidden>
+   <div class="section ov-province19">
+    <h3>Chỉ số toàn tỉnh</h3>
+    <div class="ov-kpis" id="ov-kpis"></div>
+    <p class="note" id="ov-note"></p>
+   </div>
+   <section class="market-sectors" aria-label="Khám phá ngành kinh doanh">
+    <div class="market-sectors-heading"><h3>Khám phá thị trường theo ngành</h3><small>Ảnh minh họa AI, không phải ảnh hiện trạng</small></div>
+    <div class="market-sector-grid">
+     <button type="button" class="market-sector-card" onclick="uxIndustryChange('hotel');setTab('rec')">
+      <span class="market-sector-image market-sector-tourism" aria-hidden="true"></span><span class="market-sector-copy"><b>Du lịch &amp; lưu trú</b><span>Khảo sát khu vực gần điểm thu hút khách</span><span class="market-sector-link">Tìm địa bàn →</span></span>
+     </button>
+     <button type="button" class="market-sector-card" onclick="uxIndustryChange('retail');setTab('rec')">
+      <span class="market-sector-image market-sector-retail" aria-hidden="true"></span><span class="market-sector-copy"><b>Thương mại &amp; bán lẻ</b><span>Phân tích dân cư, tiện ích và cơ sở cùng ngành</span><span class="market-sector-link">Tìm địa bàn →</span></span>
+     </button>
+     <button type="button" class="market-sector-card" onclick="uxIndustryChange('logistics');setTab('rec')">
+      <span class="market-sector-image market-sector-logistics" aria-hidden="true"></span><span class="market-sector-copy"><b>Công nghiệp &amp; logistics</b><span>Khảo sát giao thông và vị trí kinh doanh</span><span class="market-sector-link">Tìm địa bàn →</span></span>
+     </button>
+    </div>
+   </section>
+   <div class="section ov-pop19">
+    <h3>Phân bố dân số theo địa bàn</h3>
+    <div id="ov-top-pop" class="ov-top"></div>
+   </div>
+   <section class="start-panel">
+    <div class="start-copy"><h2>Tìm nơi phù hợp để kinh doanh tại Quảng Ninh</h2><p>Chọn ngành kinh doanh, xem các địa bàn đáng khảo sát và kiểm tra từng vị trí trên bản đồ.</p></div>
+    <div class="start-form"><label for="home-industry">Bạn muốn kinh doanh gì?</label><select id="home-industry" class="field"></select><button class="btn primary" id="home-start">Tìm địa bàn phù hợp →</button><button class="btn" id="home-survey">Tôi đã có vị trí muốn khảo sát</button></div>
+   </section>
+   <section class="task-grid" aria-label="Các tác vụ">
+      <button class="task-card" id="home-compare"><b>So sánh khu vực</b><span>Đánh giá dân số, tiện ích và cơ sở cùng ngành.</span><span class="task-link">Mở so sánh →</span></button>
+      <button class="task-card" id="home-finance"><b>Tính chi phí mở cửa hàng</b><span>Nhập mặt bằng và tính số sản phẩm cần bán để hòa vốn.</span><span class="task-link">Mở công cụ →</span></button>
+      <button class="task-card" id="home-map"><b>Tra cứu bản đồ</b><span>Tìm đường, cơ sở kinh doanh, tiện ích và hồ sơ xã/phường.</span><span class="task-link">Xem bản đồ →</span></button>
+   </section>
+  </div>
+  <div class="tab-body" id="pane-business" hidden>
+   <div class="section">
+    <h3>Tìm và lọc</h3>
+    <label for="biz-kind">Loại dữ liệu</label>
+    <select id="biz-kind" class="field"><option value="company">Cơ sở kinh doanh (mẫu khảo sát)</option><option value="poi">Địa điểm / tiện ích (2.002 POI)</option></select>
+    <label for="biz-q">Tìm theo tên</label>
+    <input id="biz-q" class="field" placeholder="Tên công ty hoặc địa điểm">
+    <label for="biz-cat" id="biz-cat-label">Ngành nghề</label>
+    <select id="biz-cat" class="field"></select>
+    <label for="biz-ward">Xã, phường</label>
+    <select id="biz-ward" class="field"></select>
+    <label>Tiện ích nhanh (bấm để lọc)</label>
+    <div class="v9-chips" id="biz-chips"></div>
+    <div class="button-row"><button id="biz-fit" class="btn small">Xem trên bản đồ</button><button id="biz-clear" class="btn small">Xóa lọc</button></div>
+    <p class="subtle" id="biz-count"></p>
+   </div>
+   <div class="section">
+    <h3>Kết quả</h3>
+    <p class="subtle">Bấm một dòng để đặt điểm A, bấm dòng khác để đo khoảng cách A–B (đường chim bay).</p>
+    <div id="biz-list" class="result-list"></div>
+    <p class="note" id="biz-dist"></p>
+    <button id="biz-dist-clear" class="btn small" hidden>Xóa khoảng cách</button>
+   </div>
+  </div>
+  <div class="tab-body" id="pane-rec" hidden>
+   <div class="section">
+    <h3>Chọn ngành và phạm vi tìm kiếm</h3>
+    <label for="rec-industry">Loại hình kinh doanh</label>
+    <select id="rec-industry" class="field"></select>
+    <label for="rec-subtype211">Loại hình cụ thể (tùy chọn)</label><select id="rec-subtype211" class="field"></select>
+    <label for="rec-scope">Khu vực muốn tìm</label>
+    <select id="rec-scope" class="field"><option value="all">Toàn tỉnh (54 xã, phường)</option><option value="phuong">Chỉ các phường (30)</option><option value="xa">Chỉ xã và đặc khu (24)</option></select>
+    <div id="rec-notes"></div>
+   </div>
+   <div class="section rec-settings"><h3>Tiêu chí đánh giá</h3><p class="note">Mặc định dùng bộ tiêu chí phù hợp ngành. Chỉ tùy chỉnh nếu muốn thay đổi cách đánh giá.</p>
+    <label class="atlas-check"><input type="checkbox" id="rec-custom"> Tùy chỉnh trọng số (chế độ nâng cao)</label>
+    <div id="rec-advanced" hidden><div class="rec-wgrid">
+     <label>Quy mô dân số<input class="field" id="rec-w-pop" type="number" min="0" step="1"></label>
+     <label>Mật độ dân số<input class="field" id="rec-w-density" type="number" min="0" step="1"></label>
+     <label>Giao thông<input class="field" id="rec-w-transport" type="number" min="0" step="1"></label>
+     <label>Điểm thu hút ngành<input class="field" id="rec-w-attraction" type="number" min="0" step="1"></label>
+     <label>Tiện ích hỗ trợ<input class="field" id="rec-w-support" type="number" min="0" step="1"></label>
+    </div>
+    <p class="note" id="rec-wsum"></p>
+    <div class="button-row"><button class="btn small" id="rec-wreset">Dùng trọng số mặc định của ngành</button></div></div>
+   </div>
+   <div class="section">
+    <div class="section-head"><h3>Địa bàn đáng khảo sát</h3><button class="btn small" id="rec-map-toggle" type="button">Xem bản đồ điểm</button></div><p class="note">Bấm tên để xem lý do; bấm Lưu để đưa vào danh sách so sánh.</p>
+    <div id="rec-table" class="rec-table"></div>
+   </div>
+   <div class="section">
+    <h3>Vì sao địa bàn này phù hợp?</h3>
+    <div id="rec-detail"></div>
+   </div>
+   <div class="section">
+    <h3>Địa bàn đã lưu</h3>
+    <div id="rec-shortlist"></div>
+    <div class="button-row"><button class="btn primary" id="rec-go" disabled>Chọn ít nhất 2 địa bàn để so sánh</button><button class="btn" id="rec-survey-one" disabled>Khảo sát địa bàn đang xem →</button></div>
+   </div>
+  </div>
+  <div class="tab-body" id="pane-ab" hidden>
+   <div class="section">
+    <h3>Chọn vị trí cần nghiên cứu</h3><label for="ab-industry">Loại hình kinh doanh</label><select class="field" id="ab-industry"></select><label for="ab-subtype211">Loại hình cụ thể (tùy chọn)</label><select id="ab-subtype211" class="field"></select>
+    <div class="ab-choose"><label>Vị trí A<select class="field" id="ab-ward-a"></select></label><label>Vị trí B (tùy chọn)<select class="field" id="ab-ward-b"></select></label></div><p class="note">Chọn địa bàn để lấy điểm đại diện hoặc đặt vị trí chính xác trên bản đồ.</p>
+    <label for="ab-radius">Phạm vi khảo sát quanh mỗi vị trí</label>
+    <select id="ab-radius" class="field"><option value="0.5">0,5 km</option><option value="1">1 km</option><option value="2">2 km</option><option value="3">3 km</option><option value="5">5 km</option></select>
+    <div class="button-row"><button id="ab-pick-a" class="btn">Chọn A trên bản đồ</button><button id="ab-pick-b" class="btn">Chọn B trên bản đồ</button></div>
+    <div class="button-row"><button id="ab-from-shortlist" class="btn small" disabled>Dùng 2 địa bàn đã lưu</button><button id="ab-clear" class="btn small">Xóa vị trí</button></div>
+    <p class="note" id="ab-status"></p>
+   </div>
+   <div class="section"><h3>Thị trường quanh vị trí</h3><div id="ab-cards" class="ab-cards"></div></div>
+   <div class="section"><h3>So sánh các chỉ số</h3><div id="ab-table"></div></div>
+   <div class="section"><h3>Phân bố thị trường theo khoảng cách</h3><div id="ab-rings" class="ab-rings"></div></div>
+   <div class="section"><h3>Cơ sở cùng ngành gần nhất</h3><div id="ab-list" class="ab-list"></div></div>
+   <div class="section"><h3>Việc cần làm tiếp theo</h3><div id="ab-guidance" class="action-note"></div><div class="button-row"><button class="btn primary" id="ab-field">Lưu vị trí để khảo sát</button><button class="btn" id="ab-finance">Tính chi phí mặt bằng →</button></div><details class="method-box"><summary>Nguồn và cách tính</summary><p class="note" id="ab-note"></p></details></div>
+  </div>
+  <div class="tab-body" id="pane-finance" hidden>
+   <div class="section">
+    <h3>Giá bán và lượng bán dự kiến</h3><p class="notice">Số có sẵn ban đầu là ví dụ giả định, không phải giá thuê tại Quảng Ninh. Nhập số thực tế của bạn.</p><div class="button-row"><button class="btn small" id="fin-blank">Xóa số mẫu để tự nhập</button><button class="btn small" id="fin-use-places">Dùng tên địa bàn đã chọn</button></div>
+    <div class="fin-grid">
+     <label>Giá bán (đ/sản phẩm)<input class="field" id="fin-price" type="number" min="0" step="1000"></label>
+     <label>Chi phí mỗi sản phẩm (đ)<input class="field" id="fin-vc" type="number" min="0" step="1000"></label>
+     <label>Số ngày mở cửa/tháng<input class="field" id="fin-days" type="number" min="1" step="1"></label>
+     <label>Bán ít (sản phẩm/tháng)<input class="field" id="fin-qlow" type="number" min="0" step="1"></label>
+     <label>Bán trung bình (sản phẩm/tháng)<input class="field" id="fin-qmid" type="number" min="0" step="1"></label>
+     <label>Bán nhiều (sản phẩm/tháng)<input class="field" id="fin-qhigh" type="number" min="0" step="1"></label>
+    </div>
+   </div>
+   <div class="section">
+    <h3>Chi phí từng mặt bằng</h3>
+    <div id="fin-sites"></div>
+    <div class="button-row"><button class="btn small" id="fin-add">＋ Thêm mặt bằng (tối đa 3)</button></div>
+   </div>
+   <div class="section"><h3>Kết quả hòa vốn và kịch bản</h3><div id="fin-msg"></div><div id="fin-out"></div></div>
+  </div>
+  <div class="tab-body" id="pane-report" hidden>
+   <div class="section">
+    <h3>Hồ sơ nghiên cứu của bạn</h3><div id="rep-progress" class="action-note"></div>
+    <label for="rep-goal">Mục tiêu nghiên cứu (người dùng nhập)</label>
+    <textarea id="rep-goal" class="field" rows="2" placeholder="Ví dụ: mở quán cà phê 40 m² gần khu vực đông sinh viên, vốn dưới 300 triệu…"></textarea>
+    <div class="button-row"><button id="rep-print" class="btn primary small">In / lưu PDF</button><button id="rep-csv" class="btn small">Xuất CSV tổng hợp</button><button id="rep-reset" class="btn small">Xóa hồ sơ</button></div>
+    <p class="note" id="rep-status"></p>
+   </div>
+   <div id="rep-body" class="rep-body"></div>
+  </div>
+  <div class="tab-body" id="pane-dashboard">
+   <div class="section"><p class="subtle" id="scope-filter"></p><div class="scope-metrics"><div class="metric"><span id="biz-label">Cơ sở trong mẫu</span><b id="filtered-companies">—</b></div><div class="metric"><span>Địa điểm (POI)</span><b id="filtered-pois">—</b></div></div><p class="note" id="sample-note"></p><div id="market-results" class="rows"></div></div>
+   <details class="section"><summary>Đối chiếu nguồn</summary><div class="status-track"><div id="matched-meter"></div></div><p class="note" id="matched-label"></p></details><div class="section"><h3>Nhóm ngành có nhiều điểm nhất</h3><p class="subtle">Số điểm kinh doanh trong mẫu đã lọc</p><div id="industry-chart" class="bars"></div></div>
+   <div class="section"><h3>Điểm kinh doanh theo địa phương</h3><div id="ward-chart" class="bars"></div></div>
+   <div class="section"><h3>Loại địa điểm phổ biến (POI)</h3><div id="poi-chart" class="bars"></div></div>
+   <div class="section">
+    <h3>Cơ sở kinh doanh theo ngành (mẫu)</h3>
+    <div id="ov-industry" class="bars"></div>
+   </div>
+   <div class="section">
+    <h3>5 địa bàn có nhiều điểm kinh doanh trong mẫu</h3>
+    <div id="ov-top-biz" class="ov-top"></div>
+   </div>
+   <div class="section" id="pop-block"><h3>Dân số cấp xã</h3><p class="subtle">Số người năm 2025, sơ bộ theo từng đơn vị</p><div id="population-chart" class="bars"></div></div>
+   </div><div class="tab-body" id="pane-location" hidden><div class="section"><h3>Khảo sát quanh một điểm</h3><label for="market-radius">Bán kính quanh điểm chọn</label><select id="market-radius" class="field"><option value="1">1 km</option><option value="2">2 km</option><option value="3">3 km</option><option value="5">5 km</option></select>
+   <div class="button-row"><button id="market-pick" class="btn primary" disabled>Chọn tâm trên bản đồ</button><button id="market-clear-radius" class="btn" disabled title="Xóa vùng phân tích">Xóa vùng</button></div>
+   <p class="note" id="radius-help">Kết nối WeMap để chọn tọa độ. Khoảng cách đường chim bay.</p>
+<p id="location-info"></p></div><div class="section" id="competition-section"><h3>Cơ sở trong phạm vi</h3><div id="competition-summary" class="rows"></div><div id="competition-list" class="result-list"></div></div>
+   </div><div class="tab-body" id="pane-list" hidden><div class="section"><h3>Danh sách kết quả</h3><select id="list-kind" class="field" aria-label="Loại kết quả"><option value="companies">Điểm kinh doanh</option><option value="pois">Địa điểm (POI)</option></select><p class="subtle" id="result-list-info"></p><div id="result-list" class="result-list"></div><div class="button-row"><button class="btn small" id="list-prev">Trước</button><button class="btn small" id="list-next">Sau</button></div></div>
+  </div>
+  <div class="tab-body" id="pane-compare" hidden>
+   <div class="section" id="multi19"><h3>Chọn khu vực so sánh</h3>
+<div hidden><select id="market-area-a"></select><select id="market-area-b"></select></div>
+<input id="m-find" class="field" type="search" aria-label="Tìm khu vực" placeholder="Tìm xã, phường, đặc khu…">
+<div class="button-row"><strong id="m-count"></strong><button class="btn small" id="m-all">Chọn toàn tỉnh</button><button id="m-clear" class="btn small">Bỏ chọn tất cả</button><button class="btn small" id="m-last">Chọn lại nhóm gần nhất</button><button class="btn small" id="compare-from-saved">So sánh danh sách đã lưu</button></div>
+<div id="m-list"></div><div id="m-chips"></div><p class="note" aria-live="polite" id="m-hint"></p><button id="market-compare" class="btn primary full">So sánh</button></div>
+<div class="section" id="compare-saved"><div hidden id="compare-saved-body"></div><div class="button-row"><button class="btn" id="compare-map-toggle">Xem bản đồ so sánh</button><button class="btn" id="compare-survey">Khảo sát hai khu vực này →</button></div></div><div class="section" id="market-comparison"></div>
+   <div class="section" id="cmp-focus"></div>
+   <div class="section"><h3>Cách đọc kết quả</h3><p class="note">Điểm trên 1.000 dân cho biết số cơ sở ghi nhận so với quy mô dân số. POI/km² và km đường/km² cho biết mật độ địa điểm và mạng lưới đường. Đường gồm cả lối đi, loại trừ đường đề xuất và đang xây dựng. Thanh dài hơn biểu thị giá trị lớn hơn trên cùng một dòng. Độ phủ mẫu khác nhau giữa các địa phương.</p></div>
+  </div>
+  <div class="tab-body" id="pane-atlas" hidden>
+   <div class="section">
+    <h3>Atlas địa bàn</h3>
+    <label for="atlas-metric">Chỉ tiêu tô màu</label>
+    <select id="atlas-metric" class="field"></select>
+    <p class="note" id="atlas-metric-note"></p>
+    <div class="atlas-legend" id="atlas-legend"></div>
+    <div class="button-row"><button class="btn small" id="atlas-3d">Bật cột 3D</button><button class="btn small" id="atlas-reset">Bỏ tô màu Atlas</button></div>
+    <p class="note">Phạm vi bản đồ (tối đa 3 đơn vị, viền xanh lam):</p>
+    <div class="atlas-scope" id="atlas-scope"></div>
+   </div>
+   <div class="section">
+    <h3>Xếp hạng theo chỉ tiêu</h3>
+    <p class="subtle" id="atlas-rank-note"></p>
+    <div id="atlas-rank" class="atlas-rank"></div>
+    <button class="btn small" id="atlas-rank-more" hidden></button>
+   </div>
+   <div class="section">
+    <h3>Điều kiện loại trừ</h3>
+    <div class="atlas-thresholds">
+     <label>Dân số tối thiểu (người)<input id="atlas-min-pop" class="field" type="number" min="0" step="500"></label>
+     <label>Mật độ tối thiểu (người/km²)<input id="atlas-min-density" class="field" type="number" min="0" step="100"></label>
+     <label>POI/km² tối thiểu<input id="atlas-min-poi" class="field" type="number" min="0" step="0.5"></label>
+     <label>Độ phủ tối thiểu (%)<input id="atlas-min-coverage" class="field" type="number" min="0" max="100" step="5"></label>
+     <label class="atlas-check"><input type="checkbox" id="atlas-exclude-missing"> Loại đơn vị chưa có số liệu cho chỉ tiêu này</label>
+    </div>
+    <div class="button-row"><button class="btn small" id="atlas-clear-thresholds">Bỏ mọi điều kiện</button></div>
+    <p class="note" id="atlas-exclusion-note"></p>
+   </div>
+   <div class="section"><h3>So sánh theo nhóm địa bàn</h3><div id="atlas-kinds"></div></div>
+   <div class="section"><h3>Bảng đơn vị</h3><p class="subtle" id="atlas-table-note"></p><div class="atlas-table-wrap"><table class="compare-table atlas-table"><thead><tr><th scope="col">Đơn vị</th><th scope="col">Nhóm</th><th scope="col">Chỉ tiêu đang xem</th><th scope="col">Hạng</th><th scope="col">Độ phủ POI</th><th scope="col">Nhóm thiếu</th><th scope="col">Nhóm trội</th><th scope="col">Chọn</th></tr></thead><tbody id="atlas-table-body"></tbody></table></div></div>
+   <div class="section"><h3>Độ phủ và lỗ hổng dịch vụ</h3><p class="subtle">Một nhóm không có điểm nào là lỗ hổng của ảnh chụp OSM, không phải bằng chứng nơi đó không có dịch vụ.</p><div id="atlas-coverage"></div></div>
+   <div class="section"><h3>Danh sách rút gọn 2–3 nơi</h3><p class="subtle" id="atlas-shortlist-note"></p><div id="atlas-shortlist"></div><div id="atlas-shortlist-compare"></div></div>
+  </div>
+  <div class="tab-body" id="pane-heritage" hidden>
+    <div class="heritage-visual"><div class="heritage-visual-photo" aria-hidden="true"></div><span>Phong cảnh minh họa AI · không phải ảnh thực địa</span></div>
+   <div class="section">
+    <h3>Bản đồ địa danh</h3>
+    <p class="subtle">Chọn nhóm địa danh để hiện trên bản đồ. Bấm một địa danh trong danh sách hoặc trên bản đồ để xem chi tiết.</p>
+    <div class="v9-chips" id="her-chips"></div>
+    <div class="button-row"><button class="btn small" id="her-all">Hiện tất cả</button><button class="btn small" id="her-none">Ẩn tất cả</button></div>
+    <label for="her-radius">Vòng tham chiếu quanh địa danh đã chọn</label>
+    <select id="her-radius" class="field"><option value="1">1 km</option><option value="1.5">1,5 km</option><option value="2" selected>2 km</option><option value="3">3 km</option></select>
+    <p class="note" id="her-note"></p>
+   </div>
+   <div class="section">
+    <h3>Danh sách địa danh</h3>
+    <p class="subtle" id="her-list-info"></p>
+    <div id="her-list" class="her-list"></div>
+   </div>
+   <div class="section">
+    <h3>Lịch lễ hội &amp; mùa vụ</h3>
+    <div id="her-months" class="her-months"></div>
+    <div id="her-cal" class="her-cal"></div>
+   </div>
+   <div class="section">
+    <h3>Cẩm nang cho doanh nghiệp ngoài tỉnh</h3>
+    <h4 class="her-ghead">Cửa ngõ giao thông – thương mại</h4>
+    <div id="her-gates" class="her-gates"></div>
+    <h4 class="her-ghead">Thủ tục đầu tư — khung 5 bước tham khảo</h4>
+    <div id="her-steps" class="her-steps"></div>
+    <h4 class="her-ghead">Đầu mối thông tin</h4>
+    <ul id="her-contacts" class="her-contacts"></ul>
+    <p class="note">Khung thủ tục chỉ để tham khảo, không phải tư vấn pháp lý; hãy đối chiếu văn bản hiện hành.</p>
+   </div>
+  </div>
+  <div class="tab-body" id="pane-fieldwork" hidden><div class="section"><h3>Đi khảo sát các địa điểm đã chọn</h3><p class="note">Mang theo danh sách vị trí, kiểm tra giá thuê, lưu lượng khách và đối thủ thực tế.</p><button class="btn primary" id="fw-import-places">Thêm vị trí A/B vào lịch trình</button><button class="btn" id="fw-to-report">Xem báo cáo →</button><p class="note" id="fw-import-status"></p></div>
+   <div class="section">
+    <h3>Điểm xuất phát</h3>
+     <p id="fw-origin" class="action-note">Chưa chọn điểm xuất phát</p>
+     <div class="button-row"><button id="fw-start-pick" class="btn">Chọn xuất phát trên bản đồ</button><button id="fw-pick" class="btn primary">＋ Thêm điểm khảo sát trên bản đồ</button></div>
+     <label for="fw-target">Thêm địa điểm vào</label><select id="fw-target" class="field"><option value="stop">Danh sách khảo sát</option><option value="start">Điểm xuất phát</option></select>
+     <label for="fw-search">Tìm doanh nghiệp / POI</label><input id="fw-search" class="field" placeholder="Nhập tên địa điểm..."><div id="fw-results" class="fw-results"></div>
+     <label for="fw-quick">Thêm nhanh địa danh / xã, phường</label>
+     <select id="fw-quick" class="field"><option value="">— Chọn địa danh hoặc xã, phường —</option></select>
+     <div class="fw-sum"><div><span>Số điểm</span><b id="fw-n">0</b></div><div><span>Số chặng</span><b id="fw-seg">0</b></div><div><span>Tổng km</span><b id="fw-km">—</b></div><div><span>Thời gian dự kiến</span><b id="fw-time">—</b></div></div>
+     <div class="button-row"><button id="fw-route" class="btn primary">Tính lộ trình</button><button id="fw-optimize" class="btn">Tối ưu thứ tự</button><button id="fw-clear-route" class="btn small">Xóa lộ trình</button></div>
+     <p id="fw-status" class="action-note" role="status" aria-live="polite"></p>
+     <p class="note">Ô tô · OSRM demo (chỉ học tập, không SLA) · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">Sửa dữ liệu bản đồ</a>. Thời gian ước tính, không phải giao thông thời gian thực. Chỉ cố định điểm xuất phát. Từ 2 điểm khảo sát, hệ thống tự chọn thứ tự và điểm cuối để giảm tổng km theo bảng khoảng cách OSRM. Đi qua đủ các điểm, không tự quay về.</p>
+    </div>
+    <div class="section"><h3>Lịch trình khảo sát</h3><p class="subtle">Dùng ↑ / ↓ để đổi thứ tự. Mỗi thay đổi cần tính lại tuyến.</p>
+<div id="fw-list" class="fw-list"></div>
+    <div class="button-row"><button id="fw-save-plan" class="btn small">Lưu kế hoạch</button><button id="fw-csv" class="btn small">Xuất CSV</button><button id="fw-print" class="btn small">In lịch trình</button><button id="fw-clear" class="btn small">Xóa hết</button></div>
+   </div>
+   <div class="section"><h3>Checklist tối thiểu</h3><div id="fw-checklist" class="fw-checklist"></div></div>
+  </div>
+  <div class="tab-body" id="pane-details" hidden>
+   <div id="inspect-empty-state" class="inspect-empty-state" hidden><span aria-hidden="true" class="empty-inspect-mark">⌖</span><h3>Thông tin đối tượng</h3><p>Chọn một địa bàn, đường, điểm kinh doanh hoặc POI trên bản đồ để xem hồ sơ.</p></div>
+   <div class="section detail-scroll"><div id="details"></div></div>
+  </div>
+  <details class="section export-section"><summary>Xuất kết quả</summary><div class="button-row"><button id="export-business" class="btn small">Cơ sở · CSV</button><button id="export-poi" class="btn small">Địa điểm · CSV</button></div><div class="button-row"><button id="export-compare" class="btn small" disabled>CSV so sánh</button><button id="export-report" class="btn small primary">In khảo sát / PDF</button></div><button class="btn full" id="print-compare" disabled>In so sánh / PDF</button><p class="note">Xuất theo bộ lọc đã áp dụng; báo cáo gồm thống kê và phương pháp.</p></details>
+  <div class="section"><details><summary>Nguồn dữ liệu &amp; phương pháp</summary><ul class="source-list"><li><a href="https://github.com/thanglequoc/vietnamese-provinces-database/releases/tag/v5.2.0" target="_blank" rel="noopener noreferrer">Ranh giới GIS v5.2.0</a></li><li><a href="https://thongkequangninh.nso.gov.vn/nien-giam-thong-ke/4" target="_blank" rel="noopener noreferrer">Niên giám thống kê Quảng Ninh 2025</a></li><li><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap · ODbL</a></li><li><a href="https://docs.overturemaps.org/guides/places/" target="_blank" rel="noopener noreferrer">Overture Places · 2026-12-16.0</a> · <a href="https://docs.overturemaps.org/attribution/" target="_blank" rel="noopener noreferrer">Ghi công / giấy phép</a></li><li><a href="https://docs.wemap.asia/web-sdk" target="_blank" rel="noopener noreferrer">WeMap JavaScript SDK</a></li></ul><p class="note">Tham khảo HUONG_DAN.txt và các tệp nguồn GIS đi kèm. Không cộng POI và điểm kinh doanh thành số cơ sở duy nhất.</p></details></div>
+ </aside>
+</main>
+<dialog class="simple-dialog" id="building-info-dialog">
+ <div class="simple-dialog-head"><div><h2>Công trình 2D / 3D Quảng Ninh</h2><p>Phạm vi lớp nhà và cách xác định chiều cao.</p></div><form method="dialog"><button class="simple-close" aria-label="Đóng">×</button></form></div>
+ <div id="building-info-body"></div>
+ <p class="simple-muted">Đường bao là bản ghi OSM hoặc kết quả nhận dạng từ ảnh của Microsoft và Google. Không phải bản vẽ kỹ thuật. Nhà chưa biết chiều cao được hiển thị dạng khối 6 m minh họa; không sử dụng độ cao này để quyết định xây dựng hoặc định giá.</p>
+ <p class="simple-muted">Nguồn: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap (ODbL)</a> · <a href="https://github.com/microsoft/GlobalMLBuildingFootprints" target="_blank" rel="noopener noreferrer">Microsoft Global ML Building Footprints</a> (<a href="https://cdla.dev/permissive-2-0/" target="_blank" rel="noopener noreferrer">CDLA-Permissive-2.0</a>) · <a href="https://sites.research.google/gr/open-buildings/" target="_blank" rel="noopener noreferrer">Google Open Buildings</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>).</p>
+</dialog>
+<dialog class="simple-dialog" id="simple-compare-dialog">
+ <div class="simple-dialog-head"><div><h2>So sánh vị trí đã lưu</h2><p id="simple-compare-note"></p></div><form method="dialog"><button class="simple-close" aria-label="Đóng">×</button></form></div>
+ <div id="simple-compare-body" class="simple-compare-body"></div>
+ <p class="simple-muted">So sánh cùng ngành và bán kính. Các số đếm chỉ là bản ghi trong mẫu, có thể trùng; không phải số khách thực tế.</p>
+ <div class="simple-dialog-actions"><button id="simple-compare-csv" class="simple-secondary" type="button">Tải CSV</button><button id="simple-compare-field" class="simple-primary" type="button">Lập kế hoạch khảo sát</button></div>
+</dialog>
+<dialog class="simple-dialog simple-money" id="simple-finance-dialog">
+ <div class="simple-dialog-head"><div><h2>Tính hòa vốn nhanh</h2><p>Điền số thực tế bạn dự kiến. Không có giá thuê mặc định.</p></div><form method="dialog"><button class="simple-close" aria-label="Đóng">×</button></form></div>
+ <div class="simple-money-grid">
+ <label>Chi phí cố định / tháng (đ)<input id="simple-fin-fixed" class="field" type="number" min="0" placeholder="Thuê, nhân viên, điện nước…"></label>
+ <label>Giá bán bình quân / đơn (đ)<input id="simple-fin-price" class="field" type="number" min="0" placeholder="Ví dụ 35000"></label>
+ <label>Chi phí trực tiếp / đơn (đ)<input id="simple-fin-cost" class="field" type="number" min="0" placeholder="Nguyên liệu, bao bì…"></label>
+ <label>Ngày mở cửa / tháng<input id="simple-fin-days" class="field" type="number" min="1" max="31" value="30"></label>
+ </div>
+ <div id="simple-fin-result" class="simple-fin-result" role="status">Nhập chi phí và giá bán để xem số đơn hòa vốn mỗi ngày.</div>
+ <p class="simple-muted">Ước tính hòa vốn vận hành, chưa tính thuế và thu hồi vốn đầu tư. Kết quả nhanh không ghi đè hồ sơ tài chính chuyên sâu.</p>
+ <div class="simple-dialog-actions"><button id="simple-fin-more" class="simple-secondary" type="button">Mở phân tích tài chính đầy đủ</button></div>
+</dialog>
+<article id="print-report" aria-label="Báo cáo phân tích" hidden></article>
+<script type="application/json" id="data">__DATA__</script>
+<script type="application/json" id="metrics">__METRICS__</script>
+<script type="application/json" id="atlas">__ATLAS__</script>
+<script type="application/json" id="heritage">__HERITAGE__</script>
+<script type="application/json" id="profiles">__PROFILES__</script>
+<script type="application/json" id="meta">__META__</script>
+<script type="application/json" id="buildings-meta">__BUILDINGS_META__</script>
+
+<script src="wemap-key.js"></script>
+<script src="vendor/wemap-gl.js"></script>
+<script>__CODE__</script>
+</body>
+</html>

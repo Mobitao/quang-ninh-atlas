@@ -1,0 +1,5 @@
+Quang Ninh Atlas V19
+Mo index.html bang Chrome sau khi giai nen toan bo thu muc.
+Ban do & du lieu: chon doi tuong de xem chi tiet, bam X de bo chon.
+Khao sat nhanh va cac phan he nghien cuu van giu lai.
+Xem V19_TEST_REPORT.md va V19_DATA_INTEGRITY.json.

@@ -1,0 +1,8 @@
+QUẢNG NINH ATLAS V18  |  Bản máy tính
+1. Giải nén toàn bộ ZIP. Mở index.html trong Chrome hoặc Edge. Giữ nguyên các thư mục bên cạnh, đặc biệt là data và vendor.
+2. Bản đồ dùng WeMap SDK với dữ liệu nội bộ. Nếu cần nền trực tuyến, mở Công cụ → Cài đặt bản đồ và nhập khóa WeMap riêng. Bản chia sẻ để trống khóa.
+3. Chọn ngành và loại hình. Bấm Tìm khu vực kinh doanh để xem bảng xếp hạng. Kiểm tra phạm vi và trọng số trước khi so sánh. Điểm là tương đối trong phạm vi đang xét.
+4. Chọn một phường bằng danh sách trên bản đồ. Bấm 3D, phóng gần để xem công trình. Bấm 2D để quay về.
+5. Tìm tên cơ sở hoặc chọn Quanh vị trí rồi bấm vào điểm. Chọn bán kính. Lưu hai vị trí để so sánh. Thêm vào thực địa để ghi nhận giá thuê, lưu lượng khách và đối thủ.
+6. Công cụ → Phân tích chuyên sâu mở 8 trang nghiệp vụ. Khám phá đưa về bản đồ. Dữ liệu người dùng được lưu tại trình duyệt, có thể khác khi đổi máy hoặc đường dẫn.
+7. Mã nguồn trong src. Sau khi sửa chạy python build.py ở thư mục này. Kiểm tra logic bằng node tests/test-logic.cjs. Xem thêm các tệp .md và ảnh QA.

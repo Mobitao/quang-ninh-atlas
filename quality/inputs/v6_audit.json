@@ -1,0 +1,453 @@
+{
+  "archive_sha256": "5484ee34fb64e59b46889be0b601868921f080861e2ee464046b9b0e091e6097",
+  "inventory": {
+    "build.py": {
+      "bytes": 1741,
+      "sha256": "92b4f840f1c2cda6a753009118dc27bb2bbe50756865488cdc06740e352f4807"
+    },
+    "HUONG_DAN.txt": {
+      "bytes": 5357,
+      "sha256": "ad6d52561080a21c6e4948641a803e3f7acdc51298afd681f8123a8088f084bf"
+    },
+    "GIS/road_metrics_v5.json": {
+      "bytes": 1915,
+      "sha256": "14b72a3e6451f105b1e611faac704fd3e2a01a997460cbf4d41d78a0463bbf01"
+    },
+    "GIS/Quang_Ninh_FIXED.qgz": {
+      "bytes": 17006,
+      "sha256": "4b9f8062a935131381fabba5b2c288c349380915f9d67afb51af388debceaa85"
+    },
+    "GIS/02_Processed/quang_ninh_companies.gpkg": {
+      "bytes": 589824,
+      "sha256": "2e82c1e2931ef82c94069f331b9040843793c53873cc221fc4a3306c76cd0e09"
+    },
+    "GIS/02_Processed/quang_ninh_roads.gpkg": {
+      "bytes": 18841600,
+      "sha256": "6d718264e2fe135e5f3dbca9d042873ebad62efaa76db8af617155b23a0e32cf"
+    },
+    "GIS/02_Processed/quang_ninh_pois.gpkg": {
+      "bytes": 544768,
+      "sha256": "26a04613553a751f14861f034dd27cd7023a2144a7fb1b16726469ddc7dd1e66"
+    },
+    "GIS/02_Processed/quang_ninh_companies_with_wards.gpkg": {
+      "bytes": 589824,
+      "sha256": "083c1497805b4cb520bac1e271ef23c528a697da5c3d0c4239bf354a44fd2063"
+    },
+    "GIS/KIEM_TRA.json": {
+      "bytes": 1311,
+      "sha256": "3ac9de88695508684144c107775a574c1e36c720b2e07ac972a99930897dedc5"
+    },
+    "GIS/TONG_HOP_MO_RONG.json": {
+      "bytes": 1580,
+      "sha256": "9d270c938ad5b73881ab93dcc0cf3018b74bda891760d1272b284db585c11096"
+    },
+    "GIS/01_Raw/NGUON_VA_KIEM_DINH_DOANH_NGHIEP.txt": {
+      "bytes": 3386,
+      "sha256": "ff645d361e012eb88d05e5fce7a601ff0fdb5162ecb53937be0dbfe4ed2aeb79"
+    },
+    "GIS/01_Raw/NGUON_OVERTURE_V4.txt": {
+      "bytes": 2640,
+      "sha256": "f70540ec3cf42cc3b6314508330732f93dfc78a34bfa88ad7d5e41166d0f7ca2"
+    },
+    "GIS/01_Raw/companies_source_catalogue.csv": {
+      "bytes": 43090,
+      "sha256": "30067880d365adf3240b3f4eb3df8be9228b64549ddb5cc3fdca400b3d91f05c"
+    },
+    "GIS/01_Raw/overture_selected_364.geojson": {
+      "bytes": 457612,
+      "sha256": "27ae42736d03631074b0e04dec809cb9be606bbec901893de10cbeb6997463d5"
+    },
+    "GIS/01_Raw/companies_v3_original.geojson": {
+      "bytes": 136721,
+      "sha256": "3659b489d32495e19e32f06fae34fcde341a9421dcca2e9137c4d1a609fe51e2"
+    },
+    "GIS/01_Raw/companies_raw.csv": {
+      "bytes": 19077,
+      "sha256": "a35ad0f61bd55fb58dbc126a7afd59ae059175c8be45fa1a0018e123a6d9cea9"
+    },
+    "GIS/KIEM_TRA_V5.json": {
+      "bytes": 1190,
+      "sha256": "393a323777e1a1b8247406ab469674a734c5d6582bec80b4d224741210b9038a"
+    },
+    "GIS/03_Export/quang_ninh_roads.geojson": {
+      "bytes": 26148440,
+      "sha256": "99d1d44f2cdc4af0c0345cf609dc6d0e471be3535904a6fb38704475d1097894"
+    },
+    "GIS/03_Export/quang_ninh_wards_population.geojson": {
+      "bytes": 4491591,
+      "sha256": "b40c57575735d87633ee36f53a5fd8ca747a6bbcc5d095f10201480047c880bd"
+    },
+    "GIS/03_Export/quang_ninh_city_boundary.geojson": {
+      "bytes": 184116,
+      "sha256": "e312c91d848c589e53a739343f98d15d702538fc9b9016ddc887ea587bdfd04b"
+    },
+    "GIS/03_Export/quang_ninh_companies.geojson": {
+      "bytes": 715832,
+      "sha256": "c677ea6e656f3f67c967e7041afcd37ed1578afee59dc1f9376a410b30c5bd31"
+    },
+    "GIS/03_Export/quang_ninh_companies.csv": {
+      "bytes": 417220,
+      "sha256": "900c361b2ad26a8f9c999fd373af06f28569d1c1c7ec40bdd221e033e5a9e9d2"
+    },
+    "GIS/03_Export/quang_ninh_pois.geojson": {
+      "bytes": 703683,
+      "sha256": "13d518559b60174b729c3452f2857a8b065397d010a771bc9d11812bef25c508"
+    },
+    "KET_QUA_KIEM_THU.txt": {
+      "bytes": 1778,
+      "sha256": "4f0bbc910e2ac1acd5d2ee7af5a3e6940da575416633dc080d30fd387e051700"
+    },
+    "tools/expand_companies.py": {
+      "bytes": 13521,
+      "sha256": "26fc05b018b0c234f83a5db95cf78aebfca95b27dd4433a989ee35feb26bc28b"
+    },
+    "tools/verify_v6.py": {
+      "bytes": 2733,
+      "sha256": "dbe451dc178a16b3c63f62df8af59526bdad6809395e9d58d5f24abc7094ee19"
+    },
+    "tools/extract_log.txt": {
+      "bytes": 6066,
+      "sha256": "188ec9da8b627b0045ea984dc7791a4147ba961ede72ab810889252445c023ce"
+    },
+    "tools/fetch_overture_snapshot.py": {
+      "bytes": 3731,
+      "sha256": "112a6b90abce313faf99ce0d594729807035187ac408987c3ca8f82809209b48"
+    },
+    "tools/verify.py": {
+      "bytes": 2388,
+      "sha256": "ffd48633f3c67cbfeea4a2f6d053bf965a3ad9a1f5c40fce9145778a1ddb4cf2"
+    },
+    "tools/style_companies_qgis.py": {
+      "bytes": 1303,
+      "sha256": "dc481ae85c5f8cfc4e508a80106f37954e54100c1c8b00facb0cf6cc8044cc83"
+    },
+    "tools/extract_osm.py": {
+      "bytes": 2719,
+      "sha256": "e76f650b822aecc4630d0da0be6eb5077be32a4eb7259c91478c851ea47b5901"
+    },
+    "tools/calculate_road_metrics.py": {
+      "bytes": 2851,
+      "sha256": "fd92e139ed7f9d2fb9175ceb6216b329ba1468e5194fe9013fcef89b20b7ebd1"
+    },
+    "tools/verify_data.py": {
+      "bytes": 2850,
+      "sha256": "85eade71cf731c6f6679e05f2f4dd0f08d1960288bf929e6127494af98dfe5e2"
+    },
+    "data/NGUON_VA_KIEM_DINH_DOANH_NGHIEP.txt": {
+      "bytes": 3386,
+      "sha256": "ff645d361e012eb88d05e5fce7a601ff0fdb5162ecb53937be0dbfe4ed2aeb79"
+    },
+    "data/quang_ninh_companies_verified.geojson": {
+      "bytes": 32482,
+      "sha256": "264f8efa2058e1969b204a8229db84f729d3c68533925b5f2ea188b3d8f7bf8c"
+    },
+    "data/companies_source_catalogue.csv": {
+      "bytes": 43090,
+      "sha256": "30067880d365adf3240b3f4eb3df8be9228b64549ddb5cc3fdca400b3d91f05c"
+    },
+    "data/LICENSE-geometry.txt": {
+      "bytes": 1070,
+      "sha256": "0173d3551f805ee7fabad1948b1219e79dca42f5f93a1b07d4f9a12f9cbfb8da"
+    },
+    "data/quang_ninh_wards_population.geojson": {
+      "bytes": 4491591,
+      "sha256": "b40c57575735d87633ee36f53a5fd8ca747a6bbcc5d095f10201480047c880bd"
+    },
+    "data/quang_ninh_avg_population_2025_preliminary.csv": {
+      "bytes": 1724,
+      "sha256": "cba21ca1d62c023976c3c2c5e979550addb92eab58b12d231124fa1a3c66331b"
+    },
+    "data/quang_ninh_city_boundary.geojson": {
+      "bytes": 184116,
+      "sha256": "e312c91d848c589e53a739343f98d15d702538fc9b9016ddc887ea587bdfd04b"
+    },
+    "data/NGUON_DIA_GIOI_DAN_SO.txt": {
+      "bytes": 1974,
+      "sha256": "b1aa2c4e0ba8c9aa4264dfb90a3e887313a94e745622578ba2f977059543c9d5"
+    },
+    "data/companies_raw.csv": {
+      "bytes": 19077,
+      "sha256": "a35ad0f61bd55fb58dbc126a7afd59ae059175c8be45fa1a0018e123a6d9cea9"
+    },
+    "src/market.js": {
+      "bytes": 27092,
+      "sha256": "03482254d187ec8c960f0d26d2aebcf4b384aa72be98eee7dcba4a2e5598e8fb"
+    },
+    "src/app.js": {
+      "bytes": 18324,
+      "sha256": "000a5dec6827199ccc6a2b2512a68dc46c8b653f26a60c8081ce9381a9eb9181"
+    },
+    "src/interaction.js": {
+      "bytes": 3599,
+      "sha256": "e8d5cdcaf876fbcb855fb8e240cc861f3d7cef4b139c0c9373403720569bcbae"
+    },
+    "src/style.css": {
+      "bytes": 17296,
+      "sha256": "5748b9276abbc459f5b8f75ba676ce1aa0b8c0f0bc24c7c61df635704b478999"
+    },
+    "src/labels.js": {
+      "bytes": 19624,
+      "sha256": "86a10fff348ca8696cd7c456d535b1a0814ab0eddbb86dc48a74bcfb2a46640f"
+    },
+    "src/index.template.html": {
+      "bytes": 15689,
+      "sha256": "0eab2b69d630a31d1346a6026273a7dd89dddc74dc6cb924addb3f9c839ab66d"
+    },
+    "tests/test-logic.cjs": {
+      "bytes": 13494,
+      "sha256": "971acd04fad7ad6fdec9162a6ac84430fe379d48e35b57ffe17e0adc0f878c7f"
+    },
+    "index.html": {
+      "bytes": 28952571,
+      "sha256": "e63cf5060a1fd4cd72d41ed8669262a514be77f10fb91ae78f5f0891a4ee2f91"
+    }
+  },
+  "baseline": {
+    "rows": 500,
+    "unique_ids": 500,
+    "wards": 53,
+    "status": {
+      "matched_name_and_area": 31,
+      "matched_site_historical_operator_source": 2,
+      "osm_only_not_registry_verified": 103,
+      "overture_only_not_registry_verified": 364
+    },
+    "industries": {
+      "Bán lẻ và thương mại": 85,
+      "Bất động sản": 6,
+      "Du lịch và vận tải": 7,
+      "Dịch vụ cá nhân": 44,
+      "Dịch vụ doanh nghiệp": 52,
+      "Dịch vụ thương mại": 3,
+      "Hoa tiêu hàng hải": 1,
+      "Khai thác cảng": 1,
+      "Khai thác cảng container": 1,
+      "Khai thác cảng và xuất nhập khẩu": 1,
+      "Khai thác và thu gom than": 10,
+      "Kinh doanh than": 1,
+      "Logistics, khai thác cảng cạn": 1,
+      "Lưu trú": 22,
+      "Môi trường": 1,
+      "Sản xuất": 7,
+      "Sản xuất các thiết bị điện khác": 1,
+      "Sản xuất dầu thực vật": 1,
+      "Sản xuất và khai khoáng": 11,
+      "Sản xuất vật liệu xây dựng": 1,
+      "Sản xuất xi măng": 1,
+      "Sản xuất điện": 6,
+      "Tài chính và bảo hiểm": 3,
+      "Viễn thông": 1,
+      "Vận tải": 1,
+      "Vận tải và logistics": 7,
+      "Xây dựng": 16,
+      "Xây lắp mỏ": 1,
+      "Xăng dầu": 1,
+      "Y tế và dược phẩm": 4,
+      "amenity:bank": 26,
+      "amenity:cafe": 2,
+      "amenity:fuel": 39,
+      "industrial:site": 2,
+      "office:company": 4,
+      "office:insurance": 2,
+      "shop:car": 4,
+      "shop:convenience": 7,
+      "shop:electronics": 3,
+      "shop:supermarket": 4,
+      "shop:travel_agency": 1,
+      "tourism:hotel": 9,
+      "Ô tô và xe máy": 6,
+      "Đóng và sửa chữa tàu": 1,
+      "Địa chất và trắc địa": 1,
+      "Ẩm thực": 91
+    },
+    "source": {
+      "OpenStreetMap": 103,
+      "OpenStreetMap + nguồn đối chiếu": 33,
+      "Overture Places": 364
+    },
+    "ward_counts": {
+      "06652": 11,
+      "06658": 12,
+      "06661": 12,
+      "06673": 22,
+      "06676": 12,
+      "06685": 18,
+      "06688": 19,
+      "06706": 12,
+      "06709": 12,
+      "06712": 15,
+      "06724": 1,
+      "06733": 2,
+      "06736": 11,
+      "06760": 11,
+      "06778": 13,
+      "06781": 13,
+      "06793": 17,
+      "06799": 2,
+      "06811": 12,
+      "06820": 11,
+      "06832": 11,
+      "06838": 10,
+      "06841": 4,
+      "06856": 2,
+      "06862": 12,
+      "06874": 1,
+      "06877": 5,
+      "06886": 5,
+      "06895": 11,
+      "06913": 3,
+      "06922": 12,
+      "06931": 2,
+      "06946": 3,
+      "06967": 1,
+      "06970": 8,
+      "06979": 2,
+      "06985": 1,
+      "06994": 12,
+      "07030": 11,
+      "07054": 6,
+      "07060": 11,
+      "07069": 12,
+      "07081": 11,
+      "07090": 11,
+      "07093": 11,
+      "07114": 11,
+      "07132": 12,
+      "07135": 12,
+      "07147": 7,
+      "07168": 10,
+      "07180": 11,
+      "07183": 10,
+      "07192": 11
+    },
+    "tax_codes": 9,
+    "synthetic_addresses": 105,
+    "missing": {
+      "company_id": 0,
+      "site_id": 0,
+      "company_name": 0,
+      "raw_address": 0,
+      "industry": 0,
+      "position_type": 0,
+      "registry_source": 467,
+      "source_url": 0,
+      "checked_date": 103,
+      "ward_code": 0,
+      "ward_name": 0,
+      "tax_code": 491,
+      "source_record_id": 117,
+      "osm_name": 364,
+      "osm_operator": 492,
+      "osm_object_type": 364,
+      "osm_id": 364,
+      "coordinate_method": 0,
+      "record_scope": 0,
+      "verification_status": 0,
+      "notes": 16,
+      "longitude": 0,
+      "latitude": 0,
+      "source_dataset": 0,
+      "source_release": 136,
+      "source_category": 136,
+      "source_confidence": 136,
+      "source_details": 136,
+      "source_operating_status": 500
+    },
+    "spatial_issues": {
+      "province_ward_disagreement": 6,
+      "xy_fields_differ": 32
+    },
+    "parity": {
+      "csv": {
+        "rows": 500,
+        "extra_ids": 0,
+        "missing_ids": 0,
+        "unequal_fields": {}
+      },
+      "quang_ninh_companies.gpkg": {
+        "rows": 500,
+        "extra_ids": 0,
+        "missing_ids": 0,
+        "unequal_fields": {}
+      },
+      "quang_ninh_companies_with_wards.gpkg": {
+        "rows": 500,
+        "extra_ids": 0,
+        "missing_ids": 0,
+        "unequal_fields": {}
+      }
+    }
+  },
+  "source_counts": {
+    "data/quang_ninh_city_boundary.geojson": 1,
+    "data/quang_ninh_companies_verified.geojson": 33,
+    "data/quang_ninh_wards_population.geojson": 54,
+    "GIS/01_Raw/companies_v3_original.geojson": 136,
+    "GIS/01_Raw/overture_selected_364.geojson": 364,
+    "GIS/03_Export/quang_ninh_city_boundary.geojson": 1,
+    "GIS/03_Export/quang_ninh_companies.geojson": 500,
+    "GIS/03_Export/quang_ninh_pois.geojson": 2002,
+    "GIS/03_Export/quang_ninh_roads.geojson": 43351,
+    "GIS/03_Export/quang_ninh_wards_population.geojson": 54,
+    "data/companies_raw.csv": 33,
+    "data/companies_source_catalogue.csv": 199,
+    "data/quang_ninh_avg_population_2025_preliminary.csv": 54,
+    "GIS/01_Raw/companies_raw.csv": 33,
+    "GIS/01_Raw/companies_source_catalogue.csv": 199,
+    "GIS/03_Export/quang_ninh_companies.csv": 500
+  },
+  "qgis_layers": [
+    {
+      "layer": "Dân số cấp xã",
+      "path": "./03_Export/quang_ninh_wards_population.geojson",
+      "exists": true
+    },
+    {
+      "layer": "Xã/phường/đặc khu",
+      "path": "./03_Export/quang_ninh_wards_population.geojson",
+      "exists": true
+    },
+    {
+      "layer": "Địa giới Quảng Ninh",
+      "path": "./03_Export/quang_ninh_city_boundary.geojson",
+      "exists": true
+    },
+    {
+      "layer": "quang_ninh_companies",
+      "path": "./02_Processed/quang_ninh_companies.gpkg",
+      "exists": true
+    },
+    {
+      "layer": "quang_ninh_pois",
+      "path": "./02_Processed/quang_ninh_pois.gpkg",
+      "exists": true
+    },
+    {
+      "layer": "quang_ninh_roads",
+      "path": "./02_Processed/quang_ninh_roads.gpkg",
+      "exists": true
+    }
+  ],
+  "geopackages": {
+    "quang_ninh_companies.gpkg": {
+      "rows": 500,
+      "crs": "EPSG:4326",
+      "type": "Point"
+    },
+    "quang_ninh_companies_with_wards.gpkg": {
+      "rows": 500,
+      "crs": "EPSG:4326",
+      "type": "Point"
+    },
+    "quang_ninh_pois.gpkg": {
+      "rows": 2002,
+      "crs": "EPSG:4326",
+      "type": "Point"
+    },
+    "quang_ninh_roads.gpkg": {
+      "rows": 43351,
+      "crs": "EPSG:4326",
+      "type": "MultiLineString"
+    }
+  }
+}

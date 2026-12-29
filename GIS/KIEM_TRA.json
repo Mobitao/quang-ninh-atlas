@@ -1,0 +1,27 @@
+{
+  "wards": 54,
+  "roads": 43351,
+  "pois": 2002,
+  "company_sites": 500,
+  "company_seed_matched": 33,
+  "company_osm_only": 103,
+  "company_ward_coverage": 53,
+  "company_scope_counts": {
+    "company_or_business_unit": 20,
+    "branch_or_operating_unit": 13,
+    "named_corporate_branch": 96,
+    "company_site_candidate": 7,
+    "named_company_candidate": 70,
+    "named_business_site": 294
+  },
+  "company_status_counts": {
+    "matched_name_and_area": 31,
+    "matched_site_historical_operator_source": 2,
+    "osm_only_not_registry_verified": 103,
+    "overture_only_not_registry_verified": 364
+  },
+  "qgis_project_validation": "PASS: six valid layers EPSG:4326, matching count across both company GPKGs and GeoJSON, all POI/company points intersect assigned ward, unique site IDs and matching longitude/latitude",
+  "web_logic_validation": "PASS: mock WeMap SDK; six layer toggles, 500 points, status/source details, search, industry and ward filters, comparison, radius, reset and reconnect; actual key rendering not tested",
+  "company_overture_only": 364,
+  "data_validation": "PASS: 500 distinct IDs and coordinates; exact source ID, name, coords and confidence for 364 new points; CSV and embedded HTML match GeoJSON; 136 original values preserved; unchanged other layers byte-identical to V3."
+}

@@ -1,0 +1,2 @@
+Passed canonical and application data parity, registered-entity links, six GIS layer sources, and row accounting.
+PASS validation: 635560 unique IDs / 54 wards / 1265 files / source counts {'OSM': 1186, 'Microsoft': 333231, 'Google': 301143} heights {'illustrative': 635519, 'osm_levels': 21, 'osm_height': 20}
