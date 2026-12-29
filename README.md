@@ -1,63 +1,231 @@
-# QUẢNG NINH ATLAS
-Hệ thống WebGIS hỗ trợ nghiên cứu thị trường, sàng lọc địa bàn và lập kế hoạch khảo sát. Kế thừa V21 FreeEnd, giữ nguyên MCDA, chi phí/hòa vốn, 2D/3D, báo cáo và OSRM tối ưu điểm cuối tự do.
 
-## Khởi động
-1. Giải nén toàn bộ ZIP vào một thư mục. Không đổi tên/di chuyển riêng vendor, data hay GIS.
-2. Khuyến nghị dùng máy chủ cục bộ: mở terminal ở thư mục này, chạy `python -m http.server 8000`; mở http://localhost:8000/ bằng Chrome/Edge. Có thể thử mở trực tiếp index.html, nhưng quy tắc file:// và Local Storage khác nhau tùy trình duyệt.
-3. Bản đồ nội bộ dùng WeMap SDK đi kèm; nhập khóa riêng tại Cài đặt WeMap nếu cần nền trực tuyến. Không gửi hoặc lưu khóa trong ZIP.
-4. Mở GIS/Quang_Ninh_FIXED.qgz trong QGIS để xem 6 lớp. Lớp kinh doanh sử dụng tập phân tích 5.039 điểm.
+# QUẢNG NINH ATLAS — MARKET RESEARCH WEBGIS
 
-## Giao diện bản đồ
-- Các bảng bên trái/phải có nút mũi tên ở giữa cạnh tiếp giáp bản đồ. Bấm để thu gọn hoặc mở lại độc lập. Nội dung và trạng thái lọc không bị xóa.
-- Kéo vạch cạnh bảng để thay đổi chiều rộng (máy tính); dùng phím mũi tên khi vạch có focus, Home/End để về giới hạn và nhấp đúp để về kích thước mặc định. Bản đồ được cập nhật kích thước, không tự chạy lệnh fit.
-- Nút Tập trung bản đồ thu gọn các bảng đang có; Khôi phục bố cục đưa chúng về trạng thái trước đó. Các tab bản đồ nhớ trạng thái trong phiên mở trang. Trên màn hình hẹp nút thu gọn hiển thị theo hàng ngang.
-- Bản đồ & dữ liệu: panel thông tin mặc định thu gọn khi không chọn đối tượng; chọn đối tượng sẽ mở chi tiết (trừ khi đang tập trung bản đồ). Không thêm sidebar cho trang thuần bảng biểu.
-- Tổng quan giữ banner cũ, có ba lối vào tìm địa bàn theo ngành; ảnh minh họa AI được ghi rõ, không dùng làm bằng chứng thực địa.
-- Kiểm thử bổ sung giao diện: `node tests/test-panels.cjs`. Xem `docs/UI_UPDATE.md` về phạm vi kiểm thử và giới hạn.
+## 1. Giới thiệu
 
-## Kiểm tra bố cục báo cáo và bảng dữ liệu
-- Báo cáo sử dụng các phần toàn chiều rộng; bảng nhiều cột cuộn ngang riêng, không ngắt tên địa bàn thành từng ký tự.
-- Tiêu đề dài được cấp thêm chiều rộng, dữ liệu số và tên được căn riêng. Khi in, bảng rộng được chia thành các phần tiếp nối, lặp cột nhận diện; không bỏ chỉ tiêu.
-- Màn hình hẹp: thanh điều hướng không chồng tên website, thống kê toàn tỉnh hiển thị 2 cột, giữ nguyên số đầy đủ.
-- Xem phương pháp, kết quả và giới hạn của lần kiểm thử trình duyệt trong `docs/UI_REPAIR_QA.md`.
+Quảng Ninh Atlas là hệ thống WebGIS hỗ trợ nghiên cứu thị trường, phân tích không gian địa lý, đánh giá tiềm năng kinh doanh và lựa chọn địa điểm đầu tư trên địa bàn tỉnh Quảng Ninh.
 
-## Dữ liệu hiện hành (không phải tổng điều tra thị trường)
-| Chỉ tiêu | Số lượng |
+Hệ thống tích hợp dữ liệu hành chính, dân số, giao thông, địa điểm quan tâm (POI) và cơ sở kinh doanh trên nền tảng bản đồ số WeMap SDK, cung cấp các công cụ hỗ trợ ra quyết định và lập kế hoạch khảo sát thực địa.
+
+## 2. Mục tiêu
+
+- Xây dựng hệ thống bản đồ số phục vụ nghiên cứu thị trường tỉnh Quảng Ninh.
+- Tích hợp và trực quan hóa các lớp dữ liệu kinh tế, dân cư và địa lý.
+- Đánh giá tiềm năng kinh doanh theo từng đơn vị hành chính.
+- Phân tích môi trường cạnh tranh và khả năng tiếp cận khách hàng.
+- Hỗ trợ lựa chọn địa điểm kinh doanh dựa trên phân tích đa tiêu chí.
+- Hỗ trợ lập kế hoạch và tối ưu lộ trình khảo sát thực địa.
+
+## 3. Truy cập hệ thống
+
+- Website: https://mobitao.github.io/quang-ninh-atlas/
+- Mã nguồn: https://github.com/Mobitao/quang-ninh-atlas
+
+## 4. Dữ liệu hệ thống
+
+### 4.1. Các lớp dữ liệu chính
+
+| STT | Lớp dữ liệu | Quy mô |
+|---|---|---:|
+| 1 | Địa giới hành chính tỉnh | 1 |
+| 2 | Đơn vị hành chính cấp xã | 54 |
+| 3 | Hệ thống đường giao thông và lối đi | 43.351 đoạn |
+| 4 | Địa điểm quan tâm (POI) | 2.002 điểm |
+| 5 | Dân số theo đơn vị hành chính | 1.411.579 người |
+| 6 | Cơ sở kinh doanh | 5.039 điểm |
+
+Đơn vị hành chính bao gồm 30 phường, 22 xã và 2 đặc khu. Dữ liệu dân số sử dụng số liệu dân số trung bình sơ bộ năm 2025.
+
+### 4.2. Dữ liệu bổ sung
+
+| Dữ liệu | Quy mô |
 |---|---:|
-| Địa giới | 1 |
-| Đơn vị cấp xã | 54 (30 phường, 22 xã, 2 đặc khu) |
-| Dân số trung bình sơ bộ 2025 | 1.411.579 |
-| Đoạn đường/lối đi | 43.351 |
-| POI | 2.002 |
-| Cơ sở kinh doanh phân tích | 5.039 |
-| Công trình đường bao theo metadata | 635.560 |
-| Tệp ô công trình | 1.265 |
+| Công trình xây dựng theo metadata | 635.560 |
+| Tệp dữ liệu ô công trình | 1.265 |
+| Bản ghi cơ sở kinh doanh ban đầu | 5.044 |
+| Cơ sở kinh doanh sau hợp nhất | 5.039 |
 
-5.044 là bản ghi nguồn. V21/V21.1 hợp nhất 5 cặp trùng tọa độ/tên/địa bàn/ngành/nguồn, giữ ID nguồn và alias; 5.039 là tập phân tích (A=3, B=45, C=4.991; 53/54 địa bàn có điểm cơ sở). Không phải 5.039 công ty đã đăng ký. Cái Chiên chưa có điểm được chấp nhận. Ranh giới là nguồn cộng đồng, dân số là sơ bộ 2025. Không cộng cơ học POI và cơ sở vì có thể trùng đối tượng. Chiều cao công trình chủ yếu minh họa 6 m; không phải mô hình chiều cao thực tế.
+Dữ liệu được tổ chức, chuẩn hóa và kiểm tra nhằm bảo đảm tính nhất quán giữa hệ thống WebGIS và dự án QGIS.
 
-## Các cải tiến V21.1
-- Tìm địa bàn: Điểm MCDA giữ nguyên; cột mật độ cùng loại/ngành trên 1.000 dân được tính riêng, * đánh dấu chưa có mẫu cơ sở kinh doanh. Khi bấm địa bàn, xem nhóm cùng loại, có thể thay thế và chưa phân loại; so sánh hạng/điểm với trọng số mặc định trong cùng phạm vi.
-- Chọn loại hình cụ thể ngay tại Tìm địa bàn hoặc Khảo sát vị trí. Cùng loại là ứng viên đối thủ trực tiếp theo tag nguồn; nhóm có thể thay thế là ứng viên gián tiếp theo quy tắc ngành; phần còn lại cùng ngành chưa xác định. Khi không chọn loại cụ thể chỉ đếm cùng ngành, các chỉ tiêu phân tách là —. Không sử dụng tên cơ sở để suy đoán hoặc mặc định mọi cơ sở khác loại là đối thủ.
-- Khảo sát A/B và Khám phá nhanh: bảng phân bố theo khoảng không chồng lặp (0–0,5; 0,5–1; 1–2; 2–bán kính khi bán kính lớn hơn 2 km). Hiển thị cùng loại/ngành, có thể thay thế, chưa phân loại, POI, nguồn khách và hỗ trợ. Khoảng cách Haversine đường chim bay, không phải thời gian đi lại. POI có thể thuộc nhiều nhóm, không cộng cơ học.
-- So sánh và Báo cáo/CSV: đồng bộ chỉ số mới, loại hình, lưu nhóm địa bàn, minh bạch nguồn.
-- GIS: lớp phân tích riêng khớp ID website; nguyên trạng dữ liệu nguồn và hồ sơ kiểm định.
-- Bản đồ gom cụm, 2D/3D và tối ưu lộ trình OSRM FreeEnd được giữ lại, không thay bằng thuật toán mới.
-  
-## Lập kế hoạch khảo sát
-Chọn điểm xuất phát S và 1–25 điểm ghé. Nhấn Tính lộ trình để giữ thứ tự; nhấn Tối ưu từ 2 điểm ghé để tìm tổng khoảng cách nhỏ nhất trên ma trận OSRM, chỉ cố định S, điểm cuối tự do và không tự quay về. Cần Internet; dịch vụ demo không có SLA và không dự báo giao thông thời gian thực. Khi mất mạng hoặc không nối được điểm, không vẽ tuyến giả. Tọa độ yêu cầu định tuyến được gửi tới routing.openstreetmap.de. Hồ sơ lưu trong trình duyệt, chỉ lưu thứ tự, ghi chú và checklist; cần tính lại tuyến sau tải lại.
+### 4.3. Nguồn và chất lượng dữ liệu
 
-## Rebuild & kiểm thử
-```sh
+Thông tin về nguồn dữ liệu, phương pháp xử lý, phạm vi sử dụng và kết quả kiểm định được lưu trữ trong thư mục `quality/`.
+
+## 5. Chức năng chính
+
+### 5.1. Tổng quan thị trường
+
+- Thống kê các chỉ tiêu kinh tế, dân số và địa lý toàn tỉnh.
+- Tổng hợp thông tin theo từng đơn vị hành chính.
+- Trực quan hóa dữ liệu bằng biểu đồ, bảng thống kê và bản đồ.
+
+### 5.2. Bản đồ và dữ liệu
+
+- Hiển thị các lớp dữ liệu trên nền bản đồ WeMap.
+- Bật, tắt và tương tác với từng lớp dữ liệu.
+- Tìm kiếm, lọc và truy xuất thông tin đối tượng địa lý.
+- Hiển thị bản đồ 2D và 3D.
+- Trực quan hóa mật độ, phân bố và đặc điểm không gian.
+
+### 5.3. Tìm kiếm địa bàn kinh doanh
+
+- Đánh giá và xếp hạng địa bàn bằng phương pháp phân tích đa tiêu chí (MCDA).
+- Tùy chỉnh trọng số theo mục tiêu nghiên cứu.
+- Phân tích theo từng ngành và loại hình kinh doanh.
+- Đánh giá mật độ cơ sở kinh doanh trên 1.000 dân.
+- Nhận diện các nhóm cơ sở cùng loại và có khả năng thay thế.
+- So sánh kết quả với bộ trọng số mặc định.
+
+### 5.4. Phân tích và khảo sát vị trí
+
+- Khảo sát một vị trí hoặc so sánh hai vị trí tiềm năng.
+- Phân tích các đối tượng trong bán kính khảo sát.
+- Thống kê cơ sở kinh doanh, đối thủ tiềm năng và POI.
+- Đánh giá các nguồn khách hàng và tiện ích hỗ trợ.
+- Phân tích phân bố đối tượng theo từng khoảng cách.
+
+### 5.5. Phân tích chi phí và hòa vốn
+
+- Thiết lập các giả định về chi phí đầu tư và vận hành.
+- Ước tính doanh thu và kết quả kinh doanh theo kịch bản.
+- Tính toán điểm hòa vốn.
+- Hỗ trợ đánh giá tính khả thi về mặt tài chính của địa điểm kinh doanh.
+
+### 5.6. So sánh và báo cáo
+
+- So sánh các địa bàn theo nhiều nhóm chỉ tiêu.
+- Tổng hợp kết quả phân tích thị trường.
+- Lưu danh sách địa bàn quan tâm.
+- Xuất dữ liệu dưới định dạng CSV.
+- In báo cáo phục vụ nghiên cứu và trình bày kết quả.
+
+### 5.7. Lập kế hoạch khảo sát thực địa
+
+- Xác định điểm xuất phát và tối đa 25 điểm khảo sát.
+- Tính toán lộ trình theo mạng lưới giao thông.
+- Tối ưu thứ tự các điểm khảo sát nhằm giảm tổng quãng đường di chuyển.
+- Hỗ trợ mô hình điểm xuất phát cố định, điểm kết thúc tự do.
+- Quản lý ghi chú và danh sách công việc khảo sát.
+
+## 6. Công nghệ sử dụng
+
+| Công nghệ | Vai trò |
+|---|---|
+| HTML5 | Xây dựng cấu trúc giao diện |
+| CSS3 | Thiết kế và bố cục giao diện |
+| JavaScript | Xử lý dữ liệu và logic nghiệp vụ |
+| WeMap SDK | Hiển thị và tương tác bản đồ |
+| GeoJSON | Biểu diễn dữ liệu không gian |
+| QGIS | Xử lý, quản lý và kiểm định dữ liệu GIS |
+| Python | Xử lý dữ liệu và xây dựng bản triển khai |
+| MCDA | Phân tích đa tiêu chí và xếp hạng địa bàn |
+| OSRM | Tính toán và hỗ trợ tối ưu lộ trình |
+| GitHub Pages | Triển khai website |
+
+## 7. Cấu trúc dự án
+
+```text
+Quang_Ninh_Atlas/
+├── assets/          # Tài nguyên giao diện
+├── data/            # Dữ liệu sử dụng trong hệ thống
+├── docs/            # Tài liệu kỹ thuật
+├── GIS/             # Dự án và dữ liệu QGIS
+├── QA/              # Hồ sơ kiểm thử
+├── quality/         # Nguồn dữ liệu và kiểm định chất lượng
+├── src/             # Mã nguồn phát triển
+├── tests/           # Các chương trình kiểm thử
+├── tools/           # Công cụ hỗ trợ xử lý dữ liệu
+├── vendor/          # Thư viện và SDK
+├── build.py         # Chương trình xây dựng website
+├── index.html       # Website triển khai
+├── wemap-key.js     # Cấu hình WeMap
+└── README.md        # Tài liệu giới thiệu dự án
+```
+
+## 8. Hướng dẫn cài đặt và sử dụng
+
+### 8.1. Chạy website trên máy tính
+
+Yêu cầu: Python 3 và trình duyệt Chrome hoặc Microsoft Edge.
+
+Bước 1: Tải mã nguồn dự án từ GitHub.
+
+```bash
+git clone https://github.com/Mobitao/quang-ninh-atlas.git
+```
+
+Bước 2: Di chuyển vào thư mục dự án.
+
+```bash
+cd quang-ninh-atlas
+```
+
+Bước 3: Khởi chạy máy chủ cục bộ.
+
+```bash
+python -m http.server 8000
+```
+
+Bước 4: Truy cập địa chỉ sau trên trình duyệt.
+
+```text
+http://localhost:8000/
+```
+
+Có thể mở trực tiếp `index.html`. Tuy nhiên, sử dụng máy chủ cục bộ được khuyến nghị để hạn chế các vấn đề liên quan đến quyền truy cập tệp và dữ liệu trình duyệt.
+
+### 8.2. Cấu hình WeMap
+
+Khóa truy cập WeMap có thể được thiết lập thông qua mục Cài đặt WeMap trong hệ thống để sử dụng nền bản đồ trực tuyến.
+
+Không công khai khóa truy cập riêng trong mã nguồn.
+
+### 8.3. Sử dụng dữ liệu GIS
+
+Mở dự án sau bằng phần mềm QGIS:
+
+```text
+GIS/Quang_Ninh_FIXED.qgz
+```
+
+Dự án bao gồm sáu lớp dữ liệu chính phục vụ nghiên cứu và phân tích không gian.
+
+## 9. Xây dựng và kiểm thử
+
+Xây dựng lại website từ mã nguồn:
+
+```bash
 python build.py
+```
+
+Kiểm thử dữ liệu và các chức năng của hệ thống:
+
+```bash
 python tests/verify-v21_1.py
 node tests/test-logic.cjs
 node tests/test-routing20.cjs
 node tests/test-free-end.cjs
 node tests/test-table-layout.cjs
+node tests/test-panels.cjs
 ```
-Xem docs/CHANGELOG_V21_1.md, docs/TEST_REPORT_V21_1.md, quality/PIPELINE_README.md và quality/DATA_SOURCES.md. Tài liệu cũ trong docs/archive và các ảnh QA từ phiên bản trước là lịch sử, không chứng minh UI hiện tại đã được kiểm thử trình duyệt thật. 
 
-## Phạm vi phân tích GIS
-Mật độ và MCDA dùng diện tích thuộc tính areaKm2. Đo polygon WGS84 cho Hồng Gai khoảng 31,66 km², còn thuộc tính nguồn là 5,00 km². Đổi mẫu số trong phép kiểm tra độ nhạy ngành ăn uống làm thứ hạng thay từ 2 xuống 8. Hai lớp ranh cộng đồng có phần không trùng nhau. Cần đối chiếu nguồn có thẩm quyền trước khi hiệu chỉnh đường biên hoặc diện tích.
+Các tài liệu kỹ thuật và hồ sơ kiểm định được lưu trong `docs/`, `QA/` và `quality/`.
 
-Chợ trung tâm Uông Bí có hai quan sát trùng tên và tọa độ, khác phân loại grocery_store và vietnamese_restaurant. Giữ cả hai ID để đối chiếu thực địa. Tệp kiểm định nguồn ghi 5.044 quan sát, lớp phân tích sau hợp nhất có 5.039 điểm.
+## 10. Phạm vi và giới hạn
+
+- Dữ liệu cơ sở kinh doanh phản ánh các đối tượng được ghi nhận trong tập dữ liệu nghiên cứu, không đại diện cho toàn bộ doanh nghiệp đăng ký trên địa bàn.
+- Dữ liệu địa giới và diện tích có thể tồn tại sai lệch giữa các nguồn, cần được đối chiếu với dữ liệu chính thức trước khi sử dụng cho các quyết định quan trọng.
+- Kết quả phân tích MCDA phụ thuộc vào chất lượng dữ liệu đầu vào và trọng số tiêu chí.
+- Khoảng cách trong phân tích bán kính được tính theo đường chim bay bằng công thức Haversine.
+- Chiều cao công trình trong bản đồ 3D chủ yếu mang tính minh họa.
+- Chức năng định tuyến OSRM yêu cầu kết nối Internet và không phản ánh tình trạng giao thông theo thời gian thực.
+- Kết quả phân tích chi phí, doanh thu và hòa vốn phụ thuộc vào các giả định do người dùng thiết lập.
+
+Hệ thống đóng vai trò hỗ trợ nghiên cứu thị trường và ra quyết định, không thay thế cho khảo sát thực địa hoặc thẩm định đầu tư chuyên nghiệp.
+
+## 11. Thông tin học phần
+
+- Học phần: Hệ thống thương mại điện tử.
+- Đơn vị: Trường Đại học Công nghệ — Đại học Quốc gia Hà Nội (VNU-UET).
+- Năm học: 2026–2027.
+- Đề tài: Xây dựng hệ thống Market Research cho tỉnh Quảng Ninh trên nền tảng WebGIS.
